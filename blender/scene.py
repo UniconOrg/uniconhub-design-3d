@@ -108,6 +108,10 @@ bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)   # weld coincident vert
 bm.to_mesh(black.data)
 bm.free()
 log(f"welded {black.name}: {n_before} -> {len(black.data.vertices)} verts")
+# the glTF custom normals no longer match the welded topology: drop them and let
+# shade_smooth_by_angle (below) rebuild sharp/smooth edges from the geometry
+if "custom_normal" in black.data.attributes:
+    black.data.attributes.remove(black.data.attributes["custom_normal"])
 bpy.ops.object.select_all(action="DESELECT")
 black.select_set(True)
 bpy.context.view_layer.objects.active = black
@@ -294,9 +298,9 @@ def add_area(name: str, pos: Vector, target: Vector, size: float, power: float):
 
 
 # 3-point setup, neutral white. Powers are large because 1 BU = 1 mm (inverse-square in BU).
-add_area("key", centre + Vector((320, -420, 520)), centre, 450, 2.4e8)
-add_area("fill", centre + Vector((-520, -380, 220)), centre, 600, 0.9e8)
-add_area("rim", centre + Vector((-150, 380, 560)), centre, 300, 1.4e8)
+add_area("key", centre + Vector((320, -420, 520)), centre, 450, 3.0e6)
+add_area("fill", centre + Vector((-520, -380, 220)), centre, 600, 1.2e6)
+add_area("rim", centre + Vector((-150, 380, 560)), centre, 300, 2.0e6)
 
 # ---------------------------------------------------------------- cameras
 PAD = 0.08
@@ -434,12 +438,14 @@ for name, M in TILE_FRAME.items():
     EXPLODE[name] = EXPLODE["nucleo"] + (M.to_3x3() @ Vector((0, 0, 1))).normalized() * 35
 for name, d in EXPLODE.items():
     PART[name].location += d
+bpy.context.view_layer.update()          # refresh matrix_world before framing
 scene.render.resolution_x, scene.render.resolution_y = 1600, 1200
 fit_persp(cam_expl, ALL_PARTS, HERO_AZ, HERO_EL)
 if "exploded" in ONLY:
     render("exploded.png", cam_expl, (1600, 1200), 64, ALL_PARTS, stage=True)
 for name, d in EXPLODE.items():
     PART[name].location -= d
+bpy.context.view_layer.update()
 
 # 4. individual parts
 scene.render.resolution_x, scene.render.resolution_y = 1024, 768

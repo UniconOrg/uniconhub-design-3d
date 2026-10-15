@@ -145,6 +145,10 @@ def parse_gcode(path: Path) -> dict:
                             sup_xy[i] = v if sup_xy[i] is None else min(sup_xy[i], v)
                             sup_xy[i + 2] = v if sup_xy[i + 2] is None else max(sup_xy[i + 2], v)
     out["time_normal_s"] = to_seconds(out.get("time_normal"))
+    try:  # nominal object layers; LAYER_CHANGE count also includes separate support layers
+        out["layers_nominal"] = round(float(out["max_layer_z"]) / float(out["layer_height"]))
+    except (KeyError, ValueError):
+        out["layers_nominal"] = None
     for k in ("filament_mm", "filament_cm3", "filament_g", "total_filament_g", "filament_cost", "max_layer_z"):
         if k in out:
             out[k] = float(out[k])
@@ -249,6 +253,10 @@ def main() -> int:
             "probeta_encaje": tot({"probeta_encaje": 1}),
         },
         "soporte_variant_for_totals": args.soporte_variant,
+        "observations": [
+            "u_tile_x3: con 2.9.6, STL + --duplicate 3 + --export-gcode produjo un 3MF con 3 instancias pero un G-code de UNA sola pieza; el G-code de la placa se exporta desde ese 3MF (ver slice_all.sh).",
+            "layer_changes cuenta líneas ;LAYER_CHANGE del G-code (con soportes incluye capas de soporte separadas); layers_nominal = max_layer_z / layer_height.",
+        ],
         "not_checked_headless": [
             "inspección visual de capas / vista previa del G-code",
             "colocación de costuras (seam) — solo se ve en la GUI",

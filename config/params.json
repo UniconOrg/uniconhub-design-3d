@@ -45,7 +45,9 @@
     "neck_side": 56.0,
     "_neck_side": "cuadrado (en coordenadas locales del cubo) que se extruye desde la cara inferior del cubo hasta cortarse con la base",
     "peg_pitch": 28.0,
-    "_placement": "el grupo cubo+soporte se desplaza en XY para que su centro de masa (densidad uniforme) caiga sobre el centro de la base; ver src/lib/display.py y reports/validacion.md"
+    "_placement": "el grupo cubo+soporte se desplaza en XY para que su centro de masa (densidad uniforme) caiga sobre el centro de la base; ver src/lib/display.py y reports/validacion.md",
+    "auto_center_neck": true,
+    "_auto_center_neck": "desliza el cuadrado del cuello sobre la cara inferior del cubo hasta que la huella del soporte quede bajo el centro de masa del grupo (menos voladizo en la unión pegada)"
   },
   "base": {
     "width": 150.0,

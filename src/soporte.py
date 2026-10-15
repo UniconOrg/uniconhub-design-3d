@@ -20,10 +20,12 @@ def build_soporte(P: dict) -> bd.Solid:
     fx, fy = info["support_footprint_centre_mm"]
     body = support_solid(P, T)
     pt, K, pitch = P["u_tile"], P["cube"]["core_side"], P["support"]["peg_pitch"]
-    # pegs up into the core's bottom face (cube frame: bottom face at z=-K/2, pegs grow +Z)
+    # pegs up into the core's bottom face, centred on the neck square
+    # (cube frame: bottom face at z=-K/2, pegs grow +Z)
+    ox, oy = info["neck_offset_local_xy"]
     for x in (-pitch / 2, pitch / 2):
         p = peg(pt["peg_diameter"], pt["peg_length"], pt["peg_tip_chamfer"])
-        body = body.fuse(p.moved(T * bd.Location((x, 0, -K / 2))))
+        body = body.fuse(p.moved(T * bd.Location((ox + x, oy, -K / 2))))
     # holes in the flat bottom for the base's pegs (bottom prints on the bed: vertical holes)
     J = P["joints"]
     tool = hole_tool(pt["peg_diameter"], J["peg_hole_radial_clearance"], pt["peg_length"] + J["peg_hole_extra_depth"])

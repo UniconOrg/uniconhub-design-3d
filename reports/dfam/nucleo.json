@@ -36,8 +36,8 @@
     "largest_faces_below_limit": [
       {
         "location_xyz": [
-          13.73,
-          0.66,
+          4.77,
+          -10.66,
           -31.0
         ],
         "surface_angle_deg": 0.0,
@@ -45,8 +45,8 @@
       },
       {
         "location_xyz": [
-          14.27,
-          -0.66,
+          4.22,
+          -9.34,
           -31.0
         ],
         "surface_angle_deg": 0.0,
@@ -54,8 +54,8 @@
       },
       {
         "location_xyz": [
-          -13.73,
-          -0.66,
+          -23.23,
+          -10.66,
           -31.0
         ],
         "surface_angle_deg": 0.0,
@@ -63,8 +63,8 @@
       },
       {
         "location_xyz": [
-          -14.27,
-          0.66,
+          -23.78,
+          -9.34,
           -31.0
         ],
         "surface_angle_deg": 0.0,
@@ -166,19 +166,19 @@
       },
       {
         "location_xyz": [
+          -22.95,
+          -12.07,
+          -33.33
+        ],
+        "thickness_mm": 27.099
+      },
+      {
+        "location_xyz": [
           35.67,
           -19.32,
           9.89
         ],
         "thickness_mm": 28.243
-      },
-      {
-        "location_xyz": [
-          15.3,
-          -1.7,
-          -33.33
-        ],
-        "thickness_mm": 35.777
       }
     ]
   },

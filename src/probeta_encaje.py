@@ -53,7 +53,7 @@ def build_probeta(P: dict) -> bd.Compound:
 
 
 @step(out="../cad/STEP/probeta_encaje.step")
-@stl(out="../cad/STL/probeta_encaje.stl")
+@stl(out="../cad/STL/probeta_encaje.stl", mesh_tolerance=4e-4)
 @threemf(out="../cad/3MF/probeta_encaje.3mf")
 def probeta_encaje():
     return build_probeta(load())

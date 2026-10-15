@@ -6,11 +6,11 @@
       24.0,
       24.0
     ],
-    "volume_mm3": null,
-    "surface_area_mm2": 10115.4,
-    "triangle_count": 9219,
-    "watertight": false,
-    "euler_number": 5,
+    "volume_mm3": 25763.4,
+    "surface_area_mm2": 10116.1,
+    "triangle_count": 14140,
+    "watertight": true,
+    "euler_number": 6,
     "body_count": 3
   },
   "scale": {
@@ -20,19 +20,19 @@
   },
   "overhangs": {
     "angle_limit_used_deg": 45.0,
-    "down_facing_area_below_limit_mm2": 143.28,
+    "down_facing_area_below_limit_mm2": 143.38,
     "down_facing_area_below_limit_pct": 1.4,
-    "face_count_below_limit": 104,
+    "face_count_below_limit": 176,
     "down_facing_angle_histogram_mm2": {
-      "0-10deg": 35.82,
-      "10-20deg": 35.82,
-      "20-30deg": 33.77,
-      "30-40deg": 35.63,
-      "40-50deg": 2.97,
-      "50-60deg": 35.63,
-      "60-70deg": 35.63,
-      "70-80deg": 35.63,
-      "80-90deg": 35.63
+      "0-10deg": 35.85,
+      "10-20deg": 27.74,
+      "20-30deg": 37.2,
+      "30-40deg": 33.25,
+      "40-50deg": 25.56,
+      "50-60deg": 22.2,
+      "60-70deg": 33.27,
+      "70-80deg": 35.83,
+      "80-90deg": 35.82
     },
     "largest_faces_below_limit": [
       {
@@ -55,8 +55,35 @@
       },
       {
         "location_xyz": [
-          73.39,
+          71.41,
+          18.33,
+          18.21
+        ],
+        "surface_angle_deg": 16.9,
+        "area_mm2": 1.58
+      },
+      {
+        "location_xyz": [
+          71.26,
           20.67,
+          18.17
+        ],
+        "surface_angle_deg": 16.9,
+        "area_mm2": 1.58
+      },
+      {
+        "location_xyz": [
+          70.49,
+          20.67,
+          17.72
+        ],
+        "surface_angle_deg": 39.4,
+        "area_mm2": 1.58
+      },
+      {
+        "location_xyz": [
+          70.61,
+          18.33,
           17.82
         ],
         "surface_angle_deg": 39.4,
@@ -73,38 +100,11 @@
       },
       {
         "location_xyz": [
-          71.7,
+          73.39,
           20.67,
-          18.27
+          17.82
         ],
-        "surface_angle_deg": 5.6,
-        "area_mm2": 1.58
-      },
-      {
-        "location_xyz": [
-          71.85,
-          18.33,
-          18.29
-        ],
-        "surface_angle_deg": 5.6,
-        "area_mm2": 1.58
-      },
-      {
-        "location_xyz": [
-          70.85,
-          20.67,
-          17.98
-        ],
-        "surface_angle_deg": 28.1,
-        "area_mm2": 1.58
-      },
-      {
-        "location_xyz": [
-          70.99,
-          18.33,
-          18.05
-        ],
-        "surface_angle_deg": 28.1,
+        "surface_angle_deg": 39.4,
         "area_mm2": 1.58
       }
     ]
@@ -113,16 +113,16 @@
     "body_count": 3,
     "measured_per_body": true,
     "samples_valid": 2090,
-    "min_mm": 0.328,
-    "p05_mm": 3.995,
+    "min_mm": 0.497,
+    "p05_mm": 3.998,
     "p25_mm": 8.0,
     "median_mm": 8.0,
     "max_mm": 84.0,
     "per_body": [
       {
         "body": 0,
-        "min_mm": 0.328,
-        "p05_mm": 6.895,
+        "min_mm": 0.497,
+        "p05_mm": 6.785,
         "median_mm": 8.0,
         "samples_valid": 1962
       },
@@ -130,89 +130,89 @@
         "body": 1,
         "min_mm": 3.995,
         "p05_mm": 3.995,
-        "median_mm": 3.997,
+        "median_mm": 3.999,
         "samples_valid": 64
       },
       {
         "body": 2,
         "min_mm": 3.995,
-        "p05_mm": 3.995,
-        "median_mm": 3.997,
+        "p05_mm": 3.996,
+        "median_mm": 3.999,
         "samples_valid": 64
       }
     ],
     "thinnest_samples": [
       {
         "location_xyz": [
-          71.46,
-          2.35,
-          7.83
-        ],
-        "thickness_mm": 0.328
-      },
-      {
-        "location_xyz": [
-          12.33,
-          2.83,
-          7.83
-        ],
-        "thickness_mm": 0.538
-      },
-      {
-        "location_xyz": [
-          48.8,
-          1.63,
+          48.23,
+          3.06,
           7.67
         ],
-        "thickness_mm": 0.777
+        "thickness_mm": 0.497
       },
       {
         "location_xyz": [
-          73.53,
-          1.81,
-          7.83
-        ],
-        "thickness_mm": 0.782
-      },
-      {
-        "location_xyz": [
-          25.54,
-          2.87,
-          7.83
-        ],
-        "thickness_mm": 0.785
-      },
-      {
-        "location_xyz": [
-          10.46,
-          1.96,
+          13.28,
+          3.32,
           7.67
         ],
-        "thickness_mm": 0.791
+        "thickness_mm": 0.505
       },
       {
         "location_xyz": [
-          24.75,
-          2.51,
+          60.58,
+          2.27,
           7.83
         ],
-        "thickness_mm": 0.793
+        "thickness_mm": 0.549
       },
       {
         "location_xyz": [
-          24.75,
-          2.51,
+          59.71,
+          3.31,
           7.83
         ],
-        "thickness_mm": 0.793
+        "thickness_mm": 0.742
+      },
+      {
+        "location_xyz": [
+          71.63,
+          2.22,
+          7.67
+        ],
+        "thickness_mm": 0.77
+      },
+      {
+        "location_xyz": [
+          25.5,
+          3.08,
+          7.83
+        ],
+        "thickness_mm": 0.771
+      },
+      {
+        "location_xyz": [
+          48.76,
+          1.84,
+          7.83
+        ],
+        "thickness_mm": 0.783
+      },
+      {
+        "location_xyz": [
+          73.54,
+          1.89,
+          7.67
+        ],
+        "thickness_mm": 0.787
       }
     ]
   },
   "support_volume": {
     "angle_limit_used_deg": 45.0,
-    "estimated_support_volume_mm3": 2321.9,
-    "part_volume_mm3": 40945.9,
-    "support_to_part_ratio_pct": 5.7,
+    "estimated_support_volume_mm3": 2322.3,
+    "part_volume_mm3": 25763.4,
+    "support_to_part_ratio_pct": 9.0,
     "method": "prism from face centroid to build plate; coarse upper-bound estimate"
   },
   "partial": false

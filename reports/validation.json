@@ -12,8 +12,8 @@
     28.0
    ],
    "centre_of_mass_mm": [
-    -0.005,
-    -0.02,
+    -0.006,
+    -0.027,
     -11.029
    ]
   },
@@ -21,16 +21,16 @@
    "solids": 1,
    "valid": true,
    "positive_volume": true,
-   "volume_mm3": 101582.98,
+   "volume_mm3": 84456.13,
    "bbox_mm": [
     77.166,
-    89.528,
-    44.504
+    87.482,
+    39.44
    ],
    "centre_of_mass_mm": [
-    -4.972,
-    22.627,
-    15.684
+    -7.522,
+    11.844,
+    13.276
    ]
   },
   "nucleo": {
@@ -44,9 +44,9 @@
     109.697
    ],
    "centre_of_mass_mm": [
-    -4.991,
-    -0.917,
-    65.279
+    -4.778,
+    1.2,
+    65.281
    ]
   },
   "u_tile:top_cyan": {
@@ -60,8 +60,8 @@
     45.925
    ],
    "centre_of_mass_mm": [
-    -5.015,
-    -16.932,
+    -4.803,
+    -14.821,
     106.22
    ]
   },
@@ -76,8 +76,8 @@
     75.262
    ],
    "centre_of_mass_mm": [
-    18.694,
-    -35.183,
+    18.905,
+    -33.072,
     51.199
    ]
   },
@@ -92,8 +92,8 @@
     80.815
    ],
    "centre_of_mass_mm": [
-    32.067,
-    21.102,
+    32.279,
+    23.213,
     73.94
    ]
   }
@@ -182,55 +182,59 @@
   "face_margin_mm": 3.0,
   "stability_uniform_density": {
    "assumption": "densidad uniforme en todas las piezas; base y cubo con el mismo relleno. Sin validación física.",
-   "total_volume_cm3": 941.59,
-   "mass_estimate_g_at_solid_PLA": 1167.6,
+   "total_volume_cm3": 924.46,
+   "mass_estimate_g_at_solid_PLA": 1146.3,
    "centre_of_mass_mm_base_frame": [
-    -0.51,
-    0.42,
-    40.93
+    -0.53,
+    0.35,
+    41.18
    ],
-   "com_height_above_floor_mm": 62.93,
+   "com_height_above_floor_mm": 63.18,
    "base_footprint_half_mm": [
     75.0,
     39.0
    ],
    "margin_to_base_edge_mm": {
-    "-X": 74.49,
-    "+X": 75.51,
-    "-Y": 39.42,
-    "+Y": 38.58
+    "-X": 74.47,
+    "+X": 75.53,
+    "-Y": 39.35,
+    "+Y": 38.65
    },
    "tipping_angle_deg": {
-    "-X": 49.81,
-    "+X": 50.19,
-    "-Y": 32.06,
-    "+Y": 31.51
+    "-X": 49.69,
+    "+X": 50.09,
+    "-Y": 31.92,
+    "+Y": 31.45
    },
-   "min_tipping_angle_deg": 31.51,
+   "min_tipping_angle_deg": 31.45,
    "cube_group_com_mm": [
-    -0.7,
-    0.58,
-    60.43
+    -0.73,
+    0.5,
+    61.27
    ],
    "support_footprint_centre_mm": [
-    -4.97,
-    25.45
+    -7.52,
+    12.98
    ],
    "support_footprint_area_mm2": 3353.2,
-   "cube_group_com_offset_from_footprint_centre_mm": 25.23,
+   "cube_group_com_offset_from_footprint_centre_mm": 14.21,
    "display_transform": {
     "yaw_deg": 32.0,
     "pitch_deg": 22.0,
     "cube_centre_height": 65.284,
     "xy_shift": [
-     -4.972,
-     -0.926
+     -4.76,
+     1.186
     ],
     "lowest_point_above_base": 10.0,
-    "group_com_height_mm": 61.161,
+    "group_com_height_mm": 61.985,
+    "neck_offset_local_xy": [
+     -9.505,
+     -10.0
+    ],
     "support_footprint_centre_mm": [
-     -4.972,
-     25.451
+     -7.522,
+     12.983
     ],
     "support_footprint_area_mm2": 3382.3
    }

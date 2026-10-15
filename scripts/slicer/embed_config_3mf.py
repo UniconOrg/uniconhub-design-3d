@@ -10,7 +10,9 @@ This script takes the *effective* configuration from the matching G-code
 such as the support flags) and stores it as Metadata/Slic3r_PE.config in
 <name>.config.3mf. Each result is verified by re-slicing it through the CLI
 WITHOUT --load and comparing printer_model, estimated time and grams against the
-original G-code. Loading in the GUI is not verified here (headless).
+original G-code (grams and printer must match exactly; the time estimate is allowed
+to differ by a few seconds — PrusaSlicer's seam placer samples visibility randomly,
+so two slices of the same input are not byte-identical). GUI loading is not verified (headless).
 
 usage: embed_config_3mf.py PROFILE.ini PROJECTS_DIR LOGS_DIR
 env:   PRUSA_CLI (from scripts/env.sh), GCODE_DIR (default slicer/NO_USAR_EN_IMPRESORA)
@@ -26,6 +28,18 @@ from pathlib import Path
 
 CONFIG_MEMBER = "Metadata/Slic3r_PE.config"
 CHECK_KEYS = ("; printer_model = ", "; estimated printing time (normal mode) = ", "; filament used [g] = ")
+TIME_TOLERANCE_S = 10
+TIME_RE = re.compile(r"(?:(\d+)d\s*)?(?:(\d+)h\s*)?(?:(\d+)m\s*)?(?:(\d+)s)?")
+
+
+def to_seconds(s: str | None) -> int | None:
+    if not s:
+        return None
+    m = TIME_RE.fullmatch(s.strip())
+    if not m:
+        return None
+    d, h, mi, se = (int(x) if x else 0 for x in m.groups())
+    return d * 86400 + h * 3600 + mi * 60 + se
 
 
 def wpath(p: Path) -> str:
@@ -99,8 +113,10 @@ def main() -> int:
             ok = res.returncode == 0 and vg.exists()
             if ok:
                 a, b = header_values(gcode), header_values(vg)
-                ok = a == b
-                lf.write(f"original: {a}\nre-slice: {b}\n")
+                ta, tb = to_seconds(a.get(CHECK_KEYS[1])), to_seconds(b.get(CHECK_KEYS[1]))
+                ok = (a.get(CHECK_KEYS[0]) == b.get(CHECK_KEYS[0]) and a.get(CHECK_KEYS[2]) == b.get(CHECK_KEYS[2])
+                      and ta is not None and tb is not None and abs(ta - tb) <= TIME_TOLERANCE_S)
+                lf.write(f"original: {a}\nre-slice: {b}\ntime delta: {None if ta is None or tb is None else tb - ta} s (tolerance {TIME_TOLERANCE_S} s)\n")
             lf.write(f"VERIFIED={ok} -> {out}\n\n")
             print(f"{name:16s} {'embedded config verified' if ok else 'EMBED/VERIFY FAILED'} -> {out}")
             failed |= not ok

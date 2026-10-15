@@ -36,7 +36,9 @@
 # Orientation per part (bed orientation, not display pose):
 #   u_tile           modelled visible face +Z, pegs -Z  -> --rotate-x 180 (face on the sheet, pegs up)
 #   u_tile_x3        same, --duplicate 3 (3 tiles are needed, but in 3 colours: this plate is
-#                    only a same-colour batch estimate)
+#                    only a same-colour batch estimate). Observed with 2.9.6: STL + --duplicate 3
+#                    + --export-gcode yields a 3-instance 3MF but a ONE-tile G-code, so the
+#                    G-code of this plate is exported from the 3MF instead (--load still applied).
 #   nucleo           as modelled (76 mm cube, bottom face on bed; side holes print horizontally)
 #   soporte          as modelled (flat bottom with 2 blind holes on the bed, 2 pegs on the
 #                    inclined top), no supports — orientation (a)
@@ -83,8 +85,10 @@ run() {
     return "$rc"
 }
 
-# slice NAME STL [extra CLI args...]
+# slice [--gcode-from-3mf] NAME STL [extra CLI args...]
 slice() {
+    local from3mf=0
+    [ "$1" = "--gcode-from-3mf" ] && { from3mf=1; shift; }
     local name="$1" stl="$STL_DIR/$2"; shift 2
     local log="$LOGS/$name.log" gcode="$OUT_GCODE/$name.gcode" p3mf="$OUT_3MF/$name.3mf"
     local rc=0
@@ -99,7 +103,11 @@ slice() {
     } > "$log"
     run "info" "$log" --info "$(wpath "$stl")" || rc=$?
     run "export-3mf" "$log" "${COMMON[@]}" "$@" --export-3mf -o "$(wpath "$p3mf")" "$(wpath "$stl")" || rc=$?
-    run "export-gcode" "$log" --loglevel 3 "${COMMON[@]}" "$@" --export-gcode -o "$(wpath "$gcode")" "$(wpath "$stl")" || rc=$?
+    if [ "$from3mf" -eq 1 ]; then
+        run "export-gcode" "$log" --loglevel 3 "${COMMON[@]}" --export-gcode -o "$(wpath "$gcode")" "$(wpath "$p3mf")" || rc=$?
+    else
+        run "export-gcode" "$log" --loglevel 3 "${COMMON[@]}" "$@" --export-gcode -o "$(wpath "$gcode")" "$(wpath "$stl")" || rc=$?
+    fi
     if [ "$rc" -eq 0 ] && [ -s "$gcode" ] && [ -s "$p3mf" ]; then
         printf '%-16s ok   %s   %s\n' "$name" \
             "$(grep -m1 '^; estimated printing time (normal mode)' "$gcode" | sed 's/.*= //')" \
@@ -113,9 +121,11 @@ FAILED=0
 echo "PrusaSlicer: $("$PRUSA_CLI" --help 2>/dev/null | tr -d '\r' | head -1)"
 echo "profile: $PROFILE"
 echo
+# the CAD stage may regenerate cad/STL while this runs: record the inputs and re-check at the end
+STL_SUMS_BEFORE="$(md5sum "$STL_DIR"/*.stl)"
 
 slice u_tile         u_tile.stl         --rotate-x 180
-slice u_tile_x3      u_tile.stl         --rotate-x 180 --duplicate 3
+slice --gcode-from-3mf u_tile_x3 u_tile.stl --rotate-x 180 --duplicate 3
 slice nucleo         nucleo.stl
 slice soporte        soporte.stl
 slice soporte_a_sup  soporte.stl        "${SUPPORTS[@]}"
@@ -124,6 +134,9 @@ slice base           base.stl
 slice probeta_encaje probeta_encaje.stl
 
 echo
+if [ "$(md5sum "$STL_DIR"/*.stl)" != "$STL_SUMS_BEFORE" ]; then
+    echo "WARNING: cad/STL changed while slicing; re-run for a consistent study" >&2; FAILED=1
+fi
 # 3MF with the print configuration embedded (the CLI export carries none, see parse_study.py);
 # each one is verified by re-slicing it through the CLI without --load.
 "${PYTHON:-python3}" -I scripts/slicer/embed_config_3mf.py "$PROFILE" "$OUT_3MF" "$LOGS" || FAILED=1
