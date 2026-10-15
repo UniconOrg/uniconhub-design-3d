@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-10-15T13:37:47-0600",
- "cad_revision": "e9292174dc26b445d490bab8efeb86a351dc521a",
- "cad_sources_uncommitted_changes": true,
+ "generated_at": "2026-10-15T14:20:39-0600",
+ "cad_revision": "a9f7efa28456ff972439c9225049652aa583cd0c",
+ "cad_sources_uncommitted_changes": false,
  "units": "mm",
  "tools": {
   "cadgen": "0.7.21 (text-to-cad, uvx pinned; python 3.13.12)",
