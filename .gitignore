@@ -1,0 +1,15 @@
+# tool installs (portable Blender, venvs, caches) — reproduced by scripts/setup
+tools/blender-*/
+tools/.venv-*/
+.venv/
+__pycache__/
+*.pyc
+tmp/
+# cadgen build store / daemon state
+.cadgen/
+# exploratory G-code is never a deliverable
+slicer/**/NO_USAR_EN_IMPRESORA*/
+*.gcode
+# raster render scratch
+renders/**/tmp/
+tests/**/out/

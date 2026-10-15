@@ -1,0 +1,17 @@
+{
+ "CYCLES": {
+  "ok": true,
+  "seconds": 0.92
+ },
+ "BLENDER_EEVEE": {
+  "ok": true,
+  "seconds": 13.66
+ },
+ "BLENDER_WORKBENCH": {
+  "ok": true,
+  "seconds": 0.48
+ },
+ "cpu_threads": 18,
+ "blender": "5.2.2 LTS",
+ "gpu_backend": null
+}

@@ -1,0 +1,76 @@
+{
+  "_about": "Parámetros maestros del trofeo UniconHub. Unidades: mm. Todo lo marcado provisional sale de la propuesta de ChatGPT (PROPUESTA_DISENO.md, 'dimensiones orientativas') y NO está aprobado como tamaño final.",
+  "scale": {
+    "status": "PROVISIONAL",
+    "source": "references/original/propuesta-openai/PROPUESTA_DISENO.md: cubo ~9 cm, base ~15x6x4 cm, altura total ~17 cm"
+  },
+  "cube": {
+    "core_side": 76.0,
+    "_core_side": "lado del núcleo negro (cubo). Con tile_thickness el volumen visual queda en core_side + tile_thickness = 88 mm ≈ 9 cm",
+    "face_margin": 3.0,
+    "_face_margin": "marco negro visible alrededor de cada U = (core_side - tile_size)/2"
+  },
+  "u_tile": {
+    "size": 70.0,
+    "_size": "lado del cuadrado envolvente de la U (= core_side - 2*face_margin)",
+    "thickness": 12.0,
+    "visible_chamfer": 1.5,
+    "_visible_chamfer": "chamfer 45° en las aristas de la cara vista; imprimible con la cara vista sobre la cama",
+    "peg_diameter": 4.0,
+    "peg_length": 6.0,
+    "peg_tip_chamfer": 0.6,
+    "peg_pitch": 36.0,
+    "_peg_pitch": "separación entre los dos pernos integrados (sobre el eje de la U, fuera de la ranura)",
+    "letterform": "config/u_letterform.json"
+  },
+  "joints": {
+    "peg_hole_radial_clearance": 0.15,
+    "_peg_hole_radial_clearance": "holgura radial nominal perno/agujero. Sin validar físicamente: ver probeta (src/probeta_encaje.py) con variantes",
+    "peg_hole_extra_depth": 1.0,
+    "probeta_clearances": [0.05, 0.10, 0.15, 0.20, 0.25, 0.30]
+  },
+  "pose": {
+    "yaw_deg": 32.0,
+    "_yaw_deg": "giro del cubo sobre el eje vertical para que frente (-Y) y derecha (+X) se vean desde el frente",
+    "pitch_deg": 22.0,
+    "_pitch_deg": "inclinación hacia el espectador (giro sobre el eje X de la base) para mostrar la cara superior",
+    "cube_lowest_point_above_base": 10.0
+  },
+  "support": {
+    "neck_side": 48.0,
+    "_neck_side": "cuadrado (en coordenadas locales del cubo) que se extruye desde la cara inferior del cubo hasta cortarse con la base",
+    "peg_pitch": 28.0
+  },
+  "base": {
+    "width": 150.0,
+    "depth": 78.0,
+    "height": 22.0,
+    "top_chamfer": 2.0,
+    "_dims": "PROVISIONAL. La propuesta decía 150x60x40; se baja la altura y se ensancha el fondo por estabilidad (ver reports/validacion.md)",
+    "front_relief_height": 0.6,
+    "mark_height": 12.0,
+    "title_text": "UniconHub",
+    "title_cap_height": 8.0,
+    "subtitle_text": "Generación conectándose",
+    "subtitle_cap_height": 3.6,
+    "font_title": "tools/fonts/Roboto-Bold.ttf",
+    "font_subtitle": "tools/fonts/Roboto-Regular.ttf",
+    "_fonts": "Fuente Sugerida.pdf: Heading Roboto, Body Roboto-Light. Light se sustituye por Regular en relieve FDM por grosor de trazo",
+    "mark_svg": "references/derived/mark-isotipo.svg"
+  },
+  "colors": {
+    "_source": "muestreo exacto de 'png imagen sin fondo/image00002.png' (sRGB). Ver reports/referencias.md para el conflicto con COLOR UNICON.pdf y la paleta Adobe",
+    "cyan": "#21ABFF",
+    "blue": "#1E39FF",
+    "purple": "#C34EFF",
+    "black": "#1C1C1E",
+    "assignment": {"top": "cyan", "front": "blue", "right": "purple"},
+    "_assignment": "según el boceto elegido (render de ChatGPT) y la propuesta: superior cian, frontal azul, lateral derecha morada"
+  },
+  "material": {
+    "process": "FDM (sin confirmar por el usuario)",
+    "filament": "PLA (sugerido en la propuesta; sin confirmar)",
+    "density_g_cm3_solid": 1.24,
+    "_density": "solo para estimaciones de estabilidad con densidad uniforme; las piezas impresas con relleno pesan menos"
+  }
+}

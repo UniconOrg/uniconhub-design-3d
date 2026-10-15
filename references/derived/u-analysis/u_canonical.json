@@ -1,0 +1,470 @@
+{
+ "description": "Idealised U in face coordinates (u right, v up, slot opening at +v). Built from the median of the three de-projected outlines; edges within ~3 deg of an axis were straightened; the base step and the rounded corners were kept.",
+ "frame": "unit square = one cube face; u along the face edge across the U, v along the slot",
+ "outer_rect": {
+  "u0": -0.0307,
+  "u1": 0.9378,
+  "v0": 0.031,
+  "v1": 0.9782
+ },
+ "slot": {
+  "u0": 0.3996,
+  "u1": 0.5707,
+  "width": 0.1711,
+  "v_floor": 0.303,
+  "v_open": 0.9782,
+  "depth": 0.6752,
+  "floor_corner_radius": 0.0721
+ },
+ "arms": {
+  "left_width": 0.4303,
+  "right_width": 0.3671
+ },
+ "base": {
+  "thickness_left": 0.2333,
+  "thickness_right": 0.272,
+  "step_u": 0.5464,
+  "step_dv": -0.0388,
+  "note": "the base edge has a small step: for u < step_u the bottom edge is at v=base_v_left, for u > step_u at v=base_v_right"
+ },
+ "base_v_left": 0.0697,
+ "base_v_right": 0.031,
+ "corner_radii": {
+  "bottom_left": 0.2076,
+  "bottom_right": 0.0339,
+  "top_left": 0.0301,
+  "top_right": 0.0268,
+  "slot_floor": 0.0721,
+  "slot_top_left": 0.0299,
+  "slot_top_right": 0.0204
+ },
+ "corner_observations_per_face": {
+  "top_cyan": [
+   {
+    "at_uv": [
+     0.4398,
+     0.9784
+    ],
+    "turn_deg": -89.8,
+    "chord": 0.0422,
+    "radius_est": 0.0299,
+    "n_beziers": 2
+   },
+   {
+    "at_uv": [
+     0.4998,
+     0.3491
+    ],
+    "turn_deg": 120.9,
+    "chord": 0.1018,
+    "radius_est": 0.0585,
+    "n_beziers": 2
+   },
+   {
+    "at_uv": [
+     0.5846,
+     0.3588
+    ],
+    "turn_deg": 53.5,
+    "chord": 0.0286,
+    "radius_est": 0.0318,
+    "n_beziers": 1
+   },
+   {
+    "at_uv": [
+     0.6071,
+     0.9724
+    ],
+    "turn_deg": -81.3,
+    "chord": 0.0266,
+    "radius_est": 0.0204,
+    "n_beziers": 1
+   },
+   {
+    "at_uv": [
+     0.9243,
+     0.9681
+    ],
+    "turn_deg": -90.8,
+    "chord": 0.0381,
+    "radius_est": 0.0268,
+    "n_beziers": 1
+   },
+   {
+    "at_uv": [
+     0.8905,
+     0.049
+    ],
+    "turn_deg": -90.3,
+    "chord": 0.0481,
+    "radius_est": 0.0339,
+    "n_beziers": 1
+   },
+   {
+    "at_uv": [
+     0.0737,
+     0.1604
+    ],
+    "turn_deg": -88.5,
+    "chord": 0.2495,
+    "radius_est": 0.1787,
+    "n_beziers": 2
+   },
+   {
+    "at_uv": [
+     -0.017,
+     0.9743
+    ],
+    "turn_deg": -96.9,
+    "chord": 0.056,
+    "radius_est": 0.0374,
+    "n_beziers": 1
+   }
+  ],
+  "left_blue": [
+   {
+    "at_uv": [
+     0.3836,
+     0.9177
+    ],
+    "turn_deg": -92.4,
+    "chord": 0.0446,
+    "radius_est": 0.0309,
+    "n_beziers": 1
+   },
+   {
+    "at_uv": [
+     0.5623,
+     0.9092
+    ],
+    "turn_deg": -88.0,
+    "chord": 0.0323,
+    "radius_est": 0.0232,
+    "n_beziers": 1
+   },
+   {
+    "at_uv": [
+     0.8838,
+     0.9146
+    ],
+    "turn_deg": -91.1,
+    "chord": 0.0186,
+    "radius_est": 0.013,
+    "n_beziers": 1
+   },
+   {
+    "at_uv": [
+     0.8682,
+     -0.0064
+    ],
+    "turn_deg": -92.1,
+    "chord": 0.0417,
+    "radius_est": 0.029,
+    "n_beziers": 1
+   },
+   {
+    "at_uv": [
+     0.1168,
+     0.1585
+    ],
+    "turn_deg": -91.3,
+    "chord": 0.3383,
+    "radius_est": 0.2365,
+    "n_beziers": 3
+   },
+   {
+    "at_uv": [
+     0.0498,
+     0.9103
+    ],
+    "turn_deg": -88.6,
+    "chord": 0.0614,
+    "radius_est": 0.044,
+    "n_beziers": 2
+   }
+  ],
+  "right_purple": [
+   {
+    "at_uv": [
+     0.578,
+     0.9664
+    ],
+    "turn_deg": -90.8,
+    "chord": 0.0286,
+    "radius_est": 0.0201,
+    "n_beziers": 1
+   },
+   {
+    "at_uv": [
+     0.9463,
+     0.9527
+    ],
+    "turn_deg": -81.5,
+    "chord": 0.0714,
+    "radius_est": 0.0547,
+    "n_beziers": 2
+   },
+   {
+    "at_uv": [
+     0.9079,
+     0.059
+    ],
+    "turn_deg": -86.9,
+    "chord": 0.1111,
+    "radius_est": 0.0808,
+    "n_beziers": 2
+   },
+   {
+    "at_uv": [
+     -0.0185,
+     0.9614
+    ],
+    "turn_deg": -94.9,
+    "chord": 0.0335,
+    "radius_est": 0.0228,
+    "n_beziers": 1
+   },
+   {
+    "at_uv": [
+     0.3903,
+     0.9615
+    ],
+    "turn_deg": -84.9,
+    "chord": 0.0356,
+    "radius_est": 0.0264,
+    "n_beziers": 1
+   },
+   {
+    "at_uv": [
+     0.4512,
+     0.3524
+    ],
+    "turn_deg": 119.4,
+    "chord": 0.1481,
+    "radius_est": 0.0857,
+    "n_beziers": 3
+   },
+   {
+    "at_uv": [
+     0.5653,
+     0.3558
+    ],
+    "turn_deg": 31.9,
+    "chord": 0.0621,
+    "radius_est": 0.113,
+    "n_beziers": 1
+   }
+  ]
+ },
+ "iou_vs_each_face": {
+  "top_cyan": 0.8948,
+  "left_blue": 0.7705,
+  "right_purple": 0.9255
+ },
+ "outline_uv": [
+  [
+   -0.0307,
+   0.2773
+  ],
+  [
+   -0.0307,
+   0.9481
+  ],
+  [
+   -0.02995,
+   0.9548
+  ],
+  [
+   -0.02772,
+   0.96116
+  ],
+  [
+   -0.02413,
+   0.96687
+  ],
+  [
+   -0.01937,
+   0.97163
+  ],
+  [
+   -0.01366,
+   0.97522
+  ],
+  [
+   -0.0073,
+   0.97745
+  ],
+  [
+   -0.0006,
+   0.9782
+  ],
+  [
+   0.3996,
+   0.9782
+  ],
+  [
+   0.3996,
+   0.3751
+  ],
+  [
+   0.40141,
+   0.35906
+  ],
+  [
+   0.40674,
+   0.34382
+  ],
+  [
+   0.41533,
+   0.33015
+  ],
+  [
+   0.42675,
+   0.31873
+  ],
+  [
+   0.44042,
+   0.31014
+  ],
+  [
+   0.45566,
+   0.30481
+  ],
+  [
+   0.4986,
+   0.303
+  ],
+  [
+   0.51464,
+   0.30481
+  ],
+  [
+   0.52988,
+   0.31014
+  ],
+  [
+   0.54355,
+   0.31873
+  ],
+  [
+   0.55497,
+   0.33015
+  ],
+  [
+   0.56356,
+   0.34382
+  ],
+  [
+   0.56889,
+   0.35906
+  ],
+  [
+   0.5707,
+   0.3751
+  ],
+  [
+   0.5707,
+   0.9782
+  ],
+  [
+   0.911,
+   0.9782
+  ],
+  [
+   0.91696,
+   0.97753
+  ],
+  [
+   0.92263,
+   0.97555
+  ],
+  [
+   0.92771,
+   0.97235
+  ],
+  [
+   0.93195,
+   0.96811
+  ],
+  [
+   0.93515,
+   0.96303
+  ],
+  [
+   0.93713,
+   0.95736
+  ],
+  [
+   0.9378,
+   0.9514
+  ],
+  [
+   0.9378,
+   0.0649
+  ],
+  [
+   0.93695,
+   0.05736
+  ],
+  [
+   0.93444,
+   0.05019
+  ],
+  [
+   0.9304,
+   0.04376
+  ],
+  [
+   0.92504,
+   0.0384
+  ],
+  [
+   0.91861,
+   0.03436
+  ],
+  [
+   0.91144,
+   0.03185
+  ],
+  [
+   0.9039,
+   0.031
+  ],
+  [
+   0.5464,
+   0.031
+  ],
+  [
+   0.5464,
+   0.0697
+  ],
+  [
+   0.1769,
+   0.0697
+  ],
+  [
+   0.1307,
+   0.0749
+  ],
+  [
+   0.08683,
+   0.09026
+  ],
+  [
+   0.04746,
+   0.11499
+  ],
+  [
+   0.01459,
+   0.14786
+  ],
+  [
+   -0.01014,
+   0.18723
+  ],
+  [
+   -0.0255,
+   0.2311
+  ]
+ ]
+}
