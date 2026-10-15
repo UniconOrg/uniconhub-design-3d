@@ -1,6 +1,6 @@
 {
   "disclaimer": "Estudio FDM exploratorio. Ningún proveedor, impresora, material ni boquilla ha sido confirmado por el usuario. Perfil supuesto: Original Prusa MK4S 0.4 nozzle + Prusament PLA, '0.20mm STRUCTURAL @MK4S 0.4' (PrusaResearch.ini de PrusaSlicer 2.9.6). El G-code NO es para producción y no se envía a ninguna impresora.",
-  "generated": "2026-10-15T17:46:10+00:00",
+  "generated": "2026-10-15T17:55:15+00:00",
   "slicer": "PrusaSlicer 2.9.6 (prusa-slicer-console.exe, Windows portable, run from WSL)",
   "profile": {
     "file": "slicer/profiles/mk4s-0.4-pla-0.20structural.ini",
@@ -47,7 +47,7 @@
     "base": {
       "log": "slicer/logs/base.log",
       "stl": "cad/STL/base.stl",
-      "stl_md5": "e19570a2af3ee80461bf1474b7336ce6",
+      "stl_md5": "e43646e12fe7e3358fc362a7f4f9908a",
       "extra_args": "",
       "info": {
         "size_x": 150.0,
@@ -62,34 +62,34 @@
         "number_of_facets": 21578,
         "manifold": "yes",
         "number_of_parts": 1,
-        "volume": 256857.515625,
-        "EXIT": "0 ELAPSED_S=0.228"
+        "volume": 256857.328125,
+        "EXIT": "0 ELAPSED_S=2.429"
       },
       "steps": {
         "info": {
           "command": "\"$PRUSA_CLI\" --info \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\base.stl",
           "exit": 0,
-          "elapsed_s": 0.228
+          "elapsed_s": 2.429
         },
         "export-3mf": {
           "command": "\"$PRUSA_CLI\" --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-3mf -o slicer\\\\projects\\\\base.3mf \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\base.stl",
           "exit": 0,
-          "elapsed_s": 0.412
+          "elapsed_s": 5.518
         },
         "export-gcode": {
           "command": "\"$PRUSA_CLI\" --loglevel 3 --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-gcode -o slicer\\\\NO_USAR_EN_IMPRESORA\\\\base.gcode \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\base.stl",
           "exit": 0,
-          "elapsed_s": 1.121
+          "elapsed_s": 6.928
         }
       },
       "console_warnings": [],
       "feature_stats": {
         "Perimeter": {
-          "time_s": 728.14,
+          "time_s": 728.2,
           "filament_m": 1.714
         },
         "Externalperimeter": {
-          "time_s": 1266.51,
+          "time_s": 1266.45,
           "filament_m": 1.75
         },
         "Overhangperimeter": {
@@ -97,15 +97,15 @@
           "filament_m": 0.003
         },
         "Internalinfill": {
-          "time_s": 3772.94,
-          "filament_m": 14.402
+          "time_s": 3773.34,
+          "filament_m": 14.403
         },
         "Solidinfill": {
-          "time_s": 1667.07,
+          "time_s": 1666.97,
           "filament_m": 6.659
         },
         "Topsolidinfill": {
-          "time_s": 368.96,
+          "time_s": 369.01,
           "filament_m": 0.873
         },
         "Bridgeinfill": {
@@ -117,18 +117,18 @@
           "filament_m": 0.019
         },
         "Travel": {
-          "time_s": 168.05,
+          "time_s": 167.58,
           "filament_m": 0.0
         },
         "Total": {
-          "time_s": 8502.04,
-          "filament_m": 26.683
+          "time_s": 8502.5,
+          "filament_m": 26.684
         }
       },
       "stl_bytes": 1078984,
       "gcode": {
         "gcode": "slicer/NO_USAR_EN_IMPRESORA/base.gcode",
-        "bytes": 1522944,
+        "bytes": 1522405,
         "warning_lines": [],
         "layer_changes": 140,
         "support_extrusion_moves": 0,
@@ -140,17 +140,17 @@
           "Perimeter": 170,
           "External perimeter": 320,
           "Solid infill": 27,
-          "Internal infill": 152,
+          "Internal infill": 156,
           "Overhang perimeter": 141,
           "Bridge infill": 1,
           "Top solid infill": 3
         },
         "max_layer_z": 28.0,
-        "filament_mm": 26683.4,
+        "filament_mm": 26684.29,
         "filament_cm3": 64.18,
-        "filament_g": 79.58,
+        "filament_g": 79.59,
         "filament_cost": 2.23,
-        "total_filament_g": 79.58,
+        "total_filament_g": 79.59,
         "time_normal": "2h 21m 42s",
         "time_silent": "2h 25m 20s",
         "time_first_layer": "5m 55s",
@@ -174,11 +174,11 @@
       },
       "project_3mf": {
         "file": "slicer/projects/base.3mf",
-        "bytes": 272264,
+        "bytes": 272263,
         "members": {
           "[Content_Types].xml": 375,
           "_rels/.rels": 411,
-          "3D/3dmodel.model": 1641459,
+          "3D/3dmodel.model": 1641132,
           "Metadata/Prusa_Slicer_wipe_tower_information.xml": 127,
           "Metadata/Slic3r_PE_model.config": 935
         },
@@ -188,11 +188,11 @@
       },
       "project_3mf_with_config": {
         "file": "slicer/projects/base.config.3mf",
-        "bytes": 284643,
+        "bytes": 284616,
         "members": {
           "[Content_Types].xml": 375,
           "_rels/.rels": 411,
-          "3D/3dmodel.model": 1641459,
+          "3D/3dmodel.model": 1641132,
           "Metadata/Prusa_Slicer_wipe_tower_information.xml": 127,
           "Metadata/Slic3r_PE_model.config": 935,
           "Metadata/Slic3r_PE.config": 15727
@@ -205,7 +205,7 @@
     "nucleo": {
       "log": "slicer/logs/nucleo.log",
       "stl": "cad/STL/nucleo.stl",
-      "stl_md5": "4f8937fda12bdb7d20131c48d252ba7d",
+      "stl_md5": "e74b3166b136a7f3fc68b917399a20bf",
       "extra_args": "",
       "info": {
         "size_x": 76.0,
@@ -220,34 +220,34 @@
         "number_of_facets": 1036,
         "manifold": "yes",
         "number_of_parts": 1,
-        "volume": 438169.21875,
-        "EXIT": "0 ELAPSED_S=0.208"
+        "volume": 438169.0,
+        "EXIT": "0 ELAPSED_S=3.599"
       },
       "steps": {
         "info": {
           "command": "\"$PRUSA_CLI\" --info \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\nucleo.stl",
           "exit": 0,
-          "elapsed_s": 0.208
+          "elapsed_s": 3.599
         },
         "export-3mf": {
           "command": "\"$PRUSA_CLI\" --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-3mf -o slicer\\\\projects\\\\nucleo.3mf \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\nucleo.stl",
           "exit": 0,
-          "elapsed_s": 0.247
+          "elapsed_s": 0.859
         },
         "export-gcode": {
           "command": "\"$PRUSA_CLI\" --loglevel 3 --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-gcode -o slicer\\\\NO_USAR_EN_IMPRESORA\\\\nucleo.gcode \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\nucleo.stl",
           "exit": 0,
-          "elapsed_s": 0.868
+          "elapsed_s": 4.937
         }
       },
       "console_warnings": [],
       "feature_stats": {
         "Perimeter": {
-          "time_s": 1544.79,
+          "time_s": 1544.8,
           "filament_m": 3.968
         },
         "Externalperimeter": {
-          "time_s": 2668.38,
+          "time_s": 2668.39,
           "filament_m": 3.997
         },
         "Overhangperimeter": {
@@ -255,11 +255,11 @@
           "filament_m": 0.002
         },
         "Internalinfill": {
-          "time_s": 7291.45,
+          "time_s": 7291.09,
           "filament_m": 26.925
         },
         "Solidinfill": {
-          "time_s": 907.9,
+          "time_s": 907.83,
           "filament_m": 3.304
         },
         "Topsolidinfill": {
@@ -275,18 +275,18 @@
           "filament_m": 0.019
         },
         "Travel": {
-          "time_s": 382.48,
+          "time_s": 384.54,
           "filament_m": 0.0
         },
         "Total": {
-          "time_s": 13397.35,
+          "time_s": 13400.12,
           "filament_m": 39.371
         }
       },
       "stl_bytes": 51884,
       "gcode": {
         "gcode": "slicer/NO_USAR_EN_IMPRESORA/nucleo.gcode",
-        "bytes": 1936585,
+        "bytes": 1930468,
         "warning_lines": [],
         "layer_changes": 380,
         "support_extrusion_moves": 0,
@@ -297,20 +297,20 @@
           "Custom": 2,
           "Perimeter": 524,
           "External perimeter": 532,
-          "Solid infill": 96,
-          "Internal infill": 426,
+          "Solid infill": 95,
+          "Internal infill": 430,
           "Bridge infill": 12,
           "Top solid infill": 7,
           "Overhang perimeter": 16
         },
         "max_layer_z": 76.0,
-        "filament_mm": 39370.99,
+        "filament_mm": 39370.57,
         "filament_cm3": 94.7,
-        "filament_g": 117.43,
+        "filament_g": 117.42,
         "filament_cost": 3.29,
-        "total_filament_g": 117.43,
-        "time_normal": "3h 43m 16s",
-        "time_silent": "3h 52m 34s",
+        "total_filament_g": 117.42,
+        "time_normal": "3h 43m 19s",
+        "time_silent": "3h 52m 37s",
         "time_first_layer": "3m 22s",
         "binary_gcode": "0",
         "brim_width": "0",
@@ -326,17 +326,17 @@
         "support_material_buildplate_only": "0",
         "support_material_threshold": "40",
         "thin_walls": "0",
-        "time_normal_s": 13396,
+        "time_normal_s": 13399,
         "layers_nominal": 380,
         "supports_in_gcode": false
       },
       "project_3mf": {
         "file": "slicer/projects/nucleo.3mf",
-        "bytes": 11267,
+        "bytes": 11473,
         "members": {
           "[Content_Types].xml": 375,
           "_rels/.rels": 411,
-          "3D/3dmodel.model": 73163,
+          "3D/3dmodel.model": 73183,
           "Metadata/Prusa_Slicer_wipe_tower_information.xml": 127,
           "Metadata/Slic3r_PE_model.config": 900
         },
@@ -346,11 +346,11 @@
       },
       "project_3mf_with_config": {
         "file": "slicer/projects/nucleo.config.3mf",
-        "bytes": 16335,
+        "bytes": 16557,
         "members": {
           "[Content_Types].xml": 375,
           "_rels/.rels": 411,
-          "3D/3dmodel.model": 73163,
+          "3D/3dmodel.model": 73183,
           "Metadata/Prusa_Slicer_wipe_tower_information.xml": 127,
           "Metadata/Slic3r_PE_model.config": 900,
           "Metadata/Slic3r_PE.config": 15727
@@ -379,23 +379,23 @@
         "manifold": "yes",
         "number_of_parts": 3,
         "volume": 25763.521484,
-        "EXIT": "0 ELAPSED_S=0.272"
+        "EXIT": "0 ELAPSED_S=1.973"
       },
       "steps": {
         "info": {
           "command": "\"$PRUSA_CLI\" --info \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\probeta_encaje.stl",
           "exit": 0,
-          "elapsed_s": 0.272
+          "elapsed_s": 1.973
         },
         "export-3mf": {
           "command": "\"$PRUSA_CLI\" --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-3mf -o slicer\\\\projects\\\\probeta_encaje.3mf \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\probeta_encaje.stl",
           "exit": 0,
-          "elapsed_s": 0.398
+          "elapsed_s": 1.851
         },
         "export-gcode": {
           "command": "\"$PRUSA_CLI\" --loglevel 3 --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-gcode -o slicer\\\\NO_USAR_EN_IMPRESORA\\\\probeta_encaje.gcode \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\probeta_encaje.stl",
           "exit": 0,
-          "elapsed_s": 2.046
+          "elapsed_s": 7.361
         }
       },
       "console_warnings": [
@@ -523,61 +523,65 @@
     "soporte": {
       "log": "slicer/logs/soporte.log",
       "stl": "cad/STL/soporte.stl",
-      "stl_md5": "7ab42974cb82ea0070f8fc875e72908c",
+      "stl_md5": "b5d9e2c9d89a45a5e9eae65aa71afae5",
       "extra_args": "",
       "info": {
-        "size_x": 77.166168,
-        "size_y": 85.449341,
-        "size_z": 38.917027,
-        "min_x": -38.591049,
-        "min_y": -43.810059,
-        "min_z": -0.0,
-        "max_x": 38.575119,
-        "max_y": 41.639282,
-        "max_z": 38.917027,
+        "size_x": 77.166166,
+        "size_y": 87.482162,
+        "size_z": 39.440346,
+        "min_x": -46.104919,
+        "min_y": -32.886009,
+        "min_z": 0.0,
+        "max_x": 31.061247,
+        "max_y": 54.596153,
+        "max_z": 39.440346,
         "number_of_facets": 1060,
         "manifold": "yes",
         "number_of_parts": 1,
-        "volume": 67439.34375,
-        "EXIT": "0 ELAPSED_S=0.229"
+        "volume": 84457.007812,
+        "EXIT": "0 ELAPSED_S=0.786"
       },
       "steps": {
         "info": {
           "command": "\"$PRUSA_CLI\" --info \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 0.229
+          "elapsed_s": 0.786
         },
         "export-3mf": {
           "command": "\"$PRUSA_CLI\" --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-3mf -o slicer\\\\projects\\\\soporte.3mf \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 0.246
+          "elapsed_s": 1.109
         },
         "export-gcode": {
           "command": "\"$PRUSA_CLI\" --loglevel 3 --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-gcode -o slicer\\\\NO_USAR_EN_IMPRESORA\\\\soporte.gcode \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 0.774
+          "elapsed_s": 3.839
         }
       },
       "console_warnings": [],
       "feature_stats": {
         "Perimeter": {
-          "time_s": 425.32,
-          "filament_m": 1.01
+          "time_s": 493.93,
+          "filament_m": 1.203
         },
         "Externalperimeter": {
-          "time_s": 716.35,
-          "filament_m": 1.03
+          "time_s": 843.84,
+          "filament_m": 1.227
         },
         "Internalinfill": {
-          "time_s": 1111.7,
-          "filament_m": 3.904
+          "time_s": 1403.16,
+          "filament_m": 4.963
         },
         "Solidinfill": {
-          "time_s": 583.51,
-          "filament_m": 2.006
+          "time_s": 597.25,
+          "filament_m": 2.005
+        },
+        "Topsolidinfill": {
+          "time_s": 1.16,
+          "filament_m": 0.001
         },
         "Bridgeinfill": {
-          "time_s": 3.79,
+          "time_s": 3.78,
           "filament_m": 0.005
         },
         "Custom": {
@@ -585,40 +589,41 @@
           "filament_m": 0.019
         },
         "Travel": {
-          "time_s": 212.34,
+          "time_s": 259.4,
           "filament_m": 0.0
         },
         "Total": {
-          "time_s": 3129.87,
-          "filament_m": 7.973
+          "time_s": 3694.43,
+          "filament_m": 9.423
         }
       },
       "stl_bytes": 53084,
       "gcode": {
         "gcode": "slicer/NO_USAR_EN_IMPRESORA/soporte.gcode",
-        "bytes": 883404,
+        "bytes": 987560,
         "warning_lines": [],
-        "layer_changes": 194,
+        "layer_changes": 197,
         "support_extrusion_moves": 0,
         "support_interface_moves": 0,
         "support_z_range": null,
         "support_xy_bbox": null,
         "feature_types": {
           "Custom": 2,
-          "Perimeter": 291,
-          "External perimeter": 294,
-          "Solid infill": 158,
-          "Internal infill": 238,
-          "Bridge infill": 2
+          "Perimeter": 315,
+          "External perimeter": 317,
+          "Solid infill": 160,
+          "Internal infill": 231,
+          "Bridge infill": 1,
+          "Top solid infill": 3
         },
-        "max_layer_z": 38.8,
-        "filament_mm": 7973.0,
-        "filament_cm3": 19.18,
-        "filament_g": 23.78,
-        "filament_cost": 0.67,
-        "total_filament_g": 23.78,
-        "time_normal": "52m 9s",
-        "time_silent": "54m 39s",
+        "max_layer_z": 39.4,
+        "filament_mm": 9423.16,
+        "filament_cm3": 22.67,
+        "filament_g": 28.11,
+        "filament_cost": 0.79,
+        "total_filament_g": 28.11,
+        "time_normal": "1h 1m 34s",
+        "time_silent": "1h 4m 36s",
         "time_first_layer": "2m 9s",
         "binary_gcode": "0",
         "brim_width": "0",
@@ -634,19 +639,19 @@
         "support_material_buildplate_only": "0",
         "support_material_threshold": "40",
         "thin_walls": "0",
-        "time_normal_s": 3129,
-        "layers_nominal": 194,
+        "time_normal_s": 3694,
+        "layers_nominal": 197,
         "supports_in_gcode": false
       },
       "project_3mf": {
         "file": "slicer/projects/soporte.3mf",
-        "bytes": 16826,
+        "bytes": 16981,
         "members": {
           "[Content_Types].xml": 375,
           "_rels/.rels": 411,
-          "3D/3dmodel.model": 78597,
+          "3D/3dmodel.model": 77753,
           "Metadata/Prusa_Slicer_wipe_tower_information.xml": 127,
-          "Metadata/Slic3r_PE_model.config": 1011
+          "Metadata/Slic3r_PE_model.config": 1007
         },
         "has_print_config": false,
         "has_model_config": true,
@@ -654,13 +659,13 @@
       },
       "project_3mf_with_config": {
         "file": "slicer/projects/soporte.config.3mf",
-        "bytes": 21965,
+        "bytes": 22103,
         "members": {
           "[Content_Types].xml": 375,
           "_rels/.rels": 411,
-          "3D/3dmodel.model": 78597,
+          "3D/3dmodel.model": 77753,
           "Metadata/Prusa_Slicer_wipe_tower_information.xml": 127,
-          "Metadata/Slic3r_PE_model.config": 1011,
+          "Metadata/Slic3r_PE_model.config": 1007,
           "Metadata/Slic3r_PE.config": 15727
         },
         "has_print_config": true,
@@ -671,69 +676,73 @@
     "soporte_a_sup": {
       "log": "slicer/logs/soporte_a_sup.log",
       "stl": "cad/STL/soporte.stl",
-      "stl_md5": "7ab42974cb82ea0070f8fc875e72908c",
+      "stl_md5": "b5d9e2c9d89a45a5e9eae65aa71afae5",
       "extra_args": "--support-material --support-material-auto --support-material-buildplate-only",
       "info": {
-        "size_x": 77.166168,
-        "size_y": 85.449341,
-        "size_z": 38.917027,
-        "min_x": -38.591049,
-        "min_y": -43.810059,
-        "min_z": -0.0,
-        "max_x": 38.575119,
-        "max_y": 41.639282,
-        "max_z": 38.917027,
+        "size_x": 77.166166,
+        "size_y": 87.482162,
+        "size_z": 39.440346,
+        "min_x": -46.104919,
+        "min_y": -32.886009,
+        "min_z": 0.0,
+        "max_x": 31.061247,
+        "max_y": 54.596153,
+        "max_z": 39.440346,
         "number_of_facets": 1060,
         "manifold": "yes",
         "number_of_parts": 1,
-        "volume": 67439.34375,
-        "EXIT": "0 ELAPSED_S=0.280"
+        "volume": 84457.007812,
+        "EXIT": "0 ELAPSED_S=0.823"
       },
       "steps": {
         "info": {
           "command": "\"$PRUSA_CLI\" --info \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 0.28
+          "elapsed_s": 0.823
         },
         "export-3mf": {
           "command": "\"$PRUSA_CLI\" --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --support-material --support-material-auto --support-material-buildplate-only --export-3mf -o slicer\\\\projects\\\\soporte_a_sup.3mf \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 0.232
+          "elapsed_s": 0.924
         },
         "export-gcode": {
           "command": "\"$PRUSA_CLI\" --loglevel 3 --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --support-material --support-material-auto --support-material-buildplate-only --export-gcode -o slicer\\\\NO_USAR_EN_IMPRESORA\\\\soporte_a_sup.gcode \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 0.879
+          "elapsed_s": 4.839
         }
       },
       "console_warnings": [],
       "feature_stats": {
         "Perimeter": {
-          "time_s": 425.32,
-          "filament_m": 1.01
+          "time_s": 493.94,
+          "filament_m": 1.203
         },
         "Externalperimeter": {
-          "time_s": 716.35,
-          "filament_m": 1.03
+          "time_s": 843.84,
+          "filament_m": 1.227
         },
         "Internalinfill": {
-          "time_s": 1111.7,
-          "filament_m": 3.904
+          "time_s": 1403.16,
+          "filament_m": 4.963
         },
         "Solidinfill": {
-          "time_s": 583.51,
-          "filament_m": 2.006
+          "time_s": 597.25,
+          "filament_m": 2.005
+        },
+        "Topsolidinfill": {
+          "time_s": 1.16,
+          "filament_m": 0.001
         },
         "Bridgeinfill": {
-          "time_s": 3.79,
+          "time_s": 3.78,
           "filament_m": 0.005
         },
         "Supportmaterial": {
-          "time_s": 13.29,
-          "filament_m": 0.02
+          "time_s": 13.28,
+          "filament_m": 0.022
         },
         "Supportmaterialinterface": {
-          "time_s": 3.27,
+          "time_s": 3.32,
           "filament_m": 0.005
         },
         "Custom": {
@@ -741,50 +750,51 @@
           "filament_m": 0.019
         },
         "Travel": {
-          "time_s": 223.46,
+          "time_s": 266.7,
           "filament_m": 0.0
         },
         "Total": {
-          "time_s": 3160.55,
-          "filament_m": 7.998
+          "time_s": 3721.07,
+          "filament_m": 9.45
         }
       },
       "stl_bytes": 53084,
       "gcode": {
         "gcode": "slicer/NO_USAR_EN_IMPRESORA/soporte_a_sup.gcode",
-        "bytes": 904104,
+        "bytes": 1004771,
         "warning_lines": [],
-        "layer_changes": 212,
-        "support_extrusion_moves": 136,
-        "support_interface_moves": 66,
+        "layer_changes": 215,
+        "support_extrusion_moves": 92,
+        "support_interface_moves": 54,
         "support_z_range": [
           0.2,
           6.8
         ],
         "support_xy_bbox": {
-          "min_x": 109.407,
-          "min_y": 104.39,
-          "max_x": 140.496,
-          "max_y": 107.564
+          "min_x": 109.436,
+          "min_y": 105.386,
+          "max_x": 140.586,
+          "max_y": 108.551
         },
         "feature_types": {
           "Custom": 2,
           "Support material": 21,
-          "Perimeter": 291,
-          "External perimeter": 294,
-          "Solid infill": 158,
-          "Internal infill": 238,
+          "Perimeter": 315,
+          "External perimeter": 317,
+          "Solid infill": 160,
+          "Internal infill": 231,
           "Support material interface": 3,
-          "Bridge infill": 2
+          "Bridge infill": 1,
+          "Top solid infill": 3
         },
-        "max_layer_z": 38.8,
-        "filament_mm": 7997.59,
-        "filament_cm3": 19.24,
-        "filament_g": 23.85,
-        "filament_cost": 0.67,
-        "total_filament_g": 23.85,
-        "time_normal": "52m 40s",
-        "time_silent": "55m 13s",
+        "max_layer_z": 39.4,
+        "filament_mm": 9450.32,
+        "filament_cm3": 22.73,
+        "filament_g": 28.19,
+        "filament_cost": 0.79,
+        "total_filament_g": 28.19,
+        "time_normal": "1h 2m 1s",
+        "time_silent": "1h 5m 4s",
         "time_first_layer": "2m 11s",
         "binary_gcode": "0",
         "brim_width": "0",
@@ -800,19 +810,19 @@
         "support_material_buildplate_only": "1",
         "support_material_threshold": "40",
         "thin_walls": "0",
-        "time_normal_s": 3160,
-        "layers_nominal": 194,
+        "time_normal_s": 3721,
+        "layers_nominal": 197,
         "supports_in_gcode": true
       },
       "project_3mf": {
         "file": "slicer/projects/soporte_a_sup.3mf",
-        "bytes": 16835,
+        "bytes": 16992,
         "members": {
           "[Content_Types].xml": 375,
           "_rels/.rels": 411,
-          "3D/3dmodel.model": 78609,
+          "3D/3dmodel.model": 77765,
           "Metadata/Prusa_Slicer_wipe_tower_information.xml": 127,
-          "Metadata/Slic3r_PE_model.config": 1011
+          "Metadata/Slic3r_PE_model.config": 1007
         },
         "has_print_config": false,
         "has_model_config": true,
@@ -820,13 +830,13 @@
       },
       "project_3mf_with_config": {
         "file": "slicer/projects/soporte_a_sup.config.3mf",
-        "bytes": 21976,
+        "bytes": 22114,
         "members": {
           "[Content_Types].xml": 375,
           "_rels/.rels": 411,
-          "3D/3dmodel.model": 78609,
+          "3D/3dmodel.model": 77765,
           "Metadata/Prusa_Slicer_wipe_tower_information.xml": 127,
-          "Metadata/Slic3r_PE_model.config": 1011,
+          "Metadata/Slic3r_PE_model.config": 1007,
           "Metadata/Slic3r_PE.config": 15727
         },
         "has_print_config": true,
@@ -837,131 +847,131 @@
     "soporte_b_sup": {
       "log": "slicer/logs/soporte_b_sup.log",
       "stl": "cad/STL/soporte.stl",
-      "stl_md5": "7ab42974cb82ea0070f8fc875e72908c",
+      "stl_md5": "b5d9e2c9d89a45a5e9eae65aa71afae5",
       "extra_args": "--rotate-x 180 --support-material --support-material-auto --support-material-buildplate-only",
       "info": {
-        "size_x": 77.166168,
-        "size_y": 85.449341,
-        "size_z": 38.917027,
-        "min_x": -38.591049,
-        "min_y": -43.810059,
-        "min_z": -0.0,
-        "max_x": 38.575119,
-        "max_y": 41.639282,
-        "max_z": 38.917027,
+        "size_x": 77.166166,
+        "size_y": 87.482162,
+        "size_z": 39.440346,
+        "min_x": -46.104919,
+        "min_y": -32.886009,
+        "min_z": 0.0,
+        "max_x": 31.061247,
+        "max_y": 54.596153,
+        "max_z": 39.440346,
         "number_of_facets": 1060,
         "manifold": "yes",
         "number_of_parts": 1,
-        "volume": 67439.34375,
-        "EXIT": "0 ELAPSED_S=0.226"
+        "volume": 84457.007812,
+        "EXIT": "0 ELAPSED_S=1.072"
       },
       "steps": {
         "info": {
           "command": "\"$PRUSA_CLI\" --info \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 0.226
+          "elapsed_s": 1.072
         },
         "export-3mf": {
           "command": "\"$PRUSA_CLI\" --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --rotate-x 180 --support-material --support-material-auto --support-material-buildplate-only --export-3mf -o slicer\\\\projects\\\\soporte_b_sup.3mf \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 0.248
+          "elapsed_s": 0.909
         },
         "export-gcode": {
           "command": "\"$PRUSA_CLI\" --loglevel 3 --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --rotate-x 180 --support-material --support-material-auto --support-material-buildplate-only --export-gcode -o slicer\\\\NO_USAR_EN_IMPRESORA\\\\soporte_b_sup.gcode \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 1.523
+          "elapsed_s": 6.414
         }
       },
       "console_warnings": [],
       "feature_stats": {
         "Perimeter": {
-          "time_s": 455.5,
-          "filament_m": 1.012
+          "time_s": 526.76,
+          "filament_m": 1.201
         },
         "Externalperimeter": {
-          "time_s": 585.05,
-          "filament_m": 0.836
+          "time_s": 714.92,
+          "filament_m": 1.028
         },
         "Overhangperimeter": {
-          "time_s": 386.19,
+          "time_s": 386.17,
           "filament_m": 0.196
         },
         "Internalinfill": {
-          "time_s": 1109.19,
-          "filament_m": 3.913
+          "time_s": 1391.0,
+          "filament_m": 4.946
         },
         "Solidinfill": {
-          "time_s": 406.89,
+          "time_s": 411.71,
           "filament_m": 1.532
         },
         "Topsolidinfill": {
-          "time_s": 118.24,
+          "time_s": 118.2,
           "filament_m": 0.266
         },
         "Bridgeinfill": {
-          "time_s": 152.2,
-          "filament_m": 0.38
+          "time_s": 152.84,
+          "filament_m": 0.379
         },
         "Supportmaterial": {
-          "time_s": 1371.38,
-          "filament_m": 3.867
+          "time_s": 1158.58,
+          "filament_m": 3.016
         },
         "Supportmaterialinterface": {
-          "time_s": 595.22,
-          "filament_m": 0.589
+          "time_s": 596.59,
+          "filament_m": 0.59
         },
         "Custom": {
           "time_s": 5.41,
           "filament_m": 0.019
         },
         "Travel": {
-          "time_s": 319.08,
+          "time_s": 345.24,
           "filament_m": 0.0
         },
         "Total": {
-          "time_s": 5594.82,
-          "filament_m": 12.61
+          "time_s": 5912.04,
+          "filament_m": 13.173
         }
       },
       "stl_bytes": 53084,
       "gcode": {
         "gcode": "slicer/NO_USAR_EN_IMPRESORA/soporte_b_sup.gcode",
-        "bytes": 1878979,
+        "bytes": 1895314,
         "warning_lines": [],
-        "layer_changes": 205,
-        "support_extrusion_moves": 8590,
-        "support_interface_moves": 15717,
+        "layer_changes": 197,
+        "support_extrusion_moves": 7296,
+        "support_interface_moves": 15741,
         "support_z_range": [
           0.2,
-          32.8
+          28.4
         ],
         "support_xy_bbox": {
-          "min_x": 83.355,
-          "min_y": 72.315,
-          "max_x": 166.137,
-          "max_y": 150.768
+          "min_x": 83.863,
+          "min_y": 74.584,
+          "max_x": 167.252,
+          "max_y": 151.617
         },
         "feature_types": {
           "Custom": 2,
           "Support material interface": 167,
           "Support material": 187,
-          "External perimeter": 453,
-          "Overhang perimeter": 169,
-          "Perimeter": 290,
-          "Solid infill": 154,
-          "Internal infill": 251,
-          "Bridge infill": 3,
-          "Top solid infill": 2
+          "External perimeter": 490,
+          "Overhang perimeter": 176,
+          "Perimeter": 318,
+          "Solid infill": 163,
+          "Internal infill": 254,
+          "Bridge infill": 5,
+          "Top solid infill": 3
         },
-        "max_layer_z": 39.0,
-        "filament_mm": 12610.17,
-        "filament_cm3": 30.33,
-        "filament_g": 37.61,
-        "filament_cost": 1.05,
-        "total_filament_g": 37.61,
-        "time_normal": "1h 33m 15s",
-        "time_silent": "1h 36m 23s",
-        "time_first_layer": "3m 29s",
+        "max_layer_z": 39.4,
+        "filament_mm": 13172.73,
+        "filament_cm3": 31.68,
+        "filament_g": 39.29,
+        "filament_cost": 1.1,
+        "total_filament_g": 39.29,
+        "time_normal": "1h 38m 32s",
+        "time_silent": "1h 42m 6s",
+        "time_first_layer": "3m 27s",
         "binary_gcode": "0",
         "brim_width": "0",
         "fill_density": "15%",
@@ -976,19 +986,19 @@
         "support_material_buildplate_only": "1",
         "support_material_threshold": "40",
         "thin_walls": "0",
-        "time_normal_s": 5595,
-        "layers_nominal": 195,
+        "time_normal_s": 5912,
+        "layers_nominal": 197,
         "supports_in_gcode": true
       },
       "project_3mf": {
         "file": "slicer/projects/soporte_b_sup.3mf",
-        "bytes": 16927,
+        "bytes": 16854,
         "members": {
           "[Content_Types].xml": 375,
           "_rels/.rels": 411,
-          "3D/3dmodel.model": 79756,
+          "3D/3dmodel.model": 79362,
           "Metadata/Prusa_Slicer_wipe_tower_information.xml": 127,
-          "Metadata/Slic3r_PE_model.config": 1002
+          "Metadata/Slic3r_PE_model.config": 1022
         },
         "has_print_config": false,
         "has_model_config": true,
@@ -996,13 +1006,13 @@
       },
       "project_3mf_with_config": {
         "file": "slicer/projects/soporte_b_sup.config.3mf",
-        "bytes": 22096,
+        "bytes": 21915,
         "members": {
           "[Content_Types].xml": 375,
           "_rels/.rels": 411,
-          "3D/3dmodel.model": 79756,
+          "3D/3dmodel.model": 79362,
           "Metadata/Prusa_Slicer_wipe_tower_information.xml": 127,
-          "Metadata/Slic3r_PE_model.config": 1002,
+          "Metadata/Slic3r_PE_model.config": 1022,
           "Metadata/Slic3r_PE.config": 15727
         },
         "has_print_config": true,
@@ -1029,23 +1039,23 @@
         "manifold": "yes",
         "number_of_parts": 1,
         "volume": 48321.542969,
-        "EXIT": "0 ELAPSED_S=0.471"
+        "EXIT": "0 ELAPSED_S=0.986"
       },
       "steps": {
         "info": {
           "command": "\"$PRUSA_CLI\" --info \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\u_tile.stl",
           "exit": 0,
-          "elapsed_s": 0.471
+          "elapsed_s": 0.986
         },
         "export-3mf": {
           "command": "\"$PRUSA_CLI\" --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --rotate-x 180 --export-3mf -o slicer\\\\projects\\\\u_tile.3mf \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\u_tile.stl",
           "exit": 0,
-          "elapsed_s": 0.52
+          "elapsed_s": 2.325
         },
         "export-gcode": {
           "command": "\"$PRUSA_CLI\" --loglevel 3 --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --rotate-x 180 --export-gcode -o slicer\\\\NO_USAR_EN_IMPRESORA\\\\u_tile.gcode \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\u_tile.stl",
           "exit": 0,
-          "elapsed_s": 1.97
+          "elapsed_s": 4.957
         }
       },
       "console_warnings": [],
@@ -1182,23 +1192,23 @@
         "manifold": "yes",
         "number_of_parts": 1,
         "volume": 48321.542969,
-        "EXIT": "0 ELAPSED_S=0.272"
+        "EXIT": "0 ELAPSED_S=1.544"
       },
       "steps": {
         "info": {
           "command": "\"$PRUSA_CLI\" --info \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\u_tile.stl",
           "exit": 0,
-          "elapsed_s": 0.272
+          "elapsed_s": 1.544
         },
         "export-3mf": {
           "command": "\"$PRUSA_CLI\" --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --rotate-x 180 --duplicate 3 --export-3mf -o slicer\\\\projects\\\\u_tile_x3.3mf \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\u_tile.stl",
           "exit": 0,
-          "elapsed_s": 0.297
+          "elapsed_s": 1.286
         },
         "export-gcode": {
           "command": "\"$PRUSA_CLI\" --loglevel 3 --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-gcode -o slicer\\\\NO_USAR_EN_IMPRESORA\\\\u_tile_x3.gcode \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\projects\\\\u_tile_x3.3mf",
           "exit": 0,
-          "elapsed_s": 1.024
+          "elapsed_s": 2.15
         }
       },
       "console_warnings": [],
@@ -1319,9 +1329,9 @@
   },
   "totals": {
     "trofeo (3 u_tile + nucleo + soporte + base)": {
-      "time_normal_s": 32851,
-      "filament_g": 282.74,
-      "filament_mm": 94796.4,
+      "time_normal_s": 33419,
+      "filament_g": 287.07,
+      "filament_mm": 96247.0,
       "parts": {
         "u_tile": 3,
         "nucleo": 1,
@@ -1329,12 +1339,12 @@
         "soporte": 1
       },
       "complete": true,
-      "time_normal": "9h 7m 31s"
+      "time_normal": "9h 16m 59s"
     },
     "trofeo usando la placa u_tile_x3 en vez de 3 tiles sueltos": {
-      "time_normal_s": 32805,
-      "filament_g": 282.62,
-      "filament_mm": 94758.4,
+      "time_normal_s": 33373,
+      "filament_g": 286.95,
+      "filament_mm": 96209.0,
       "parts": {
         "u_tile_x3": 1,
         "nucleo": 1,
@@ -1342,7 +1352,7 @@
         "base": 1
       },
       "complete": true,
-      "time_normal": "9h 6m 45s"
+      "time_normal": "9h 16m 13s"
     },
     "probeta_encaje": {
       "time_normal_s": 2619,
