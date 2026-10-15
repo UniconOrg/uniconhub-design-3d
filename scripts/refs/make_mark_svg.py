@@ -5,7 +5,9 @@ import json, sys, argparse
 ap = argparse.ArgumentParser(); ap.add_argument("src"); ap.add_argument("out"); ap.add_argument("--max-x", type=float, default=180.0)
 a = ap.parse_args()
 paths = json.load(open(a.src))
-keep = [p for p in paths if p["i"] != 0 and p["bbox"][0] < a.max_x]
+def is_paper(fill):
+    return fill is None or all(int(fill[i:i+2], 16) >= 0xF0 for i in (1, 3, 5))
+keep = [p for p in paths if p["i"] != 0 and p["bbox"][0] < a.max_x and not is_paper(p["fill"])]
 x0 = min(p["bbox"][0] for p in keep); y0 = min(p["bbox"][1] for p in keep)
 x1 = max(p["bbox"][2] for p in keep); y1 = max(p["bbox"][3] for p in keep)
 def d_of(p):

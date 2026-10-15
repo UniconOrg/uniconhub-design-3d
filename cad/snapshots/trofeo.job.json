@@ -1,0 +1,11 @@
+{
+  "input": "cad/STEP/trofeo.step",
+  "mode": "view",
+  "outputs": [
+    { "path": "cad/snapshots/trofeo_3q.png", "camera": { "direction": [0.55, -1, 0.45] } },
+    { "path": "cad/snapshots/trofeo_front.png", "camera": "front" },
+    { "path": "cad/snapshots/trofeo_right.png", "camera": "right" },
+    { "path": "cad/snapshots/trofeo_back.png", "camera": { "direction": [-0.4, 1, 0.3] } }
+  ],
+  "output": { "viewLabels": true, "padding": 0.08, "sizeProfile": "simple" }
+}

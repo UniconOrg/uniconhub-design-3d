@@ -14,20 +14,25 @@
     "size": 70.0,
     "_size": "lado del cuadrado envolvente de la U (= core_side - 2*face_margin)",
     "thickness": 12.0,
-    "visible_chamfer": 1.5,
-    "_visible_chamfer": "chamfer 45° en las aristas de la cara vista; imprimible con la cara vista sobre la cama",
+    "visible_chamfer": 1.0,
+    "_visible_chamfer": "chamfer 45° en las aristas de la cara vista; 1.0 mm es el máximo que admite el escalón de la base de la U (arista recta ~0.9 mm entre redondeos); imprimible con la cara vista sobre la cama",
     "peg_diameter": 4.0,
     "peg_length": 6.0,
     "peg_tip_chamfer": 0.6,
-    "peg_pitch": 36.0,
-    "_peg_pitch": "separación entre los dos pernos integrados (sobre el eje de la U, fuera de la ranura)",
     "letterform": "config/u_letterform.json"
   },
   "joints": {
     "peg_hole_radial_clearance": 0.15,
     "_peg_hole_radial_clearance": "holgura radial nominal perno/agujero. Sin validar físicamente: ver probeta (src/probeta_encaje.py) con variantes",
     "peg_hole_extra_depth": 1.0,
-    "probeta_clearances": [0.05, 0.10, 0.15, 0.20, 0.25, 0.30]
+    "probeta_clearances": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ]
   },
   "pose": {
     "yaw_deg": 32.0,
@@ -37,9 +42,10 @@
     "cube_lowest_point_above_base": 10.0
   },
   "support": {
-    "neck_side": 48.0,
+    "neck_side": 56.0,
     "_neck_side": "cuadrado (en coordenadas locales del cubo) que se extruye desde la cara inferior del cubo hasta cortarse con la base",
-    "peg_pitch": 28.0
+    "peg_pitch": 28.0,
+    "_placement": "el grupo cubo+soporte se desplaza en XY para que su centro de masa (densidad uniforme) caiga sobre el centro de la base; ver src/lib/display.py y reports/validacion.md"
   },
   "base": {
     "width": 150.0,
@@ -48,14 +54,14 @@
     "top_chamfer": 2.0,
     "_dims": "PROVISIONAL. La propuesta decía 150x60x40; se baja la altura y se ensancha el fondo por estabilidad (ver reports/validacion.md)",
     "front_relief_height": 0.6,
-    "mark_height": 12.0,
+    "mark_height": 14.0,
     "title_text": "UniconHub",
     "title_cap_height": 8.0,
     "subtitle_text": "Generación conectándose",
-    "subtitle_cap_height": 3.6,
+    "subtitle_cap_height": 3.8,
     "font_title": "tools/fonts/Roboto-Bold.ttf",
-    "font_subtitle": "tools/fonts/Roboto-Regular.ttf",
-    "_fonts": "Fuente Sugerida.pdf: Heading Roboto, Body Roboto-Light. Light se sustituye por Regular en relieve FDM por grosor de trazo",
+    "font_subtitle": "tools/fonts/Roboto-Bold.ttf",
+    "_fonts": "Fuente Sugerida.pdf: Heading Roboto, Body Roboto-Light. En relieve FDM 0.4 mm el trazo de Light/Regular a 3.8 mm de altura de mayúscula queda < 0.5 mm, por eso el subtítulo usa Roboto-Bold (trazo ≈ 0.8 mm)",
     "mark_svg": "references/derived/mark-isotipo.svg"
   },
   "colors": {
@@ -64,7 +70,11 @@
     "blue": "#1E39FF",
     "purple": "#C34EFF",
     "black": "#1C1C1E",
-    "assignment": {"top": "cyan", "front": "blue", "right": "purple"},
+    "assignment": {
+      "top": "cyan",
+      "front": "blue",
+      "right": "purple"
+    },
     "_assignment": "según el boceto elegido (render de ChatGPT) y la propuesta: superior cian, frontal azul, lateral derecha morada"
   },
   "material": {
@@ -72,5 +82,11 @@
     "filament": "PLA (sugerido en la propuesta; sin confirmar)",
     "density_g_cm3_solid": 1.24,
     "_density": "solo para estimaciones de estabilidad con densidad uniforme; las piezas impresas con relleno pesan menos"
+  },
+  "orientation_deg": {
+    "top": 90.0,
+    "front": 0.0,
+    "right": 0.0,
+    "_about": "giro en el plano de cada cara (grados, sobre la normal saliente). 0 = ranura abriendo hacia +v del marco de la cara (top: +Y, front: +Z, right: +Z). top=90 → abre hacia -X (izquierda), como en el boceto; front/right abren hacia arriba (U legible). SUPUESTO: el vector oficial abre la morada hacia abajo; ver reports/referencias.md"
   }
 }

@@ -1,0 +1,35 @@
+{
+  "_about": "U canónica en coordenadas normalizadas: ancho exterior = 1, u hacia la derecha, v hacia arriba, abertura de la ranura en +v. Derivada de references/derived/u-analysis/u_canonical.json (mediana de las tres U des-proyectadas del vector oficial image00002.ai), renormalizada al ancho exterior. Multiplicar por u_tile.size para mm.",
+  "height": 0.978,
+  "left_arm_width": 0.444,
+  "slot_width": 0.177,
+  "right_arm_width": 0.379,
+  "slot_floor_v": 0.281,
+  "_slot_floor_v": "altura del fondo de la ranura medida desde el borde inferior más bajo (v=0)",
+  "slot_floor_radius": 0.0745,
+  "base_step_u": 0.596,
+  "base_step_height": 0.04,
+  "_base_step": "el borde inferior tiene un escalón: para u < base_step_u el fondo está a v = base_step_height; para u > base_step_u está a v = 0 (la parte derecha baja más). Presente en las tres U del vector.",
+  "corner_radii": {
+    "bottom_left": 0.214,
+    "bottom_right": 0.035,
+    "top_left": 0.031,
+    "top_right": 0.028,
+    "slot_top_left": 0.031,
+    "slot_top_right": 0.021,
+    "step_outer": 0.015,
+    "step_inner": 0.008
+  },
+  "peg_positions_uv": [
+    [
+      0.22,
+      0.6
+    ],
+    [
+      0.81,
+      0.6
+    ]
+  ],
+  "_peg_positions_uv": "pernos integrados en la cara trasera, uno en cada brazo (fuera de la ranura y del redondeo grande)",
+  "congruence_note": "En el vector oficial las tres U NO son congruentes (IoU 0.73-0.85; la azul tiene la ranura cortada desde el borde opuesto). Esta U única es la mediana; es la decisión de diseño mínima para cumplir 'tres U idénticas'. Ver reports/referencias.md."
+}

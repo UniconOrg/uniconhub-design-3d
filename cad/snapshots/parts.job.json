@@ -1,0 +1,10 @@
+{
+  "input": "cad/STEP/u_tile.step",
+  "mode": "view",
+  "outputs": [
+    { "path": "cad/snapshots/u_tile_iso.png", "camera": "iso" },
+    { "path": "cad/snapshots/u_tile_back.png", "camera": { "direction": [0.6, -0.5, -1] } },
+    { "path": "cad/snapshots/u_tile_top.png", "camera": "top" }
+  ],
+  "output": { "viewLabels": true, "padding": 0.1, "sizeProfile": "simple" }
+}
