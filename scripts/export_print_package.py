@@ -26,6 +26,8 @@ from reportlab.platypus import (Image as RLImage, PageBreak, Paragraph, SimpleDo
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = pathlib.Path(sys.argv[1]).resolve()
+# --print-shop: only V2 robusta, flat folder, no V1/comparison/reports/repo references
+PRINT_SHOP = "--print-shop" in sys.argv[2:]
 TODAY = dt.date.today().isoformat()
 REV = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
 
@@ -131,10 +133,15 @@ def build_version(folder: pathlib.Path, V: dict):
         if "_sup" not in f.name:
             shutil.copy2(f, pj / f.name)
     for label, img in V["images"].items():
+        if PRINT_SHOP and label == "comparativa V1-V2":
+            continue
         if img.exists():
             shutil.copy2(img, folder / "04-imagenes" / (label.replace(" ", "_").replace("(", "").replace(")", "") + img.suffix))
-    for r in V["reports"]:
-        shutil.copy2(r, folder / "05-informes" / r.name)
+    if not PRINT_SHOP:
+        for r in V["reports"]:
+            shutil.copy2(r, folder / "05-informes" / r.name)
+    else:
+        (folder / "05-informes").rmdir()
     with open(folder / "lista-de-piezas.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(["archivo", "pieza", "cantidad", "color", "tamaño mm (x × y × z, orientada en cama)", "orientación / notas"])
         w.writerows(rows)
@@ -165,27 +172,31 @@ def build_pdf(path: pathlib.Path, rows_by_version: dict):
                             title="Trofeo UniconHub — paquete de impresión 3D", author="UniconHub")
     st = []
     st += [Paragraph("Trofeo UniconHub — paquete para impresión 3D", H1),
-           Paragraph(f"Generado el {TODAY} desde el repositorio <b>UniconOrg/uniconhub-design-3d</b> (revisión <b>{REV}</b>). "
+           Paragraph((f"Generado el {TODAY}. " if PRINT_SHOP else f"Generado el {TODAY} desde el repositorio <b>UniconOrg/uniconhub-design-3d</b> (revisión <b>{REV}</b>). ") +
                      "Todo lo que hay en estas carpetas sale de un único modelo CAD paramétrico; las imágenes son renders de ese mismo modelo, "
                      "no bocetos.", B), Spacer(1, 4),
            img(ROOT / "renders/v2/robusta_hero.png", 120), Spacer(1, 2),
-           Paragraph("V2 robusta (versión recomendada). Render Blender/Cycles del modelo CAD.", S)]
+           Paragraph("V2 robusta. Render Blender/Cycles del modelo CAD." if PRINT_SHOP else "V2 robusta (versión recomendada). Render Blender/Cycles del modelo CAD.", S)]
     st += [Paragraph("Qué es", H2),
            Paragraph("Figura de escritorio del símbolo cúbico de UniconHub: tres piezas en forma de U (cian, azul, morado) montadas sobre un "
                      "núcleo negro, presentado inclinado sobre un soporte y una base negra con el isotipo y el texto "
                      "“UniconHub — Generación conectándose” en relieve. Se imprime en FDM por piezas y se ensambla con pernos integrados y adhesivo.", B),
-           Paragraph("Hay dos versiones en el paquete. <b>V2 robusta</b> es la elegida: U más finas (10 mm), núcleo con aristas redondeadas, base "
+           (Paragraph("Versión: <b>V2 robusta</b>. U de 10 mm, núcleo con aristas redondeadas, base compacta con el rótulo en un bisel a 45°.", B)
+            if PRINT_SHOP else
+            Paragraph("Hay dos versiones en el paquete. <b>V2 robusta</b> es la elegida: U más finas (10 mm), núcleo con aristas redondeadas, base "
                      "compacta con el rótulo en un bisel a 45° y colores más oscuros. <b>V1</b> se incluye como referencia (misma arquitectura, "
-                     "base mayor, colores del logo original).", B)]
+                     "base mayor, colores del logo original).", B))]
     st += [Paragraph("Estructura de carpetas", H2)]
+    pre = "" if PRINT_SHOP else "<versión>/"
     tree = [["Carpeta / archivo", "Qué contiene y de dónde sale"],
             ["00-LEEME-overview.pdf", "Este documento"],
-            ["<versión>/01-STL-para-imprimir/", "Una STL por pieza, en milímetros y YA ORIENTADA como se apoya en la cama (la U va con la cara vista hacia abajo y los pernos arriba). Es lo que se carga en el laminador"],
-            ["<versión>/02-3MF/", "Las mismas piezas en 3MF (geometría + color). Subcarpeta proyectos-PrusaSlicer-con-perfil-MK4S: proyectos con un perfil de ejemplo (Prusa MK4S, PLA, 0.20 mm) SOLO orientativo"],
-            ["<versión>/03-STEP-CAD/", "CAD en STEP por pieza y el ensamble completo (trofeo_ensamble.step / .glb) para ver cómo va montado"],
-            ["<versión>/04-imagenes/", "Renders y vistas del modelo: hero, ortográficas, despiece, piezas sueltas, comparación de las tres U"],
-            ["<versión>/05-informes/", "Informes técnicos (Markdown): validación geométrica, estudio de laminado, referencias de marca"],
-            ["<versión>/lista-de-piezas.csv", "Tabla de piezas: archivo, cantidad, color, tamaño, orientación"]]
+            [pre + "01-STL-para-imprimir/", "Una STL por pieza, en milímetros y YA ORIENTADA como se apoya en la cama (la U va con la cara vista hacia abajo y los pernos arriba). Es lo que se carga en el laminador"],
+            [pre + "02-3MF/", "Las mismas piezas en 3MF (geometría + color). Subcarpeta proyectos-PrusaSlicer-con-perfil-MK4S: proyectos con un perfil de ejemplo (Prusa MK4S, PLA, 0.20 mm) SOLO orientativo"],
+            [pre + "03-STEP-CAD/", "CAD en STEP por pieza y el ensamble completo (trofeo_ensamble.step / .glb) para ver cómo va montado"],
+            [pre + "04-imagenes/", "Renders y vistas del modelo: hero, frontal, lateral y cada pieza"]]
+    if not PRINT_SHOP:
+        tree.append(["<versión>/05-informes/", "Informes técnicos (Markdown): validación geométrica, estudio de laminado, referencias de marca"])
+    tree.append([pre + "lista-de-piezas.csv", "Tabla de piezas: archivo, cantidad, color, tamaño, orientación"])
     t = Table([[Paragraph(c, B) for c in r] for r in tree], colWidths=[58 * mm, 120 * mm])
     t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.4, colors.grey), ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#E8E8EE")), ("VALIGN", (0, 0), (-1, -1), "TOP")]))
     st += [t]
@@ -194,7 +205,7 @@ def build_pdf(path: pathlib.Path, rows_by_version: dict):
         rows = rows_by_version[key]
         tt, tg, pt, pg, parts = study_totals(V)
         val = json.loads(V["validation"].read_text())["checks"]["stability_uniform_density"]
-        st += [PageBreak(), Paragraph(f"{V['label']} — carpeta <b>{key}/</b>", H1)]
+        st += [PageBreak(), Paragraph("V2 robusta — piezas y datos de impresión" if PRINT_SHOP else f"{V['label']} — carpeta <b>{key}/</b>", H1)]
         hero = V["images"]["hero (render)"]
         st += [img(hero, 95), Spacer(1, 4)]
         st += [Paragraph("Lista de piezas", H2)]
@@ -226,7 +237,8 @@ def build_pdf(path: pathlib.Path, rows_by_version: dict):
                          f"ángulo mínimo de vuelco calculado {val['min_tipping_angle_deg']:.1f}° (densidad uniforme). El tamaño es provisional y se puede "
                          "escalar en el CAD, no en el laminador (los pernos dejarían de encajar).", B)]
         st += [Paragraph("Imágenes de esta versión", H2)]
-        pics = [(l, p) for l, p in V["images"].items() if p.exists() and l != "hero (render)"]
+        pics = [(l, p) for l, p in V["images"].items() if p.exists() and l != "hero (render)"
+                and not (PRINT_SHOP and l == "comparativa V1-V2")]
         cells = []
         for l, p in pics:
             cells.append([img(p, 80), Paragraph(l, S)])
@@ -238,19 +250,22 @@ def build_pdf(path: pathlib.Path, rows_by_version: dict):
            Paragraph("<b>Diseño:</b> símbolo cúbico de UniconHub (vector oficial image00002.ai) + propuesta de trofeo. Las tres U del vector original no "
                      "son idénticas; se construyó una U canónica (mediana) y se repite tres veces, como exige el diseño. Isotipo y textos de la base "
                      "vienen del vector oficial y de la fuente Roboto (guía de marca).", B),
-           Paragraph("<b>Herramientas:</b> CAD paramétrico con cadgen/build123d (text-to-cad 0.7.21); renders Blender 5.2.2 LTS (Cycles); estudio de "
+           Paragraph("<b>Herramientas:</b> CAD paramétrico (build123d); renders Blender (Cycles); estudio de laminado con PrusaSlicer." if PRINT_SHOP else
+                     "<b>Herramientas:</b> CAD paramétrico con cadgen/build123d (text-to-cad 0.7.21); renders Blender 5.2.2 LTS (Cycles); estudio de "
                      "laminado PrusaSlicer 2.9.6 por línea de comandos. Trazabilidad completa (sha256 de cada archivo) en reports/manifest.json del repositorio.", B),
            Paragraph("<b>Lo que NO está validado:</b> holgura real de los pernos (probeta), peso y estabilidad reales, color de filamento, tamaño final. "
                      "El G-code del estudio no se incluye y no debe usarse: el laminado se hace con el perfil de la impresora real.", B),
-           Paragraph(f"Repositorio: github.com/UniconOrg/uniconhub-design-3d · revisión {REV} · {TODAY}", S)]
+           Paragraph(f"UniconHub · {TODAY}" if PRINT_SHOP else f"Repositorio: github.com/UniconOrg/uniconhub-design-3d · revisión {REV} · {TODAY}", S)]
     doc.build(st)
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rows = {}
+    versions = {k: v for k, v in VERSIONS.items() if not PRINT_SHOP or k.startswith("V2")}
+    VERSIONS.clear(); VERSIONS.update(versions)
     for key, V in VERSIONS.items():
-        rows[key] = build_version(OUT / key, V)
+        rows[key] = build_version(OUT if PRINT_SHOP else OUT / key, V)
     build_pdf(OUT / "00-LEEME-overview.pdf", rows)
     shutil.rmtree(OUT / "_tmp", ignore_errors=True)
     n = sum(1 for _ in OUT.rglob("*") if _.is_file())
