@@ -1,17 +1,27 @@
 """Blender presentation stage of the UniconHub trophy (headless, Cycles CPU).
 
-Everything starts from the cadgen export cad/GLB/trofeo.glb; no geometry is
-modelled or altered here (only coincident vertices are welded so that the
+Everything starts from a cadgen export (cad/GLB/trofeo.glb or cad/v2/<variant>/trofeo.glb);
+no geometry is modelled or altered here (only coincident vertices are welded so that the
 merged black mesh can be split back into base / soporte / nucleo).
 
 usage (from the repo root, one Blender process at a time):
     tools/blender-5.2.2-linux-x64/blender -b --python blender/scene.py -- --out renders
+    tools/blender-5.2.2-linux-x64/blender -b --python blender/scene.py -- \
+        --preset premium --glb cad/v2/robusta/trofeo.glb --variant robusta --out renders/v2
 options:
     --out DIR        output directory for the PNGs (required)
-    --blend PATH     where to save the scene (default blender/trofeo.blend)
+    --preset NAME    default (V1 documentation set) | premium (studio hero + front/right orthos)
     --glb PATH       input GLB (default cad/GLB/trofeo.glb)
+    --variant NAME   merge config/v2/<NAME>.json over config/params.json (absent = V1)
+    --name PREFIX    file prefix for the premium set (default: variant, or "v1")
+    --blend PATH     where to save the scene (default blender/trofeo.blend, or
+                     blender/trofeo_v2_<variant>.blend when --variant is given)
     --quick          40 % resolution, 8 samples: for checking framing only
-    --only LIST      comma list of: main,ortho,exploded,parts,compare
+    --only LIST      default preset: main,ortho,exploded,parts,compare
+                     premium preset: hero,front,right
+    --samples N      override the hero sample count of the premium preset
+    --fstop F        premium: photographic f-number of the hero (default 5.6)
+    --view / --look / --exposure   premium colour management (default Filmic / Medium High Contrast / +0.25)
     --no-blend       do not save the .blend
 """
 from __future__ import annotations
@@ -26,6 +36,7 @@ import time
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -33,19 +44,43 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True)
-ap.add_argument("--blend", default=os.path.join(REPO, "blender", "trofeo.blend"))
+ap.add_argument("--preset", default="default", choices=["default", "premium"])
+ap.add_argument("--blend", default=None)
 ap.add_argument("--glb", default=os.path.join(REPO, "cad", "GLB", "trofeo.glb"))
 ap.add_argument("--params", default=os.path.join(REPO, "config", "params.json"))
+ap.add_argument("--variant", default=None)
+ap.add_argument("--name", default=None)
 ap.add_argument("--quick", action="store_true")
-ap.add_argument("--only", default="main,ortho,exploded,parts,compare")
+ap.add_argument("--only", default=None)
+ap.add_argument("--samples", type=int, default=None)
+ap.add_argument("--fstop", type=float, default=5.6, help="premium: hero aperture (photographic f-number)")
+ap.add_argument("--view", default="Filmic", help="premium: view transform (Filmic | AgX)")
+ap.add_argument("--look", default="Medium High Contrast", help="premium: look (Medium High Contrast | Punchy | ...)")
+ap.add_argument("--exposure", type=float, default=0.25, help="premium: exposure in stops")
 ap.add_argument("--no-blend", action="store_true")
 args = ap.parse_args(argv)
 OUT = os.path.abspath(args.out)
 os.makedirs(OUT, exist_ok=True)
-ONLY = set(args.only.split(","))
+PREMIUM = args.preset == "premium"
+ONLY = set((args.only or ("hero,front,right" if PREMIUM else "main,ortho,exploded,parts,compare")).split(","))
+NAME = args.name or args.variant or "v1"
+if args.blend is None:
+    args.blend = os.path.join(REPO, "blender", f"trofeo_v2_{args.variant}.blend" if args.variant else "trofeo.blend")
+
+
+def deep_merge(base: dict, over: dict) -> dict:
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = deep_merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
 
 with open(args.params, encoding="utf-8") as f:
     P = json.load(f)
+if args.variant:
+    with open(os.path.join(REPO, "config", "v2", f"{args.variant}.json"), encoding="utf-8") as f:
+        P = deep_merge(P, json.load(f))
+SUPPORT = bool(P.get("support", {}).get("enabled", True))
 
 # ---------------------------------------------------------------- helpers
 
@@ -57,6 +92,13 @@ def hex_to_linear(h: str) -> tuple[float, float, float, float]:
         return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
 
     return (lin(r), lin(g), lin(b), 1.0)
+
+
+def linear_to_hex(c) -> str:
+    def enc(x: float) -> float:
+        return 12.92 * x if x <= 0.0031308 else 1.055 * x ** (1 / 2.4) - 0.055
+
+    return "#%02X%02X%02X" % tuple(round(max(0.0, min(1.0, enc(v))) * 255) for v in c[:3])
 
 
 def world_bbox(objs) -> tuple[Vector, Vector]:
@@ -82,6 +124,7 @@ scene.unit_settings.scale_length = 0.001
 scene.unit_settings.length_unit = "MILLIMETERS"
 
 # ---------------------------------------------------------------- import GLB
+log("preset:", args.preset, "| variant:", args.variant or "V1", "| glb:", os.path.relpath(args.glb, REPO))
 bpy.ops.import_scene.gltf(filepath=args.glb)
 imported = [o for o in bpy.data.objects if o.type == "MESH"]
 log("imported objects:", [o.name for o in imported])
@@ -99,7 +142,7 @@ bpy.context.view_layer.objects.active = imported[0]
 bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
 
 # ---------------------------------------------------------------- split the merged black mesh
-# cadgen groups the solids by colour: the three black parts arrive as one mesh.
+# cadgen groups the solids by colour: the black parts arrive as one mesh.
 black = max(imported, key=lambda o: len(o.data.vertices))
 bm = bmesh.new()
 bm.from_mesh(black.data)
@@ -122,11 +165,35 @@ bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.object.select_all(action="DESELECT")
 
 islands = [o for o in bpy.data.objects if o.type == "MESH" and o.data.materials and o.data.materials[0] == black.data.materials[0]]
-if len(islands) != 3:
-    raise RuntimeError(f"expected 3 black islands (base, soporte, nucleo), got {len(islands)}: "
-                       + str([(o.name, fmt(world_bbox([o])[0]), fmt(world_bbox([o])[1])) for o in islands]))
+# V2 exports can carry small detached shells (pocket pegs touching the core, i-dots and accents of
+# the lettering): islands smaller than 15 mm are not parts, they are joined to the part they touch.
+big = [o for o in islands if max(world_bbox([o])[1] - world_bbox([o])[0]) >= 15.0]
+small = [o for o in islands if o not in big]
+n_parts = 3 if SUPPORT else 2
+if len(big) != n_parts:
+    raise RuntimeError(f"expected {n_parts} black parts ({'base, soporte, nucleo' if SUPPORT else 'base, nucleo'}), got {len(big)}: "
+                       + str([(o.name, fmt(world_bbox([o])[0]), fmt(world_bbox([o])[1])) for o in big]))
+if small:
+    trees = {o: BVHTree.FromPolygons([o.matrix_world @ v.co for v in o.data.vertices],
+                                     [p.vertices[:] for p in o.data.polygons]) for o in big}
+    for s in small:
+        best, best_d = None, 1e9
+        for o, tree in trees.items():
+            d = min(tree.find_nearest(s.matrix_world @ v.co)[3] for v in s.data.vertices)
+            if d < best_d:
+                best, best_d = o, d
+        smin, smax = world_bbox([s])
+        log(f"small shell {len(s.data.vertices)} verts {fmt(smin)}..{fmt(smax)} -> joined to the part it touches "
+            f"(distance {best_d:.3f} mm, top z {world_bbox([best])[1].z:.1f})")
+        bpy.ops.object.select_all(action="DESELECT")
+        s.select_set(True)
+        best.select_set(True)
+        bpy.context.view_layer.objects.active = best
+        bpy.ops.object.join()
+    bpy.ops.object.select_all(action="DESELECT")
+islands = big
 islands.sort(key=lambda o: world_bbox([o])[1].z)      # by top Z: base < soporte < nucleo
-PART = {"base": islands[0], "soporte": islands[1], "nucleo": islands[2]}
+PART = dict(zip(["base", "soporte", "nucleo"] if SUPPORT else ["base", "nucleo"], islands))
 
 # tiles: identify by the GLB material colour
 colours = {k: hex_to_linear(v) for k, v in P["colors"].items() if not k.startswith("_") and k != "assignment"}
@@ -149,9 +216,11 @@ for name, o in PART.items():
 amin, amax = world_bbox(list(PART.values()))
 log("assembly bbox mm:", fmt(amin), fmt(amax), "size", fmt(amax - amin))
 bmin, bmax = world_bbox([PART["base"]])
-log("base size mm (incl. 0.6 mm front relief in Y):", fmt(bmax - bmin))
+log("base size mm (incl. front relief):", fmt(bmax - bmin))
 
 # ---------------------------------------------------------------- materials (PLA look)
+# default: matte PLA (roughness 0.5, no coat). premium: satin PLA, black parts a touch glossier
+# so the raised lettering of the base catches the lights.
 for o in PART.values():
     m = o.data.materials[0]
     bsdf = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
@@ -161,9 +230,16 @@ for o in PART.values():
         mat_colour_ok = False
         cname = "black" if not o.name.startswith("u_tile") else o.name.split("_")[-1]
         bsdf.inputs["Base Color"].default_value = colours[cname]
-    bsdf.inputs["Roughness"].default_value = 0.5
+    log(f"material {o.name:22s} GLB colour {linear_to_hex(c)} -> {cname} (params {P['colors'][cname]}, dist {dist:.4f})")
     bsdf.inputs["Metallic"].default_value = 0.0
-    bsdf.inputs["Coat Weight"].default_value = 0.0
+    if PREMIUM:
+        bsdf.inputs["Roughness"].default_value = 0.34 if cname == "black" else 0.42
+        bsdf.inputs["Specular IOR Level"].default_value = 0.5
+        bsdf.inputs["Coat Weight"].default_value = 0.1
+        bsdf.inputs["Coat Roughness"].default_value = 0.15
+    else:
+        bsdf.inputs["Roughness"].default_value = 0.5
+        bsdf.inputs["Coat Weight"].default_value = 0.0
     m.name = f"PLA_{cname}"
     # flat CAD facets -> smooth only across the tessellated curved faces (< 30 deg)
     o.select_set(True)
@@ -173,7 +249,7 @@ for o in PART.values():
     except Exception:
         bpy.ops.object.shade_smooth()
     o.select_set(False)
-log("GLB material colours match config/params.json:", mat_colour_ok)
+log("GLB material colours match the merged params:", mat_colour_ok)
 
 # ---------------------------------------------------------------- tile frames (assembly pose from params)
 # cube frame -> base frame: T = translate(nucleo centre) * Rx(pitch) * Rz(yaw)  (lib/frames.py)
@@ -252,21 +328,67 @@ lp = nt.nodes.new("ShaderNodeLightPath")
 mix = nt.nodes.new("ShaderNodeMix")
 mix.data_type = "RGBA"
 sock = {s.identifier: s for s in mix.inputs}
-sock["A_Color"].default_value = (0.30, 0.30, 0.30, 1)      # ambient seen by the model
-sock["B_Color"].default_value = (0.86, 0.86, 0.86, 1)      # background seen by the camera
 nt.links.new(lp.outputs["Is Camera Ray"], sock["Factor_Float"])
 nt.links.new(next(s for s in mix.outputs if s.identifier == "Result_Color"), bg.inputs["Color"])
 bg.inputs["Strength"].default_value = 1.0
 nt.links.new(bg.outputs["Background"], outn.inputs["Surface"])
+if PREMIUM:
+    # procedural studio dome (no external files): the ray direction (Generated coords of the
+    # world) drives two gradients, one seen by the model (dark floor side, grey horizon, bright
+    # soft ceiling -> graded reflections on the satin plastic) and one seen by the camera.
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Generated"], sep.inputs["Vector"])
+    rng = nt.nodes.new("ShaderNodeMapRange")
+    rng.inputs["From Min"].default_value, rng.inputs["From Max"].default_value = -1.0, 1.0
+    nt.links.new(sep.outputs["Z"], rng.inputs["Value"])
+    env = nt.nodes.new("ShaderNodeValToRGB")
+    env.color_ramp.interpolation = "EASE"
+    env.color_ramp.elements[0].position, env.color_ramp.elements[0].color = 0.0, (0.010, 0.010, 0.012, 1)
+    env.color_ramp.elements[1].position, env.color_ramp.elements[1].color = 0.55, (0.090, 0.095, 0.110, 1)
+    e = env.color_ramp.elements.new(0.92)
+    e.color = (1.0, 1.02, 1.1, 1)
+    nt.links.new(rng.outputs["Result"], env.inputs["Fac"])
+    nt.links.new(env.outputs["Color"], sock["A_Color"])
+    cam_bg = nt.nodes.new("ShaderNodeValToRGB")
+    cam_bg.color_ramp.interpolation = "EASE"
+    cam_bg.color_ramp.elements[0].position, cam_bg.color_ramp.elements[0].color = 0.45, (0.012, 0.012, 0.014, 1)
+    cam_bg.color_ramp.elements[1].position, cam_bg.color_ramp.elements[1].color = 0.75, (0.060, 0.062, 0.070, 1)
+    nt.links.new(rng.outputs["Result"], cam_bg.inputs["Fac"])
+    nt.links.new(cam_bg.outputs["Color"], sock["B_Color"])
+    CAM_BG_LINK = nt.links[-1]
+else:
+    sock["A_Color"].default_value = (0.30, 0.30, 0.30, 1)      # ambient seen by the model
+    sock["B_Color"].default_value = (0.86, 0.86, 0.86, 1)      # background seen by the camera
+
+
+def set_camera_background(colour):
+    """Flat colour seen directly by the camera (model lighting untouched)."""
+    if PREMIUM:
+        if colour is None:
+            if not any(l.to_socket == sock["B_Color"] for l in nt.links):
+                nt.links.new(cam_bg.outputs["Color"], sock["B_Color"])
+            return
+        for l in list(nt.links):
+            if l.to_socket == sock["B_Color"]:
+                nt.links.remove(l)
+    sock["B_Color"].default_value = colour if colour is not None else (0.86, 0.86, 0.86, 1)
+
 
 floor_z = amin.z
 centre = Vector((0.0, (amin.y + amax.y) / 2, (amin.z + amax.z) / 2))
-backdrop_mat = bpy.data.materials.new("backdrop_grey")
+backdrop_mat = bpy.data.materials.new("backdrop_grey" if not PREMIUM else "studio_floor")
 backdrop_mat.use_nodes = True
 bb = next(n for n in backdrop_mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-bb.inputs["Base Color"].default_value = (0.62, 0.62, 0.62, 1)
-bb.inputs["Roughness"].default_value = 0.9
-bb.inputs["Specular IOR Level"].default_value = 0.2
+if PREMIUM:
+    # glossy dark-grey floor: soft reflections of the trophy and the lights, contact shadows
+    bb.inputs["Base Color"].default_value = (0.022, 0.022, 0.025, 1)
+    bb.inputs["Roughness"].default_value = 0.32
+    bb.inputs["Specular IOR Level"].default_value = 0.5
+else:
+    bb.inputs["Base Color"].default_value = (0.62, 0.62, 0.62, 1)
+    bb.inputs["Roughness"].default_value = 0.9
+    bb.inputs["Specular IOR Level"].default_value = 0.2
 
 
 def add_plane(name: str, size: float, location, rotation=(0, 0, 0)):
@@ -281,15 +403,21 @@ def add_plane(name: str, size: float, location, rotation=(0, 0, 0)):
 
 
 floor = add_plane("backdrop_floor", 6000, (0, 0, floor_z))
-wall = add_plane("backdrop_wall", 6000, (0, amax.y + 450, floor_z), (math.radians(90), 0, 0))
-STAGE = [floor, wall]
+STAGE = [floor]
+if not PREMIUM:
+    STAGE.append(add_plane("backdrop_wall", 6000, (0, amax.y + 450, floor_z), (math.radians(90), 0, 0)))
 
 
-def add_area(name: str, pos: Vector, target: Vector, size: float, power: float):
+def add_area(name: str, pos: Vector, target: Vector, size: float, power: float, size_y: float | None = None,
+             colour=(1.0, 1.0, 1.0), spread_deg: float = 180.0):
     light = bpy.data.lights.new(name, "AREA")
-    light.shape = "SQUARE"
+    light.shape = "SQUARE" if size_y is None else "RECTANGLE"
     light.size = size
+    if size_y is not None:
+        light.size_y = size_y
     light.energy = power
+    light.color = colour
+    light.spread = math.radians(spread_deg)
     o = bpy.data.objects.new(name, light)
     o.location = pos
     o.rotation_euler = (target - pos).to_track_quat("-Z", "Y").to_euler()
@@ -297,13 +425,26 @@ def add_area(name: str, pos: Vector, target: Vector, size: float, power: float):
     return o
 
 
-# 3-point setup, neutral white. Powers are large because 1 BU = 1 mm (inverse-square in BU).
-add_area("key", centre + Vector((320, -420, 520)), centre, 450, 3.0e6)
-add_area("fill", centre + Vector((-520, -380, 220)), centre, 600, 1.2e6)
-add_area("rim", centre + Vector((-150, 380, 560)), centre, 300, 2.0e6)
+# Powers are large because 1 BU = 1 mm (inverse-square in BU).
+if PREMIUM:
+    # studio set for a hero seen from the front-right: big soft key from the front-left-above,
+    # cool rim/back light behind the left shoulder (edges of the cube, top tile), broad low fill
+    # from the camera side and a long low strip that rakes the base lettering from the right.
+    base_front = Vector((0.0, bmin.y, (bmin.z + bmax.z) / 2))
+    add_area("key", centre + Vector((-420, -460, 640)), centre, 560, 5.0e6, colour=(1.0, 0.98, 0.95))
+    add_area("fill", centre + Vector((640, -560, 180)), centre, 900, 0.8e6)
+    add_area("rim", centre + Vector((-260, 560, 540)), centre, 240, 4.5e6, colour=(0.90, 0.95, 1.0))
+    add_area("kicker", base_front + Vector((520, -380, 90)), base_front, 60, 1.1e6, size_y=520)
+    # pool of light on the floor behind the trophy: separates the black base from the dark floor
+    pool_target = Vector((centre.x, amax.y + 260, floor_z))
+    add_area("pool", pool_target + Vector((60, 120, 700)), pool_target, 320, 4.0e6, spread_deg=50.0)
+else:
+    add_area("key", centre + Vector((320, -420, 520)), centre, 450, 3.0e6)
+    add_area("fill", centre + Vector((-520, -380, 220)), centre, 600, 1.2e6)
+    add_area("rim", centre + Vector((-150, 380, 560)), centre, 300, 2.0e6)
 
 # ---------------------------------------------------------------- cameras
-PAD = 0.08
+PAD = 0.10 if PREMIUM else 0.08
 
 
 def new_camera(name: str, ortho: bool):
@@ -391,9 +532,23 @@ scene.render.use_persistent_data = True
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGB"
 scene.render.film_transparent = False
-scene.view_settings.view_transform = "Standard"
-scene.view_settings.look = "None"
-scene.view_settings.exposure = 0.0
+if PREMIUM:
+    # filmic-style tone mapping with a touch of contrast; brand colours stay in gamut
+    scene.view_settings.view_transform = args.view
+    for look in (f"{args.view} - {args.look}", args.look):
+        try:
+            scene.view_settings.look = look
+            break
+        except TypeError:
+            continue
+    scene.view_settings.exposure = args.exposure
+    scene.cycles.glossy_bounces = 4
+    scene.cycles.max_bounces = 8
+else:
+    scene.view_settings.view_transform = "Standard"
+    scene.view_settings.look = "None"
+    scene.view_settings.exposure = 0.0
+log("colour management:", scene.view_settings.view_transform, "/", scene.view_settings.look)
 scene.render.resolution_percentage = 40 if args.quick else 100
 
 TIMES: list[tuple[str, int, int, int, float]] = []
@@ -417,6 +572,59 @@ def render(filename: str, cam, res: tuple[int, int], samples: int, visible, stag
     log(f"rendered {filename} {res[0]}x{res[1]} @ {scene.cycles.samples} spp in {dt:.1f}s")
 
 
+def finish():
+    print("\nRENDER_TIMES")
+    print("| file | size | samples | seconds |")
+    print("|---|---|---|---|")
+    for fn, w, h, s, dt in TIMES:
+        print(f"| {fn} | {w}x{h} | {s} | {dt:.1f} |")
+    times_name = "render_times.json" if not PREMIUM else f"{NAME}_render_times.json"
+    json.dump([{"file": fn, "width": w, "height": h, "samples": s, "seconds": round(dt, 1)} for fn, w, h, s, dt in TIMES],
+              open(os.path.join(OUT, times_name), "w"), indent=1)
+    if not args.no_blend:
+        scene.camera = cam_main
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(args.blend), compress=True)
+        log("saved", args.blend)
+
+
+# ================================================================ premium preset
+if PREMIUM:
+    HERO_AZ, HERO_EL = 38.0, 21.0            # three-quarter from the front-right, slightly above
+    HERO_RES = (1920, 1440)
+    scene.render.resolution_x, scene.render.resolution_y = HERO_RES
+    fit_persp(cam_main, ALL_PARTS, HERO_AZ, HERO_EL)
+    # slight depth of field, focus on the cube (its front corner nearest the camera keeps the
+    # base lettering, a few cm closer, inside the sharp zone). Cycles ignores the unit scale
+    # when it sizes the aperture, so an f/N look in this mm scene needs the f-number /1000.
+    cam_main.data.dof.use_dof = True
+    focus = nucleo_c + (cam_main.location - nucleo_c).normalized() * (K * 0.35)
+    cam_main.data.dof.focus_distance = (cam_main.location - focus).length
+    cam_main.data.dof.aperture_fstop = args.fstop / 1000.0
+    cam_main.data.dof.aperture_blades = 7
+    cam_main.data.dof.aperture_rotation = math.radians(15)
+    log(f"hero camera at {fmt(cam_main.location)}, focus distance {cam_main.data.dof.focus_distance:.1f} mm, "
+        f"f/{args.fstop:g}-equivalent aperture (fstop value {cam_main.data.dof.aperture_fstop:g})")
+    if "hero" in ONLY:
+        render(f"{NAME}_hero.png", cam_main, HERO_RES, args.samples or 256, ALL_PARTS, stage=True)
+    # orthographic documentation views with the premium lighting on a neutral light background
+    scene.render.resolution_x, scene.render.resolution_y = 1280, 960
+    set_camera_background((0.62, 0.63, 0.66, 1))
+    for view in ("front", "right"):
+        fit_ortho(cam_ortho[view], ALL_PARTS, ORTHO_VIEWS[view])
+        if view in ONLY:
+            render(f"{NAME}_{view}.png", cam_ortho[view], (1280, 960), 64, ALL_PARTS, stage=False)
+    set_camera_background(None)
+    for o in ALL_PARTS:
+        o.hide_render = False
+    for o in STAGE:
+        o.hide_render = False
+    col_cmp.hide_render = True
+    col_cmp.hide_viewport = True
+    scene.render.resolution_x, scene.render.resolution_y = HERO_RES
+    finish()
+    sys.exit(0)
+
+# ================================================================ default preset (V1 documentation set)
 HERO_AZ, HERO_EL = 52.0, 20.0
 
 # 1. hero three-quarter view
@@ -433,7 +641,9 @@ for view, rot in ORTHO_VIEWS.items():
         render(f"ortho_{view}.png", cam_ortho[view], (1280, 960), 64, ALL_PARTS, stage=False)
 
 # 3. exploded view (tiles follow the nucleo and then move 35 mm along their outward normal)
-EXPLODE = {"nucleo": Vector((0, 0, 40)), "soporte": Vector((0, 0, 20))}
+EXPLODE = {"nucleo": Vector((0, 0, 40))}
+if "soporte" in PART:
+    EXPLODE["soporte"] = Vector((0, 0, 20))
 for name, M in TILE_FRAME.items():
     EXPLODE[name] = EXPLODE["nucleo"] + (M.to_3x3() @ Vector((0, 0, 1))).normalized() * 35
 for name, d in EXPLODE.items():
@@ -491,15 +701,5 @@ for o in STAGE:
     o.hide_render = False
 
 # ---------------------------------------------------------------- report + save
-print("\nRENDER_TIMES")
-print("| file | size | samples | seconds |")
-print("|---|---|---|---|")
-for fn, w, h, s, dt in TIMES:
-    print(f"| {fn} | {w}x{h} | {s} | {dt:.1f} |")
-json.dump([{"file": fn, "width": w, "height": h, "samples": s, "seconds": round(dt, 1)} for fn, w, h, s, dt in TIMES],
-          open(os.path.join(OUT, "render_times.json"), "w"), indent=1)
-if not args.no_blend:
-    scene.camera = cam_main
-    scene.render.resolution_x, scene.render.resolution_y = 1600, 1200
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(args.blend), compress=True)
-    log("saved", args.blend)
+scene.render.resolution_x, scene.render.resolution_y = 1600, 1200
+finish()

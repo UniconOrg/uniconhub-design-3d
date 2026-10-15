@@ -101,3 +101,85 @@ PNG RGB 8 bit.
 
 Total ≈ 8.3 min de render (≈ 9 min de proceso con importación y guardado). Ningún render
 superó los 3 minutos, así que no se redujeron muestras. Memoria del proceso ≈ 2 GB.
+
+## V2 — preset `premium` y variantes (corrida 2026-10-15, GLB de las 12:26–12:32)
+
+`scene.py` acepta ahora `--preset premium`, `--glb RUTA` y `--variant NOMBRE` (fusiona
+`config/v2/<nombre>.json` sobre `config/params.json` con *deep merge*; sin `--variant` se
+usa V1). El preset `default` y sus 15 PNG no cambian.
+
+Lo que hace el preset `premium` (solo iluminación, materiales y cámara; la geometría del
+GLB no se toca ni se tapa):
+
+- **Set de estudio**: key suave grande (560 mm, 5.0e6 W, ligeramente cálida) delante-arriba-
+  izquierda; rim/contraluz frío (240 mm, 4.5e6 W) detrás del hombro izquierdo; fill ancho
+  (900 mm, 0.8e6 W) del lado de la cámara; tira baja de 60 × 520 mm que rasa el rótulo de la
+  base desde la derecha; y un foco de 320 mm (spread 50°) que forma un charco de luz en el
+  suelo detrás del trofeo para separar la base negra del suelo.
+- **Mundo procedural** (sin archivos externos): la dirección del rayo alimenta dos rampas:
+  una que ve el modelo (suelo oscuro, horizonte gris, techo claro → reflejos graduados en el
+  plástico satinado) y otra que ve la cámara. En las ortográficas la cámara ve gris neutro.
+- **Suelo** gris oscuro brillante (albedo 0.022, roughness 0.32): reflejos suaves y sombras
+  de contacto. Sin pared.
+- **Materiales PLA satinado**: U roughness 0.42, negro 0.34 (un poco más brillante para que
+  el relieve del rótulo atrape la luz), specular 0.5, coat 0.1 / coat roughness 0.15.
+- **Cámara héroe** 55 mm, tres cuartos desde el frente-derecha (azimut 38°, elevación 21°),
+  margen 10 %, profundidad de campo ligera con el foco en la cara frontal del cubo. Cycles
+  ignora `scale_length` al dimensionar el diafragma, así que un f/5.6 fotográfico en esta
+  escena en mm se obtiene con `aperture_fstop = 5.6/1000` (comprobado: con 4.0 real no hay
+  desenfoque alguno). `--fstop` cambia el f fotográfico.
+- **Gestión de color** Filmic + *Medium High Contrast*, exposición +0.25 (AgX apagaba el
+  cian y el morado de marca; se probó y se descartó; `--view AgX --look Punchy` lo recupera).
+- 1920 × 1440, OIDN (albedo + normal), 8 rebotes (4 brillantes).
+
+Importación por variante (el GLB trae los colores V2 #0F8AD0 / #1020C0 / #9818B8 / #141416
+y coinciden con el overlay; las tres U miden 71 × 69.4 (robusta/intermedia) o 70 × 68.5 mm
+(minimal) × 10 / 8 / 6 mm en su marco local y pasan la verificación de marco y ranura):
+
+| Variante | Piezas negras | Caja envolvente del conjunto (mm) | Base (mm) |
+|---|---|---|---|
+| robusta | base, soporte, nucleo | (−68, −65.1, −18) → (68, 65.3, 127.2) = 136 × 130.3 × 145.2 | 136 × 70 × 18 (+6 pernos) |
+| intermedia | base, nucleo (sin soporte: el cubo se hunde en la base) | (−62, −49.6, −16) → (62, 77.4, 98.8) = 124 × 127 × 114.8 | 124 × 82 × 16 |
+| minimal | base, nucleo (sin soporte) | (−58, −47.8, −12) → (58, 72.7, 93.8) = 116 × 120.6 × 105.8 | 116 × 78 × 12 |
+
+Con `support.enabled=false` se esperan 2 islas grandes en vez de 3. Las islas menores de
+15 mm (p. ej. un resto de 2 vértices del rótulo en minimal; pernos del cajeado o puntos de
+las íes en otras exportaciones) no son piezas: se unen a la pieza que tocan (distancia
+mínima por BVH).
+
+### Comandos exactos
+
+```bash
+B=tools/blender-5.2.2-linux-x64/blender
+# prueba rápida de encuadre (40 %, 8 muestras, ~15 s)
+$B -b --python blender/scene.py -- --preset premium --glb cad/v2/robusta/trofeo.glb --variant robusta --quick --no-blend --out /tmp/q
+# finales (uno a la vez)
+$B -b --python blender/scene.py -- --preset premium --glb cad/v2/robusta/trofeo.glb    --variant robusta    --samples 128 --out renders/v2
+$B -b --python blender/scene.py -- --preset premium --glb cad/v2/intermedia/trofeo.glb --variant intermedia --samples 128 --out renders/v2
+$B -b --python blender/scene.py -- --preset premium --glb cad/v2/minimal/trofeo.glb    --variant minimal    --samples 128 --out renders/v2
+$B -b --python blender/scene.py -- --preset premium --samples 128 --only hero --no-blend --out renders/v2   # V1 con el mismo preset
+tools/.venv-tools/bin/python blender/comparison_sheet.py --dir renders/v2 --out renders/v2/comparison_sheet.png
+```
+
+Cada corrida guarda `blender/trofeo_v2_<variante>.blend` (la de V1 usa `--no-blend` para no
+pisar `trofeo.blend`) y `renders/v2/<nombre>_render_times.json`.
+
+### Tiempos (mismo equipo: Core Ultra 7 155H, 18 hilos, WSL2, CPU)
+
+| Archivo | Tamaño | Muestras | Segundos |
+|---|---|---|---|
+| robusta_hero.png | 1920×1440 | 128 | 233.7 |
+| robusta_front.png | 1280×960 | 64 | 31.1 |
+| robusta_right.png | 1280×960 | 64 | 26.7 |
+| intermedia_hero.png | 1920×1440 | 128 | 226.2 |
+| intermedia_front.png | 1280×960 | 64 | 34.1 |
+| intermedia_right.png | 1280×960 | 64 | 28.2 |
+| minimal_hero.png | 1920×1440 | 128 | 239.6 |
+| minimal_front.png | 1280×960 | 64 | 34.4 |
+| minimal_right.png | 1280×960 | 64 | 31.2 |
+| v1_hero.png | 1920×1440 | 128 | 224.7 |
+| comparison_sheet.png (PIL, 1992×1624) | — | — | < 1 |
+
+**Muestras reducidas**: el preset pide 256 muestras por defecto, pero el héroe de robusta a
+256 tardó 437.6 s (> 4 min), así que los cuatro héroes se rindieron con `--samples 128`
+(≈ 3.8–4 min cada uno, sin ruido visible tras OIDN). Sin `--samples` vuelve a 256.

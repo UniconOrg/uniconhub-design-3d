@@ -1,0 +1,23 @@
+[
+ {
+  "file": "minimal_hero.png",
+  "width": 1920,
+  "height": 1440,
+  "samples": 128,
+  "seconds": 239.6
+ },
+ {
+  "file": "minimal_front.png",
+  "width": 1280,
+  "height": 960,
+  "samples": 64,
+  "seconds": 34.4
+ },
+ {
+  "file": "minimal_right.png",
+  "width": 1280,
+  "height": 960,
+  "samples": 64,
+  "seconds": 31.2
+ }
+]

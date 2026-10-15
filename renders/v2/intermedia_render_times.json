@@ -1,0 +1,23 @@
+[
+ {
+  "file": "intermedia_hero.png",
+  "width": 1920,
+  "height": 1440,
+  "samples": 128,
+  "seconds": 226.2
+ },
+ {
+  "file": "intermedia_front.png",
+  "width": 1280,
+  "height": 960,
+  "samples": 64,
+  "seconds": 34.1
+ },
+ {
+  "file": "intermedia_right.png",
+  "width": 1280,
+  "height": 960,
+  "samples": 64,
+  "seconds": 28.2
+ }
+]
