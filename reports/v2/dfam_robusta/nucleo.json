@@ -1,0 +1,194 @@
+{
+  "file": "cad/v2/robusta/STL/nucleo.stl",
+  "mesh": {
+    "bbox_mm": [
+      76.0,
+      76.0,
+      76.0
+    ],
+    "volume_mm3": 436418.7,
+    "surface_area_mm2": 34223.8,
+    "triangle_count": 3964,
+    "watertight": true,
+    "euler_number": 2,
+    "body_count": 1
+  },
+  "scale": {
+    "bbox_diagonal_mm": 131.6359,
+    "units_suspect": false,
+    "note": "bbox consistent with millimetre units"
+  },
+  "overhangs": {
+    "angle_limit_used_deg": 45.0,
+    "down_facing_area_below_limit_mm2": 610.82,
+    "down_facing_area_below_limit_pct": 1.8,
+    "face_count_below_limit": 528,
+    "down_facing_angle_histogram_mm2": {
+      "0-10deg": 52.46,
+      "10-20deg": 169.84,
+      "20-30deg": 132.98,
+      "30-40deg": 193.36,
+      "40-50deg": 129.49,
+      "50-60deg": 195.17,
+      "60-70deg": 140.32,
+      "70-80deg": 196.53,
+      "80-90deg": 486.71
+    },
+    "largest_faces_below_limit": [
+      {
+        "location_xyz": [
+          -36.06,
+          -11.67,
+          -37.8
+        ],
+        "surface_angle_deg": 19.7,
+        "area_mm2": 10.3
+      },
+      {
+        "location_xyz": [
+          36.06,
+          11.67,
+          -37.8
+        ],
+        "surface_angle_deg": 19.7,
+        "area_mm2": 10.3
+      },
+      {
+        "location_xyz": [
+          11.67,
+          -36.06,
+          -37.8
+        ],
+        "surface_angle_deg": 19.7,
+        "area_mm2": 10.3
+      },
+      {
+        "location_xyz": [
+          -11.67,
+          36.06,
+          -37.8
+        ],
+        "surface_angle_deg": 19.7,
+        "area_mm2": 10.3
+      },
+      {
+        "location_xyz": [
+          -11.67,
+          36.9,
+          -37.31
+        ],
+        "surface_angle_deg": 36.6,
+        "area_mm2": 10.3
+      },
+      {
+        "location_xyz": [
+          11.67,
+          -36.9,
+          -37.31
+        ],
+        "surface_angle_deg": 36.6,
+        "area_mm2": 10.3
+      },
+      {
+        "location_xyz": [
+          36.9,
+          11.67,
+          -37.31
+        ],
+        "surface_angle_deg": 36.6,
+        "area_mm2": 10.3
+      },
+      {
+        "location_xyz": [
+          -36.9,
+          -11.67,
+          -37.31
+        ],
+        "surface_angle_deg": 36.6,
+        "area_mm2": 10.3
+      }
+    ]
+  },
+  "wall_thickness": {
+    "samples_valid": 2000,
+    "min_mm": 13.852,
+    "p05_mm": 76.0,
+    "p25_mm": 76.0,
+    "median_mm": 76.0,
+    "max_mm": 106.437,
+    "thinnest_samples": [
+      {
+        "location_xyz": [
+          -7.6,
+          24.13,
+          35.67
+        ],
+        "thickness_mm": 13.852
+      },
+      {
+        "location_xyz": [
+          -7.74,
+          24.15,
+          33.33
+        ],
+        "thickness_mm": 13.921
+      },
+      {
+        "location_xyz": [
+          24.04,
+          -35.67,
+          7.19
+        ],
+        "thickness_mm": 14.505
+      },
+      {
+        "location_xyz": [
+          -22.02,
+          -35.67,
+          7.74
+        ],
+        "thickness_mm": 15.979
+      },
+      {
+        "location_xyz": [
+          -25.55,
+          -17.41,
+          -35.67
+        ],
+        "thickness_mm": 16.005
+      },
+      {
+        "location_xyz": [
+          -7.19,
+          -21.91,
+          33.33
+        ],
+        "thickness_mm": 16.817
+      },
+      {
+        "location_xyz": [
+          -21.91,
+          -33.33,
+          7.19
+        ],
+        "thickness_mm": 16.817
+      },
+      {
+        "location_xyz": [
+          35.67,
+          -21.73,
+          8.95
+        ],
+        "thickness_mm": 18.356
+      }
+    ]
+  },
+  "support_volume": {
+    "angle_limit_used_deg": 45.0,
+    "estimated_support_volume_mm3": 4438.7,
+    "part_volume_mm3": 436418.7,
+    "support_to_part_ratio_pct": 1.0,
+    "method": "prism from face centroid to build plate; coarse upper-bound estimate"
+  },
+  "partial": false
+}

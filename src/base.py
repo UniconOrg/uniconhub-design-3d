@@ -48,10 +48,13 @@ def _front_relief(P: dict) -> bd.Solid:
     sub = sub.moved(bd.Location((tx - sb.min.X, -block_h / 2 - sb.min.Y, 0)))
     title = title.moved(bd.Location((tx - tb.min.X, -block_h / 2 + sb.size.Y + 2.0 - tb.min.Y, 0)))
 
-    # extrude every face on its own and fuse: the mark's paths overlap each other
+    # extrude every face on its own and fuse: the mark's paths overlap each other.
+    # The relief starts EMBED inside the wall so the fuse with the body is robust
+    # (a coplanar back face on an inclined bevel left non-manifold slivers).
+    EMBED = 0.3
     solid = None
     for f in [*mark.faces(), *title.faces(), *sub.faces()]:
-        s = bd.extrude(f, h_rel)
+        s = bd.extrude(f, h_rel + EMBED).moved(bd.Location((0, 0, -EMBED)))
         solid = s if solid is None else solid.fuse(s)
     solid = solid.clean()
     # drawn in XY (y up); stand it on the front face: X stays X, Y→Z, extrusion → -Y
@@ -110,7 +113,11 @@ def build_base(P: dict) -> bd.Solid:
     else:
         # front relief, centred on the front face
         relief = _front_relief(P).moved(bd.Location((0, -D / 2, -H / 2)))
-    body = body.fuse(relief).clean()
+    # fuse the relief letter by letter: fusing the whole compound at once onto the
+    # 45° bevel produced a face whose mesh left holes (non-watertight STL)
+    for letter in relief.solids():
+        body = body.fuse(letter)
+    body = body.clean()
     body.label = "base"
     body.color = srgb(P["colors"]["black"])
     return body

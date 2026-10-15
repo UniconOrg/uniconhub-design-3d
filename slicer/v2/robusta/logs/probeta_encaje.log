@@ -1,0 +1,76 @@
+# probeta_encaje — exploratory FDM study, NOT for printing
+# date: 2026-10-15T19:35:33Z
+# stl: cad/v2/robusta/STL/probeta_encaje.stl  md5=7cd5915d95a11044b46157d6719bedf6  bytes=707084
+# profile: slicer/profiles/mk4s-0.4-pla-0.20structural.ini  md5=1d89fc1e20129edb542dd75136281b15
+# extra args: 
+
+## info
+$ "$PRUSA_CLI" --info \\\\wsl.localhost\\Ubuntu\\home\\ronihdzz\\projects\\uniconhub\\unicon\\model-3d\\uniconhub-design-3d\\cad\\v2\\robusta\\STL\\probeta_encaje.stl
+[probeta_encaje.stl]
+size_x = 102.000000
+size_y = 24.000000
+size_z = 24.000000
+min_x = 0.000000
+min_y = 0.000000
+min_z = 0.000000
+max_x = 102.000000
+max_y = 24.000000
+max_z = 24.000000
+number_of_facets = 14140
+manifold = yes
+number_of_parts =  3
+volume = 25763.521484
+EXIT=0 ELAPSED_S=0.202
+
+## export-3mf
+$ "$PRUSA_CLI" --load \\\\wsl.localhost\\Ubuntu\\home\\ronihdzz\\projects\\uniconhub\\unicon\\model-3d\\uniconhub-design-3d\\slicer\\profiles\\mk4s-0.4-pla-0.20structural.ini --center 125\,105 --ensure-on-bed --threads 8 --export-3mf -o slicer\\v2\\robusta\\projects\\probeta_encaje.3mf \\\\wsl.localhost\\Ubuntu\\home\\ronihdzz\\projects\\uniconhub\\unicon\\model-3d\\uniconhub-design-3d\\cad\\v2\\robusta\\STL\\probeta_encaje.stl
+File exported to slicer\v2\robusta\projects\probeta_encaje.3mf
+EXIT=0 ELAPSED_S=0.264
+
+## export-gcode
+$ "$PRUSA_CLI" --loglevel 3 --load \\\\wsl.localhost\\Ubuntu\\home\\ronihdzz\\projects\\uniconhub\\unicon\\model-3d\\uniconhub-design-3d\\slicer\\profiles\\mk4s-0.4-pla-0.20structural.ini --center 125\,105 --ensure-on-bed --threads 8 --export-gcode -o slicer\\v2\\robusta\\NO_USAR_EN_IMPRESORA\\probeta_encaje.gcode \\\\wsl.localhost\\Ubuntu\\home\\ronihdzz\\projects\\uniconhub\\unicon\\model-3d\\uniconhub-design-3d\\cad\\v2\\robusta\\STL\\probeta_encaje.stl
+[2026-10-15 13:35:33.435768] [0x000064e4] [info]    Starting the slicing process. WorkingSet: 40MB; PrivateBytes: 36MB; Pagefile(peak): 36MB(36MB)
+10 => Processing triangulated mesh
+[2026-10-15 13:35:33.435768] [0x000064e4] [info]    Slicing volumes... WorkingSet: 40MB; PrivateBytes: 36MB; Pagefile(peak): 36MB(36MB)
+20 => Generating perimeters
+[2026-10-15 13:35:33.481869] [0x000064e4] [info]    Generating perimeters... WorkingSet: 67MB; PrivateBytes: 67MB; Pagefile(peak): 67MB(67MB)
+30 => Preparing infill
+[2026-10-15 13:35:33.623838] [0x000064e4] [info]    Detecting solid surfaces... WorkingSet: 75MB; PrivateBytes: 85MB; Pagefile(peak): 85MB(90MB)
+[2026-10-15 13:35:33.665351] [0x000064e4] [info]    Preparing fill surfaces... WorkingSet: 83MB; PrivateBytes: 85MB; Pagefile(peak): 85MB(90MB)
+[2026-10-15 13:35:33.665351] [0x000064e4] [info]    Discovering vertical shells... WorkingSet: 83MB; PrivateBytes: 85MB; Pagefile(peak): 85MB(90MB)
+[2026-10-15 13:35:33.774511] [0x000064e4] [info]    Processing external surfaces... WorkingSet: 90MB; PrivateBytes: 89MB; Pagefile(peak): 89MB(90MB)
+[2026-10-15 13:35:33.930974] [0x000064e4] [info]    Bridge over infill - Start WorkingSet: 95MB; PrivateBytes: 94MB; Pagefile(peak): 94MB(95MB)
+[2026-10-15 13:35:34.157052] [0x000064e4] [info]    Bridge over infill - Directions and expanded surfaces computed WorkingSet: 99MB; PrivateBytes: 98MB; Pagefile(peak): 98MB(98MB)
+[2026-10-15 13:35:34.175616] [0x000064e4] [info]    Bridge over infill - End WorkingSet: 101MB; PrivateBytes: 98MB; Pagefile(peak): 98MB(98MB)
+45 => Making infill
+65 => Searching support spots
+69 => Alert if supports needed
+print warning: Detected print stability issues:
+
+probeta_encaje.stl
+Low bed adhesion
+
+Consider enabling supports.
+Also consider enabling brim.
+88 => Estimating curled extrusions
+89 => Calculating overhanging perimeters
+88 => Generating skirt and brim
+[2026-10-15 13:35:34.430120] [0x000064e4] [info]    Slicing process finished. WorkingSet: 105MB; PrivateBytes: 101MB; Pagefile(peak): 101MB(110MB)
+90 => Exporting G-code to slicer\v2\robusta\NO_USAR_EN_IMPRESORA\probeta_encaje.gcode
+[2026-10-15 13:35:34.430120] [0x000064e4] [info]    Exporting G-code... WorkingSet: 105MB; PrivateBytes: 101MB; Pagefile(peak): 101MB(110MB)
+[2026-10-15 13:35:34.806130] [0x000064e4] [info]    === FEATURE STATS BEGIN (feature_name:time_normal(s):filament_length(m)) ===
+[2026-10-15 13:35:34.806130] [0x000064e4] [info]    Perimeter:458.63:0.937
+[2026-10-15 13:35:34.806130] [0x000064e4] [info]    Externalperimeter:679.18:0.989
+[2026-10-15 13:35:34.806130] [0x000064e4] [info]    Overhangperimeter:2.55:0.001
+[2026-10-15 13:35:34.806130] [0x000064e4] [info]    Internalinfill:441.28:1.253
+[2026-10-15 13:35:34.806130] [0x000064e4] [info]    Solidinfill:433.00:1.152
+[2026-10-15 13:35:34.806130] [0x000064e4] [info]    Topsolidinfill:106.27:0.173
+[2026-10-15 13:35:34.806130] [0x000064e4] [info]    Bridgeinfill:132.78:0.274
+[2026-10-15 13:35:34.806130] [0x000064e4] [info]    Custom:5.41:0.019
+[2026-10-15 13:35:34.806130] [0x000064e4] [info]    Travel:271.19:0.000
+[2026-10-15 13:35:34.806130] [0x000064e4] [info]    Total:2620.06:4.798
+[2026-10-15 13:35:34.806130] [0x000064e4] [info]    === FEATURE STATS END ===
+[2026-10-15 13:35:34.902786] [0x000064e4] [info]    Exporting G-code finished WorkingSet: 119MB; PrivateBytes: 114MB; Pagefile(peak): 114MB(123MB)
+Slicing result exported to slicer\v2\robusta\NO_USAR_EN_IMPRESORA\probeta_encaje.gcode
+EXIT=0 ELAPSED_S=1.545
+

@@ -56,10 +56,14 @@ source "$HERE/../env.sh"
 cd "$REPO"
 
 PROFILE="slicer/profiles/mk4s-0.4-pla-0.20structural.ini"
-STL_DIR="cad/STL"
-OUT_3MF="slicer/projects"
-OUT_GCODE="slicer/NO_USAR_EN_IMPRESORA"
-LOGS="slicer/logs"
+# Override these (env) to slice another revision, e.g. V2 robusta:
+#   STL_DIR=cad/v2/robusta/STL OUT_3MF=slicer/v2/robusta/projects OUT_GCODE=slicer/v2/robusta/NO_USAR_EN_IMPRESORA \
+#   LOGS=slicer/v2/robusta/logs STUDY=slicer/v2/robusta/study.json scripts/slicer/slice_all.sh
+STL_DIR="${STL_DIR:-cad/STL}"
+OUT_3MF="${OUT_3MF:-slicer/projects}"
+OUT_GCODE="${OUT_GCODE:-slicer/NO_USAR_EN_IMPRESORA}"
+LOGS="${LOGS:-slicer/logs}"
+STUDY="${STUDY:-slicer/study.json}"
 CENTER="125,105"
 THREADS="${SLICE_THREADS:-8}"
 COMMON=(--load "$(wpath "$PROFILE")" --center "$CENTER" --ensure-on-bed --threads "$THREADS")
@@ -139,9 +143,9 @@ if [ "$(md5sum "$STL_DIR"/*.stl)" != "$STL_SUMS_BEFORE" ]; then
 fi
 # 3MF with the print configuration embedded (the CLI export carries none, see parse_study.py);
 # each one is verified by re-slicing it through the CLI without --load.
-"${PYTHON:-python3}" -I scripts/slicer/embed_config_3mf.py "$PROFILE" "$OUT_3MF" "$LOGS" || FAILED=1
+GCODE_DIR="$OUT_GCODE" "${PYTHON:-python3}" -I scripts/slicer/embed_config_3mf.py "$PROFILE" "$OUT_3MF" "$LOGS" || FAILED=1
 echo
 "${PYTHON:-python3}" -I scripts/slicer/parse_study.py --repo "$REPO" --profile "$PROFILE" \
-    --logs "$LOGS" --gcode "$OUT_GCODE" --projects "$OUT_3MF" --out slicer/study.json || FAILED=1
+    --logs "$LOGS" --gcode "$OUT_GCODE" --projects "$OUT_3MF" --out "$STUDY" || FAILED=1
 
 exit "$FAILED"

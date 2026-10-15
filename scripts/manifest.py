@@ -15,7 +15,7 @@ import time
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 SOURCES = {
-    "parameters": ["config/params.json", "config/u_letterform.json"],
+    "parameters": ["config/params.json", "config/u_letterform.json", "config/v2/robusta.json", "config/v2/intermedia.json", "config/v2/minimal.json"],
     "cad_sources": sorted(str(p.relative_to(ROOT)) for p in (ROOT / "src").rglob("*.py")),
     "references_used": [
         "references/original/unicon-logo/wetransfer_unicon_2024-09-18_0343/vectores CMYK EDITABLE/image00002.ai",
@@ -41,6 +41,14 @@ ARTIFACT_GLOBS = {
     "slicer_gcode_exploratory": "slicer/NO_USAR_EN_IMPRESORA/*.gcode",
     "reports": "reports/*.md",
     "dfam": "reports/dfam/*.json",
+    "v2_cad": "cad/v2/*/trofeo.*",
+    "v2_robusta_step": "cad/v2/robusta/STEP/*.step",
+    "v2_robusta_stl": "cad/v2/robusta/STL/*.stl",
+    "v2_robusta_3mf": "cad/v2/robusta/3MF/*.3mf",
+    "v2_renders": "renders/v2/*.png",
+    "v2_slicer_projects": "slicer/v2/robusta/projects/*.3mf",
+    "v2_reports": "reports/v2/*.*",
+    "v2_dfam": "reports/v2/dfam_robusta/*.json",
 }
 
 TOOLS = {

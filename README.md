@@ -9,9 +9,15 @@ text-to-cad (cadgen) → CAD paramétrico → validaciones → Blender → Prusa
 
 Todo deriva de un solo modelo CAD en `src/`. Nada aquí se envía a una impresora.
 
-![Trofeo UniconHub](renders/main_3q.png)
+![Trofeo UniconHub — V2 robusta](renders/v2/robusta_hero.png)
+
+Comparativa V1 / V2: `renders/v2/comparison_sheet.png`.
 
 ## Estado (2026-10-15)
+
+**Versión elegida: V2 robusta** (`config/v2/robusta.json`, `src/v2/robusta*.py`, salidas en `cad/v2/robusta/`,
+informes `reports/v2/validacion_robusta.md` y `reports/v2/fabricacion_robusta.md`). V1 se conserva íntegra;
+las variantes intermedia y minimal quedan como ensambles comparables (`reports/v2-variantes.md`).
 
 | Etapa | Estado |
 |---|---|
@@ -41,6 +47,8 @@ Todo deriva de un solo modelo CAD en `src/`. Nada aquí se envía a una impresor
 | `tools/` | Instalaciones portables, venvs y fuentes (git-ignored salvo `fonts/`). |
 
 ## Piezas
+
+Archivos de la **V2 robusta** en `cad/v2/robusta/STL/` (mismos nombres); los de V1 en `cad/STL/`.
 
 | Pieza | Archivo | Color | Cantidad | Impresión |
 |---|---|---|---|---|
@@ -87,20 +95,29 @@ gh release download version_2.9.6 -R prusa3d/PrusaSlicer -p 'PrusaSlicer-2.9.6.z
 source scripts/env.sh; export PYTHONPATH="$REPO/src"
 
 # 1. CAD: piezas + ensamble (STEP/STL/3MF/GLB). Un modelo sin cambios es un no-op.
-for m in u_tile nucleo soporte base probeta_encaje trofeo; do cadpy src/$m.py; done
+for m in u_tile nucleo soporte base probeta_encaje trofeo; do cadpy src/$m.py; done          # V1
+for m in robusta_u_tile robusta_nucleo robusta_soporte robusta_base robusta; do cadpy src/v2/$m.py; done   # V2 robusta
+cadpy src/v2/intermedia.py; cadpy src/v2/minimal.py                                         # otras variantes (solo ensamble)
+# 1b. La STL de la base se re-tesela desde su STEP (el exportador de cadgen deja huecos en la cara del rótulo):
+cadpy -I scripts/cad/remesh_stl.py cad/STEP/base.step cad/STL/base.stl --tolerance 3e-3 --angular 0.2
+cadpy -I scripts/cad/remesh_stl.py cad/v2/robusta/STEP/base.step cad/v2/robusta/STL/base.stl --tolerance 3e-3 --angular 0.2
 cadgen step snapshot --job cad/snapshots/parts.job.json
 cadgen step snapshot --job cad/snapshots/trofeo.job.json --display render
 
 # 2. Validación geométrica + DfAM
-cadpy -I tests/check_geometry.py                     # → reports/validation.json
+cadpy -I tests/check_geometry.py                     # → reports/validation.json (V1)
+cadpy -I tests/check_geometry.py --variant robusta   # → reports/v2/validation_robusta.json
 for p in u_tile nucleo soporte base probeta_encaje; do
   "$PY_DFAM" -I "$DFAM_TOOL" measure cad/STL/$p.stl --angle-limit 45 > reports/dfam/$p.json; done
 
 # 3. Blender (Cycles CPU): escena, .blend y renders
-"$BLENDER" -b --python blender/scene.py -- --out renders   # ~8 min en CPU; --quick para encuadres
+"$BLENDER" -b --python blender/scene.py -- --out renders   # V1, preset default (~8 min); --quick para encuadres
+"$BLENDER" -b --python blender/scene.py -- --preset premium --glb cad/v2/robusta/trofeo.glb --variant robusta --samples 128 --out renders/v2
 
 # 4. PrusaSlicer: proyectos 3MF + G-code exploratorio + estudio
-bash scripts/slicer/slice_all.sh
+bash scripts/slicer/slice_all.sh                     # V1
+STL_DIR=cad/v2/robusta/STL OUT_3MF=slicer/v2/robusta/projects OUT_GCODE=slicer/v2/robusta/NO_USAR_EN_IMPRESORA \
+LOGS=slicer/v2/robusta/logs STUDY=slicer/v2/robusta/study.json bash scripts/slicer/slice_all.sh   # V2 robusta
 
 # 5. Manifiesto de trazabilidad
 "$PY_TOOLS" -I scripts/manifest.py                   # → reports/manifest.json
@@ -132,3 +149,6 @@ cadpy tests/smoke/smoke_box.py
 - **Estabilidad**: el grupo cubo+soporte se coloca con su centro de masa sobre el centro de la base
   (ángulo de vuelco mínimo 31.5°, densidad uniforme).
 - Compartimento oculto, imanes y tapa: **no incluidos** (la propuesta los menciona como opcionales).
+- **V2** (tras revisión de diseño): tonos oscuros de la imagen de referencia, U más delgadas, núcleo con aristas
+  redondeadas, base compacta con el rótulo en un bisel frontal a 45°, y en dos variantes el cubo hundido en la
+  base sin soporte visible. Todo son overlays de parámetros sobre V1.

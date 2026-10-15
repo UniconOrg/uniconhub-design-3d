@@ -1,0 +1,69 @@
+# nucleo — exploratory FDM study, NOT for printing
+# date: 2026-10-15T19:35:25Z
+# stl: cad/v2/robusta/STL/nucleo.stl  md5=489a12f88685200690519972548aac6b  bytes=198284
+# profile: slicer/profiles/mk4s-0.4-pla-0.20structural.ini  md5=1d89fc1e20129edb542dd75136281b15
+# extra args: 
+
+## info
+$ "$PRUSA_CLI" --info \\\\wsl.localhost\\Ubuntu\\home\\ronihdzz\\projects\\uniconhub\\unicon\\model-3d\\uniconhub-design-3d\\cad\\v2\\robusta\\STL\\nucleo.stl
+[nucleo.stl]
+size_x = 76.000000
+size_y = 76.000000
+size_z = 76.000000
+min_x = -38.000000
+min_y = -38.000000
+min_z = -38.000000
+max_x = 38.000000
+max_y = 38.000000
+max_z = 38.000000
+number_of_facets = 3964
+manifold = yes
+number_of_parts =  1
+volume = 436418.031250
+EXIT=0 ELAPSED_S=0.184
+
+## export-3mf
+$ "$PRUSA_CLI" --load \\\\wsl.localhost\\Ubuntu\\home\\ronihdzz\\projects\\uniconhub\\unicon\\model-3d\\uniconhub-design-3d\\slicer\\profiles\\mk4s-0.4-pla-0.20structural.ini --center 125\,105 --ensure-on-bed --threads 8 --export-3mf -o slicer\\v2\\robusta\\projects\\nucleo.3mf \\\\wsl.localhost\\Ubuntu\\home\\ronihdzz\\projects\\uniconhub\\unicon\\model-3d\\uniconhub-design-3d\\cad\\v2\\robusta\\STL\\nucleo.stl
+File exported to slicer\v2\robusta\projects\nucleo.3mf
+EXIT=0 ELAPSED_S=0.229
+
+## export-gcode
+$ "$PRUSA_CLI" --loglevel 3 --load \\\\wsl.localhost\\Ubuntu\\home\\ronihdzz\\projects\\uniconhub\\unicon\\model-3d\\uniconhub-design-3d\\slicer\\profiles\\mk4s-0.4-pla-0.20structural.ini --center 125\,105 --ensure-on-bed --threads 8 --export-gcode -o slicer\\v2\\robusta\\NO_USAR_EN_IMPRESORA\\nucleo.gcode \\\\wsl.localhost\\Ubuntu\\home\\ronihdzz\\projects\\uniconhub\\unicon\\model-3d\\uniconhub-design-3d\\cad\\v2\\robusta\\STL\\nucleo.stl
+[2026-10-15 13:35:24.853129] [0x00009880] [info]    Starting the slicing process. WorkingSet: 39MB; PrivateBytes: 31MB; Pagefile(peak): 31MB(31MB)
+10 => Processing triangulated mesh
+[2026-10-15 13:35:24.853129] [0x00009880] [info]    Slicing volumes... WorkingSet: 39MB; PrivateBytes: 31MB; Pagefile(peak): 31MB(31MB)
+20 => Generating perimeters
+[2026-10-15 13:35:24.886434] [0x00009880] [info]    Generating perimeters... WorkingSet: 56MB; PrivateBytes: 53MB; Pagefile(peak): 53MB(53MB)
+30 => Preparing infill
+[2026-10-15 13:35:25.046437] [0x00009880] [info]    Detecting solid surfaces... WorkingSet: 62MB; PrivateBytes: 58MB; Pagefile(peak): 58MB(60MB)
+[2026-10-15 13:35:25.074434] [0x00009880] [info]    Preparing fill surfaces... WorkingSet: 63MB; PrivateBytes: 58MB; Pagefile(peak): 58MB(60MB)
+[2026-10-15 13:35:25.074434] [0x00009880] [info]    Discovering vertical shells... WorkingSet: 63MB; PrivateBytes: 58MB; Pagefile(peak): 58MB(60MB)
+[2026-10-15 13:35:25.106434] [0x00009880] [info]    Processing external surfaces... WorkingSet: 64MB; PrivateBytes: 58MB; Pagefile(peak): 58MB(60MB)
+[2026-10-15 13:35:25.111434] [0x00009880] [info]    Bridge over infill - Start WorkingSet: 64MB; PrivateBytes: 58MB; Pagefile(peak): 58MB(60MB)
+[2026-10-15 13:35:25.122436] [0x00009880] [info]    Bridge over infill - Directions and expanded surfaces computed WorkingSet: 64MB; PrivateBytes: 58MB; Pagefile(peak): 58MB(60MB)
+[2026-10-15 13:35:25.123434] [0x00009880] [info]    Bridge over infill - End WorkingSet: 64MB; PrivateBytes: 58MB; Pagefile(peak): 58MB(60MB)
+45 => Making infill
+65 => Searching support spots
+69 => Alert if supports needed
+88 => Estimating curled extrusions
+89 => Calculating overhanging perimeters
+88 => Generating skirt and brim
+[2026-10-15 13:35:25.281710] [0x00009880] [info]    Slicing process finished. WorkingSet: 67MB; PrivateBytes: 60MB; Pagefile(peak): 60MB(72MB)
+90 => Exporting G-code to slicer\v2\robusta\NO_USAR_EN_IMPRESORA\nucleo.gcode
+[2026-10-15 13:35:25.282706] [0x00009880] [info]    Exporting G-code... WorkingSet: 67MB; PrivateBytes: 60MB; Pagefile(peak): 60MB(72MB)
+[2026-10-15 13:35:25.621334] [0x00009880] [info]    === FEATURE STATS BEGIN (feature_name:time_normal(s):filament_length(m)) ===
+[2026-10-15 13:35:25.621334] [0x00009880] [info]    Perimeter:1500.03:3.909
+[2026-10-15 13:35:25.621334] [0x00009880] [info]    Externalperimeter:2601.57:3.921
+[2026-10-15 13:35:25.621334] [0x00009880] [info]    Overhangperimeter:19.59:0.010
+[2026-10-15 13:35:25.621334] [0x00009880] [info]    Internalinfill:7267.24:26.817
+[2026-10-15 13:35:25.621334] [0x00009880] [info]    Solidinfill:888.47:3.251
+[2026-10-15 13:35:25.621334] [0x00009880] [info]    Topsolidinfill:186.00:0.417
+[2026-10-15 13:35:25.621334] [0x00009880] [info]    Bridgeinfill:264.98:0.652
+[2026-10-15 13:35:25.621334] [0x00009880] [info]    Custom:5.41:0.019
+[2026-10-15 13:35:25.621334] [0x00009880] [info]    Travel:391.38:0.000
+[2026-10-15 13:35:25.621334] [0x00009880] [info]    Total:13233.57:38.997
+[2026-10-15 13:35:25.621334] [0x00009880] [info]    === FEATURE STATS END ===
+[2026-10-15 13:35:25.737380] [0x00009880] [info]    Exporting G-code finished WorkingSet: 90MB; PrivateBytes: 84MB; Pagefile(peak): 84MB(94MB)
+Slicing result exported to slicer\v2\robusta\NO_USAR_EN_IMPRESORA\nucleo.gcode
+EXIT=0 ELAPSED_S=1.034
+

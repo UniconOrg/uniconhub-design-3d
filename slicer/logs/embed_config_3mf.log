@@ -15,8 +15,8 @@ $ /mnt/c/Users/troni/tools/PrusaSlicer-2.9.6/PrusaSlicer-2.9.6/prusa-slicer-cons
 88 => Generating skirt and brim
 90 => Exporting G-code to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\base.gcode
 Slicing result exported to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\base.gcode
-original: {'; filament used [g] = ': '79.59', '; estimated printing time (normal mode) = ': '2h 21m 42s', '; printer_model = ': 'MK4S'}
-re-slice: {'; filament used [g] = ': '79.59', '; estimated printing time (normal mode) = ': '2h 21m 42s', '; printer_model = ': 'MK4S'}
+original: {'; filament used [g] = ': '79.59', '; estimated printing time (normal mode) = ': '2h 21m 44s', '; printer_model = ': 'MK4S'}
+re-slice: {'; filament used [g] = ': '79.59', '; estimated printing time (normal mode) = ': '2h 21m 44s', '; printer_model = ': 'MK4S'}
 time delta: 0 s (tolerance 10 s)
 VERIFIED=True -> slicer/projects/base.config.3mf
 

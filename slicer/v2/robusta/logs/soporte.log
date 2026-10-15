@@ -1,0 +1,68 @@
+# soporte — exploratory FDM study, NOT for printing
+# date: 2026-10-15T19:35:26Z
+# stl: cad/v2/robusta/STL/soporte.stl  md5=1cae9b41b1b4e2afbc7b68571346bcb1  bytes=53884
+# profile: slicer/profiles/mk4s-0.4-pla-0.20structural.ini  md5=1d89fc1e20129edb542dd75136281b15
+# extra args: 
+
+## info
+$ "$PRUSA_CLI" --info \\\\wsl.localhost\\Ubuntu\\home\\ronihdzz\\projects\\uniconhub\\unicon\\model-3d\\uniconhub-design-3d\\cad\\v2\\robusta\\STL\\soporte.stl
+[soporte.stl]
+size_x = 56.391212
+size_y = 65.813417
+size_z = 33.483952
+min_x = -32.832188
+min_y = -27.401293
+min_z = -0.000000
+max_x = 23.559025
+max_y = 38.412125
+max_z = 33.483952
+number_of_facets = 1076
+manifold = yes
+number_of_parts =  1
+volume = 47014.628906
+EXIT=0 ELAPSED_S=0.164
+
+## export-3mf
+$ "$PRUSA_CLI" --load \\\\wsl.localhost\\Ubuntu\\home\\ronihdzz\\projects\\uniconhub\\unicon\\model-3d\\uniconhub-design-3d\\slicer\\profiles\\mk4s-0.4-pla-0.20structural.ini --center 125\,105 --ensure-on-bed --threads 8 --export-3mf -o slicer\\v2\\robusta\\projects\\soporte.3mf \\\\wsl.localhost\\Ubuntu\\home\\ronihdzz\\projects\\uniconhub\\unicon\\model-3d\\uniconhub-design-3d\\cad\\v2\\robusta\\STL\\soporte.stl
+File exported to slicer\v2\robusta\projects\soporte.3mf
+EXIT=0 ELAPSED_S=0.208
+
+## export-gcode
+$ "$PRUSA_CLI" --loglevel 3 --load \\\\wsl.localhost\\Ubuntu\\home\\ronihdzz\\projects\\uniconhub\\unicon\\model-3d\\uniconhub-design-3d\\slicer\\profiles\\mk4s-0.4-pla-0.20structural.ini --center 125\,105 --ensure-on-bed --threads 8 --export-gcode -o slicer\\v2\\robusta\\NO_USAR_EN_IMPRESORA\\soporte.gcode \\\\wsl.localhost\\Ubuntu\\home\\ronihdzz\\projects\\uniconhub\\unicon\\model-3d\\uniconhub-design-3d\\cad\\v2\\robusta\\STL\\soporte.stl
+[2026-10-15 13:35:26.402583] [0x000024e0] [info]    Starting the slicing process. WorkingSet: 38MB; PrivateBytes: 31MB; Pagefile(peak): 31MB(31MB)
+10 => Processing triangulated mesh
+[2026-10-15 13:35:26.403525] [0x000024e0] [info]    Slicing volumes... WorkingSet: 38MB; PrivateBytes: 31MB; Pagefile(peak): 31MB(31MB)
+20 => Generating perimeters
+[2026-10-15 13:35:26.413919] [0x000024e0] [info]    Generating perimeters... WorkingSet: 46MB; PrivateBytes: 36MB; Pagefile(peak): 36MB(36MB)
+30 => Preparing infill
+[2026-10-15 13:35:26.464656] [0x000024e0] [info]    Detecting solid surfaces... WorkingSet: 50MB; PrivateBytes: 39MB; Pagefile(peak): 39MB(41MB)
+[2026-10-15 13:35:26.473663] [0x000024e0] [info]    Preparing fill surfaces... WorkingSet: 50MB; PrivateBytes: 39MB; Pagefile(peak): 39MB(41MB)
+[2026-10-15 13:35:26.473663] [0x000024e0] [info]    Discovering vertical shells... WorkingSet: 50MB; PrivateBytes: 39MB; Pagefile(peak): 39MB(41MB)
+[2026-10-15 13:35:26.487664] [0x000024e0] [info]    Processing external surfaces... WorkingSet: 51MB; PrivateBytes: 39MB; Pagefile(peak): 39MB(41MB)
+[2026-10-15 13:35:26.492663] [0x000024e0] [info]    Bridge over infill - Start WorkingSet: 51MB; PrivateBytes: 39MB; Pagefile(peak): 39MB(41MB)
+[2026-10-15 13:35:26.495662] [0x000024e0] [info]    Bridge over infill - Directions and expanded surfaces computed WorkingSet: 51MB; PrivateBytes: 39MB; Pagefile(peak): 39MB(41MB)
+[2026-10-15 13:35:26.495662] [0x000024e0] [info]    Bridge over infill - End WorkingSet: 51MB; PrivateBytes: 39MB; Pagefile(peak): 39MB(41MB)
+45 => Making infill
+65 => Searching support spots
+69 => Alert if supports needed
+88 => Estimating curled extrusions
+89 => Calculating overhanging perimeters
+88 => Generating skirt and brim
+[2026-10-15 13:35:26.558262] [0x000024e0] [info]    Slicing process finished. WorkingSet: 53MB; PrivateBytes: 41MB; Pagefile(peak): 41MB(42MB)
+90 => Exporting G-code to slicer\v2\robusta\NO_USAR_EN_IMPRESORA\soporte.gcode
+[2026-10-15 13:35:26.559263] [0x000024e0] [info]    Exporting G-code... WorkingSet: 53MB; PrivateBytes: 41MB; Pagefile(peak): 41MB(42MB)
+[2026-10-15 13:35:26.775331] [0x000024e0] [info]    === FEATURE STATS BEGIN (feature_name:time_normal(s):filament_length(m)) ===
+[2026-10-15 13:35:26.775331] [0x000024e0] [info]    Perimeter:354.09:0.822
+[2026-10-15 13:35:26.775331] [0x000024e0] [info]    Externalperimeter:584.57:0.839
+[2026-10-15 13:35:26.775331] [0x000024e0] [info]    Internalinfill:797.99:2.736
+[2026-10-15 13:35:26.775331] [0x000024e0] [info]    Solidinfill:389.16:1.199
+[2026-10-15 13:35:26.775331] [0x000024e0] [info]    Topsolidinfill:0.99:0.001
+[2026-10-15 13:35:26.775331] [0x000024e0] [info]    Bridgeinfill:3.78:0.005
+[2026-10-15 13:35:26.775331] [0x000024e0] [info]    Custom:5.41:0.019
+[2026-10-15 13:35:26.775331] [0x000024e0] [info]    Travel:180.35:0.000
+[2026-10-15 13:35:26.775331] [0x000024e0] [info]    Total:2376.91:5.620
+[2026-10-15 13:35:26.775331] [0x000024e0] [info]    === FEATURE STATS END ===
+[2026-10-15 13:35:26.851282] [0x000024e0] [info]    Exporting G-code finished WorkingSet: 62MB; PrivateBytes: 47MB; Pagefile(peak): 47MB(52MB)
+Slicing result exported to slicer\v2\robusta\NO_USAR_EN_IMPRESORA\soporte.gcode
+EXIT=0 ELAPSED_S=0.596
+

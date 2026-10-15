@@ -1,0 +1,171 @@
+# embed_config_3mf.py — profile source: slicer/profiles/mk4s-0.4-pla-0.20structural.ini
+
+## base
+CLI 3MF members: ['[Content_Types].xml', '_rels/.rels', '3D/3dmodel.model', 'Metadata/Prusa_Slicer_wipe_tower_information.xml', 'Metadata/Slic3r_PE_model.config']
+Metadata/Slic3r_PE.config present in CLI export: False
+$ /mnt/c/Users/troni/tools/PrusaSlicer-2.9.6/PrusaSlicer-2.9.6/prusa-slicer-console.exe --export-gcode -o \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\base.gcode \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\projects\base.config.3mf
+10 => Processing triangulated mesh
+20 => Generating perimeters
+30 => Preparing infill
+45 => Making infill
+65 => Searching support spots
+69 => Alert if supports needed
+88 => Estimating curled extrusions
+89 => Calculating overhanging perimeters
+88 => Generating skirt and brim
+90 => Exporting G-code to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\base.gcode
+Slicing result exported to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\base.gcode
+original: {'; filament used [g] = ': '54.37', '; estimated printing time (normal mode) = ': '1h 42m 33s', '; printer_model = ': 'MK4S'}
+re-slice: {'; filament used [g] = ': '54.37', '; estimated printing time (normal mode) = ': '1h 42m 34s', '; printer_model = ': 'MK4S'}
+time delta: 1 s (tolerance 10 s)
+VERIFIED=True -> slicer/v2/robusta/projects/base.config.3mf
+
+## nucleo
+CLI 3MF members: ['[Content_Types].xml', '_rels/.rels', '3D/3dmodel.model', 'Metadata/Prusa_Slicer_wipe_tower_information.xml', 'Metadata/Slic3r_PE_model.config']
+Metadata/Slic3r_PE.config present in CLI export: False
+$ /mnt/c/Users/troni/tools/PrusaSlicer-2.9.6/PrusaSlicer-2.9.6/prusa-slicer-console.exe --export-gcode -o \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\nucleo.gcode \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\projects\nucleo.config.3mf
+10 => Processing triangulated mesh
+20 => Generating perimeters
+30 => Preparing infill
+45 => Making infill
+65 => Searching support spots
+69 => Alert if supports needed
+88 => Estimating curled extrusions
+89 => Calculating overhanging perimeters
+88 => Generating skirt and brim
+90 => Exporting G-code to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\nucleo.gcode
+Slicing result exported to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\nucleo.gcode
+original: {'; filament used [g] = ': '116.31', '; estimated printing time (normal mode) = ': '3h 40m 33s', '; printer_model = ': 'MK4S'}
+re-slice: {'; filament used [g] = ': '116.31', '; estimated printing time (normal mode) = ': '3h 40m 32s', '; printer_model = ': 'MK4S'}
+time delta: -1 s (tolerance 10 s)
+VERIFIED=True -> slicer/v2/robusta/projects/nucleo.config.3mf
+
+## probeta_encaje
+CLI 3MF members: ['[Content_Types].xml', '_rels/.rels', '3D/3dmodel.model', 'Metadata/Prusa_Slicer_wipe_tower_information.xml', 'Metadata/Slic3r_PE_model.config']
+Metadata/Slic3r_PE.config present in CLI export: False
+$ /mnt/c/Users/troni/tools/PrusaSlicer-2.9.6/PrusaSlicer-2.9.6/prusa-slicer-console.exe --export-gcode -o \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\probeta_encaje.gcode \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\projects\probeta_encaje.config.3mf
+10 => Processing triangulated mesh
+20 => Generating perimeters
+30 => Preparing infill
+45 => Making infill
+65 => Searching support spots
+69 => Alert if supports needed
+print warning: Detected print stability issues:
+
+probeta_encaje.stl
+Low bed adhesion
+
+Consider enabling supports.
+Also consider enabling brim.
+88 => Estimating curled extrusions
+89 => Calculating overhanging perimeters
+88 => Generating skirt and brim
+90 => Exporting G-code to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\probeta_encaje.gcode
+Slicing result exported to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\probeta_encaje.gcode
+original: {'; filament used [g] = ': '14.31', '; estimated printing time (normal mode) = ': '43m 39s', '; printer_model = ': 'MK4S'}
+re-slice: {'; filament used [g] = ': '14.31', '; estimated printing time (normal mode) = ': '43m 39s', '; printer_model = ': 'MK4S'}
+time delta: 0 s (tolerance 10 s)
+VERIFIED=True -> slicer/v2/robusta/projects/probeta_encaje.config.3mf
+
+## soporte
+CLI 3MF members: ['[Content_Types].xml', '_rels/.rels', '3D/3dmodel.model', 'Metadata/Prusa_Slicer_wipe_tower_information.xml', 'Metadata/Slic3r_PE_model.config']
+Metadata/Slic3r_PE.config present in CLI export: False
+$ /mnt/c/Users/troni/tools/PrusaSlicer-2.9.6/PrusaSlicer-2.9.6/prusa-slicer-console.exe --export-gcode -o \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\soporte.gcode \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\projects\soporte.config.3mf
+10 => Processing triangulated mesh
+20 => Generating perimeters
+30 => Preparing infill
+45 => Making infill
+65 => Searching support spots
+69 => Alert if supports needed
+88 => Estimating curled extrusions
+89 => Calculating overhanging perimeters
+88 => Generating skirt and brim
+90 => Exporting G-code to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\soporte.gcode
+Slicing result exported to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\soporte.gcode
+original: {'; filament used [g] = ': '16.76', '; estimated printing time (normal mode) = ': '39m 36s', '; printer_model = ': 'MK4S'}
+re-slice: {'; filament used [g] = ': '16.76', '; estimated printing time (normal mode) = ': '39m 36s', '; printer_model = ': 'MK4S'}
+time delta: 0 s (tolerance 10 s)
+VERIFIED=True -> slicer/v2/robusta/projects/soporte.config.3mf
+
+## soporte_a_sup
+CLI 3MF members: ['[Content_Types].xml', '_rels/.rels', '3D/3dmodel.model', 'Metadata/Prusa_Slicer_wipe_tower_information.xml', 'Metadata/Slic3r_PE_model.config']
+Metadata/Slic3r_PE.config present in CLI export: False
+$ /mnt/c/Users/troni/tools/PrusaSlicer-2.9.6/PrusaSlicer-2.9.6/prusa-slicer-console.exe --export-gcode -o \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\soporte_a_sup.gcode \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\projects\soporte_a_sup.config.3mf
+10 => Processing triangulated mesh
+20 => Generating perimeters
+30 => Preparing infill
+45 => Making infill
+65 => Searching support spots
+69 => Alert if supports needed
+70 => Generating support material
+88 => Estimating curled extrusions
+89 => Calculating overhanging perimeters
+88 => Generating skirt and brim
+90 => Exporting G-code to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\soporte_a_sup.gcode
+Slicing result exported to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\soporte_a_sup.gcode
+original: {'; filament used [g] = ': '16.84', '; estimated printing time (normal mode) = ': '40m 4s', '; printer_model = ': 'MK4S'}
+re-slice: {'; filament used [g] = ': '16.85', '; estimated printing time (normal mode) = ': '40m 4s', '; printer_model = ': 'MK4S'}
+time delta: 0 s (tolerance 10 s)
+VERIFIED=False -> slicer/v2/robusta/projects/soporte_a_sup.config.3mf
+
+## soporte_b_sup
+CLI 3MF members: ['[Content_Types].xml', '_rels/.rels', '3D/3dmodel.model', 'Metadata/Prusa_Slicer_wipe_tower_information.xml', 'Metadata/Slic3r_PE_model.config']
+Metadata/Slic3r_PE.config present in CLI export: False
+$ /mnt/c/Users/troni/tools/PrusaSlicer-2.9.6/PrusaSlicer-2.9.6/prusa-slicer-console.exe --export-gcode -o \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\soporte_b_sup.gcode \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\projects\soporte_b_sup.config.3mf
+10 => Processing triangulated mesh
+20 => Generating perimeters
+30 => Preparing infill
+45 => Making infill
+65 => Searching support spots
+69 => Alert if supports needed
+70 => Generating support material
+88 => Estimating curled extrusions
+89 => Calculating overhanging perimeters
+88 => Generating skirt and brim
+90 => Exporting G-code to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\soporte_b_sup.gcode
+Slicing result exported to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\soporte_b_sup.gcode
+original: {'; filament used [g] = ': '22.27', '; estimated printing time (normal mode) = ': '59m 44s', '; printer_model = ': 'MK4S'}
+re-slice: {'; filament used [g] = ': '22.27', '; estimated printing time (normal mode) = ': '59m 44s', '; printer_model = ': 'MK4S'}
+time delta: 0 s (tolerance 10 s)
+VERIFIED=True -> slicer/v2/robusta/projects/soporte_b_sup.config.3mf
+
+## u_tile
+CLI 3MF members: ['[Content_Types].xml', '_rels/.rels', '3D/3dmodel.model', 'Metadata/Prusa_Slicer_wipe_tower_information.xml', 'Metadata/Slic3r_PE_model.config']
+Metadata/Slic3r_PE.config present in CLI export: False
+$ /mnt/c/Users/troni/tools/PrusaSlicer-2.9.6/PrusaSlicer-2.9.6/prusa-slicer-console.exe --export-gcode -o \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\u_tile.gcode \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\projects\u_tile.config.3mf
+10 => Processing triangulated mesh
+20 => Generating perimeters
+30 => Preparing infill
+45 => Making infill
+65 => Searching support spots
+69 => Alert if supports needed
+88 => Estimating curled extrusions
+89 => Calculating overhanging perimeters
+88 => Generating skirt and brim
+90 => Exporting G-code to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\u_tile.gcode
+Slicing result exported to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\u_tile.gcode
+original: {'; filament used [g] = ': '18.85', '; estimated printing time (normal mode) = ': '39m 30s', '; printer_model = ': 'MK4S'}
+re-slice: {'; filament used [g] = ': '18.85', '; estimated printing time (normal mode) = ': '39m 29s', '; printer_model = ': 'MK4S'}
+time delta: -1 s (tolerance 10 s)
+VERIFIED=True -> slicer/v2/robusta/projects/u_tile.config.3mf
+
+## u_tile_x3
+CLI 3MF members: ['[Content_Types].xml', '_rels/.rels', '3D/3dmodel.model', 'Metadata/Prusa_Slicer_wipe_tower_information.xml', 'Metadata/Slic3r_PE_model.config']
+Metadata/Slic3r_PE.config present in CLI export: False
+$ /mnt/c/Users/troni/tools/PrusaSlicer-2.9.6/PrusaSlicer-2.9.6/prusa-slicer-console.exe --export-gcode -o \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\u_tile_x3.gcode \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\projects\u_tile_x3.config.3mf
+10 => Processing triangulated mesh
+20 => Generating perimeters
+30 => Preparing infill
+45 => Making infill
+65 => Searching support spots
+69 => Alert if supports needed
+88 => Estimating curled extrusions
+89 => Calculating overhanging perimeters
+88 => Generating skirt and brim
+90 => Exporting G-code to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\u_tile_x3.gcode
+Slicing result exported to \\wsl.localhost\Ubuntu\home\ronihdzz\projects\uniconhub\unicon\model-3d\uniconhub-design-3d\slicer\v2\robusta\NO_USAR_EN_IMPRESORA\verify-embedded-3mf\u_tile_x3.gcode
+original: {'; filament used [g] = ': '56.45', '; estimated printing time (normal mode) = ': '1h 57m 37s', '; printer_model = ': 'MK4S'}
+re-slice: {'; filament used [g] = ': '56.45', '; estimated printing time (normal mode) = ': '1h 57m 35s', '; printer_model = ': 'MK4S'}
+time delta: -2 s (tolerance 10 s)
+VERIFIED=True -> slicer/v2/robusta/projects/u_tile_x3.config.3mf
+

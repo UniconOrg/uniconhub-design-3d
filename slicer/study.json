@@ -1,6 +1,6 @@
 {
   "disclaimer": "Estudio FDM exploratorio. Ningún proveedor, impresora, material ni boquilla ha sido confirmado por el usuario. Perfil supuesto: Original Prusa MK4S 0.4 nozzle + Prusament PLA, '0.20mm STRUCTURAL @MK4S 0.4' (PrusaResearch.ini de PrusaSlicer 2.9.6). El G-code NO es para producción y no se envía a ninguna impresora.",
-  "generated": "2026-10-15T17:55:15+00:00",
+  "generated": "2026-10-15T19:36:07+00:00",
   "slicer": "PrusaSlicer 2.9.6 (prusa-slicer-console.exe, Windows portable, run from WSL)",
   "profile": {
     "file": "slicer/profiles/mk4s-0.4-pla-0.20structural.ini",
@@ -47,7 +47,7 @@
     "base": {
       "log": "slicer/logs/base.log",
       "stl": "cad/STL/base.stl",
-      "stl_md5": "e43646e12fe7e3358fc362a7f4f9908a",
+      "stl_md5": "ad42a376da4a9ee62237ad8ed85a12bd",
       "extra_args": "",
       "info": {
         "size_x": 150.0,
@@ -59,50 +59,50 @@
         "max_x": 75.0,
         "max_y": 39.0,
         "max_z": 6.0,
-        "number_of_facets": 21578,
+        "number_of_facets": 55816,
         "manifold": "yes",
         "number_of_parts": 1,
-        "volume": 256857.328125,
-        "EXIT": "0 ELAPSED_S=2.429"
+        "volume": 256861.84375,
+        "EXIT": "0 ELAPSED_S=0.307"
       },
       "steps": {
         "info": {
           "command": "\"$PRUSA_CLI\" --info \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\base.stl",
           "exit": 0,
-          "elapsed_s": 2.429
+          "elapsed_s": 0.307
         },
         "export-3mf": {
           "command": "\"$PRUSA_CLI\" --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-3mf -o slicer\\\\projects\\\\base.3mf \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\base.stl",
           "exit": 0,
-          "elapsed_s": 5.518
+          "elapsed_s": 0.505
         },
         "export-gcode": {
           "command": "\"$PRUSA_CLI\" --loglevel 3 --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-gcode -o slicer\\\\NO_USAR_EN_IMPRESORA\\\\base.gcode \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\base.stl",
           "exit": 0,
-          "elapsed_s": 6.928
+          "elapsed_s": 1.136
         }
       },
       "console_warnings": [],
       "feature_stats": {
         "Perimeter": {
-          "time_s": 728.2,
+          "time_s": 728.22,
           "filament_m": 1.714
         },
         "Externalperimeter": {
-          "time_s": 1266.45,
+          "time_s": 1266.22,
           "filament_m": 1.75
         },
         "Overhangperimeter": {
-          "time_s": 6.18,
+          "time_s": 6.21,
           "filament_m": 0.003
         },
         "Internalinfill": {
-          "time_s": 3773.34,
+          "time_s": 3773.16,
           "filament_m": 14.403
         },
         "Solidinfill": {
-          "time_s": 1666.97,
-          "filament_m": 6.659
+          "time_s": 1666.63,
+          "filament_m": 6.658
         },
         "Topsolidinfill": {
           "time_s": 369.01,
@@ -117,18 +117,18 @@
           "filament_m": 0.019
         },
         "Travel": {
-          "time_s": 167.58,
+          "time_s": 169.16,
           "filament_m": 0.0
         },
         "Total": {
-          "time_s": 8502.5,
+          "time_s": 8504.14,
           "filament_m": 26.684
         }
       },
-      "stl_bytes": 1078984,
+      "stl_bytes": 2790884,
       "gcode": {
         "gcode": "slicer/NO_USAR_EN_IMPRESORA/base.gcode",
-        "bytes": 1522405,
+        "bytes": 1525494,
         "warning_lines": [],
         "layer_changes": 140,
         "support_extrusion_moves": 0,
@@ -139,19 +139,19 @@
           "Custom": 2,
           "Perimeter": 170,
           "External perimeter": 320,
-          "Solid infill": 27,
+          "Solid infill": 25,
           "Internal infill": 156,
           "Overhang perimeter": 141,
           "Bridge infill": 1,
           "Top solid infill": 3
         },
         "max_layer_z": 28.0,
-        "filament_mm": 26684.29,
+        "filament_mm": 26683.66,
         "filament_cm3": 64.18,
         "filament_g": 79.59,
         "filament_cost": 2.23,
         "total_filament_g": 79.59,
-        "time_normal": "2h 21m 42s",
+        "time_normal": "2h 21m 44s",
         "time_silent": "2h 25m 20s",
         "time_first_layer": "5m 55s",
         "binary_gcode": "0",
@@ -168,17 +168,17 @@
         "support_material_buildplate_only": "0",
         "support_material_threshold": "40",
         "thin_walls": "0",
-        "time_normal_s": 8502,
+        "time_normal_s": 8504,
         "layers_nominal": 140,
         "supports_in_gcode": false
       },
       "project_3mf": {
         "file": "slicer/projects/base.3mf",
-        "bytes": 272263,
+        "bytes": 640060,
         "members": {
           "[Content_Types].xml": 375,
           "_rels/.rels": 411,
-          "3D/3dmodel.model": 1641132,
+          "3D/3dmodel.model": 4405875,
           "Metadata/Prusa_Slicer_wipe_tower_information.xml": 127,
           "Metadata/Slic3r_PE_model.config": 935
         },
@@ -188,11 +188,11 @@
       },
       "project_3mf_with_config": {
         "file": "slicer/projects/base.config.3mf",
-        "bytes": 284616,
+        "bytes": 679534,
         "members": {
           "[Content_Types].xml": 375,
           "_rels/.rels": 411,
-          "3D/3dmodel.model": 1641132,
+          "3D/3dmodel.model": 4405875,
           "Metadata/Prusa_Slicer_wipe_tower_information.xml": 127,
           "Metadata/Slic3r_PE_model.config": 935,
           "Metadata/Slic3r_PE.config": 15727
@@ -221,23 +221,23 @@
         "manifold": "yes",
         "number_of_parts": 1,
         "volume": 438169.0,
-        "EXIT": "0 ELAPSED_S=3.599"
+        "EXIT": "0 ELAPSED_S=0.176"
       },
       "steps": {
         "info": {
           "command": "\"$PRUSA_CLI\" --info \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\nucleo.stl",
           "exit": 0,
-          "elapsed_s": 3.599
+          "elapsed_s": 0.176
         },
         "export-3mf": {
           "command": "\"$PRUSA_CLI\" --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-3mf -o slicer\\\\projects\\\\nucleo.3mf \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\nucleo.stl",
           "exit": 0,
-          "elapsed_s": 0.859
+          "elapsed_s": 0.225
         },
         "export-gcode": {
           "command": "\"$PRUSA_CLI\" --loglevel 3 --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-gcode -o slicer\\\\NO_USAR_EN_IMPRESORA\\\\nucleo.gcode \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\nucleo.stl",
           "exit": 0,
-          "elapsed_s": 4.937
+          "elapsed_s": 0.696
         }
       },
       "console_warnings": [],
@@ -379,23 +379,23 @@
         "manifold": "yes",
         "number_of_parts": 3,
         "volume": 25763.521484,
-        "EXIT": "0 ELAPSED_S=1.973"
+        "EXIT": "0 ELAPSED_S=0.248"
       },
       "steps": {
         "info": {
           "command": "\"$PRUSA_CLI\" --info \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\probeta_encaje.stl",
           "exit": 0,
-          "elapsed_s": 1.973
+          "elapsed_s": 0.248
         },
         "export-3mf": {
           "command": "\"$PRUSA_CLI\" --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-3mf -o slicer\\\\projects\\\\probeta_encaje.3mf \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\probeta_encaje.stl",
           "exit": 0,
-          "elapsed_s": 1.851
+          "elapsed_s": 0.325
         },
         "export-gcode": {
           "command": "\"$PRUSA_CLI\" --loglevel 3 --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-gcode -o slicer\\\\NO_USAR_EN_IMPRESORA\\\\probeta_encaje.gcode \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\probeta_encaje.stl",
           "exit": 0,
-          "elapsed_s": 7.361
+          "elapsed_s": 1.661
         }
       },
       "console_warnings": [
@@ -539,23 +539,23 @@
         "manifold": "yes",
         "number_of_parts": 1,
         "volume": 84457.007812,
-        "EXIT": "0 ELAPSED_S=0.786"
+        "EXIT": "0 ELAPSED_S=0.180"
       },
       "steps": {
         "info": {
           "command": "\"$PRUSA_CLI\" --info \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 0.786
+          "elapsed_s": 0.18
         },
         "export-3mf": {
           "command": "\"$PRUSA_CLI\" --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-3mf -o slicer\\\\projects\\\\soporte.3mf \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 1.109
+          "elapsed_s": 0.198
         },
         "export-gcode": {
           "command": "\"$PRUSA_CLI\" --loglevel 3 --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-gcode -o slicer\\\\NO_USAR_EN_IMPRESORA\\\\soporte.gcode \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 3.839
+          "elapsed_s": 3.995
         }
       },
       "console_warnings": [],
@@ -692,23 +692,23 @@
         "manifold": "yes",
         "number_of_parts": 1,
         "volume": 84457.007812,
-        "EXIT": "0 ELAPSED_S=0.823"
+        "EXIT": "0 ELAPSED_S=0.181"
       },
       "steps": {
         "info": {
           "command": "\"$PRUSA_CLI\" --info \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 0.823
+          "elapsed_s": 0.181
         },
         "export-3mf": {
           "command": "\"$PRUSA_CLI\" --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --support-material --support-material-auto --support-material-buildplate-only --export-3mf -o slicer\\\\projects\\\\soporte_a_sup.3mf \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 0.924
+          "elapsed_s": 0.226
         },
         "export-gcode": {
           "command": "\"$PRUSA_CLI\" --loglevel 3 --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --support-material --support-material-auto --support-material-buildplate-only --export-gcode -o slicer\\\\NO_USAR_EN_IMPRESORA\\\\soporte_a_sup.gcode \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 4.839
+          "elapsed_s": 0.804
         }
       },
       "console_warnings": [],
@@ -863,23 +863,23 @@
         "manifold": "yes",
         "number_of_parts": 1,
         "volume": 84457.007812,
-        "EXIT": "0 ELAPSED_S=1.072"
+        "EXIT": "0 ELAPSED_S=0.204"
       },
       "steps": {
         "info": {
           "command": "\"$PRUSA_CLI\" --info \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 1.072
+          "elapsed_s": 0.204
         },
         "export-3mf": {
           "command": "\"$PRUSA_CLI\" --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --rotate-x 180 --support-material --support-material-auto --support-material-buildplate-only --export-3mf -o slicer\\\\projects\\\\soporte_b_sup.3mf \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 0.909
+          "elapsed_s": 0.209
         },
         "export-gcode": {
           "command": "\"$PRUSA_CLI\" --loglevel 3 --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --rotate-x 180 --support-material --support-material-auto --support-material-buildplate-only --export-gcode -o slicer\\\\NO_USAR_EN_IMPRESORA\\\\soporte_b_sup.gcode \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\soporte.stl",
           "exit": 0,
-          "elapsed_s": 6.414
+          "elapsed_s": 1.239
         }
       },
       "console_warnings": [],
@@ -1039,23 +1039,23 @@
         "manifold": "yes",
         "number_of_parts": 1,
         "volume": 48321.542969,
-        "EXIT": "0 ELAPSED_S=0.986"
+        "EXIT": "0 ELAPSED_S=0.200"
       },
       "steps": {
         "info": {
           "command": "\"$PRUSA_CLI\" --info \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\u_tile.stl",
           "exit": 0,
-          "elapsed_s": 0.986
+          "elapsed_s": 0.2
         },
         "export-3mf": {
           "command": "\"$PRUSA_CLI\" --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --rotate-x 180 --export-3mf -o slicer\\\\projects\\\\u_tile.3mf \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\u_tile.stl",
           "exit": 0,
-          "elapsed_s": 2.325
+          "elapsed_s": 0.226
         },
         "export-gcode": {
           "command": "\"$PRUSA_CLI\" --loglevel 3 --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --rotate-x 180 --export-gcode -o slicer\\\\NO_USAR_EN_IMPRESORA\\\\u_tile.gcode \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\u_tile.stl",
           "exit": 0,
-          "elapsed_s": 4.957
+          "elapsed_s": 0.727
         }
       },
       "console_warnings": [],
@@ -1192,23 +1192,23 @@
         "manifold": "yes",
         "number_of_parts": 1,
         "volume": 48321.542969,
-        "EXIT": "0 ELAPSED_S=1.544"
+        "EXIT": "0 ELAPSED_S=0.197"
       },
       "steps": {
         "info": {
           "command": "\"$PRUSA_CLI\" --info \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\u_tile.stl",
           "exit": 0,
-          "elapsed_s": 1.544
+          "elapsed_s": 0.197
         },
         "export-3mf": {
           "command": "\"$PRUSA_CLI\" --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --rotate-x 180 --duplicate 3 --export-3mf -o slicer\\\\projects\\\\u_tile_x3.3mf \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\cad\\\\STL\\\\u_tile.stl",
           "exit": 0,
-          "elapsed_s": 1.286
+          "elapsed_s": 0.235
         },
         "export-gcode": {
           "command": "\"$PRUSA_CLI\" --loglevel 3 --load \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\profiles\\\\mk4s-0.4-pla-0.20structural.ini --center 125\\,105 --ensure-on-bed --threads 8 --export-gcode -o slicer\\\\NO_USAR_EN_IMPRESORA\\\\u_tile_x3.gcode \\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\ronihdzz\\\\projects\\\\uniconhub\\\\unicon\\\\model-3d\\\\uniconhub-design-3d\\\\slicer\\\\projects\\\\u_tile_x3.3mf",
           "exit": 0,
-          "elapsed_s": 2.15
+          "elapsed_s": 0.829
         }
       },
       "console_warnings": [],
@@ -1329,9 +1329,9 @@
   },
   "totals": {
     "trofeo (3 u_tile + nucleo + soporte + base)": {
-      "time_normal_s": 33419,
+      "time_normal_s": 33421,
       "filament_g": 287.07,
-      "filament_mm": 96247.0,
+      "filament_mm": 96246.4,
       "parts": {
         "u_tile": 3,
         "nucleo": 1,
@@ -1339,12 +1339,12 @@
         "soporte": 1
       },
       "complete": true,
-      "time_normal": "9h 16m 59s"
+      "time_normal": "9h 17m 1s"
     },
     "trofeo usando la placa u_tile_x3 en vez de 3 tiles sueltos": {
-      "time_normal_s": 33373,
+      "time_normal_s": 33375,
       "filament_g": 286.95,
-      "filament_mm": 96209.0,
+      "filament_mm": 96208.4,
       "parts": {
         "u_tile_x3": 1,
         "nucleo": 1,
@@ -1352,7 +1352,7 @@
         "base": 1
       },
       "complete": true,
-      "time_normal": "9h 16m 13s"
+      "time_normal": "9h 16m 15s"
     },
     "probeta_encaje": {
       "time_normal_s": 2619,
