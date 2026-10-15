@@ -18,6 +18,8 @@ from lib.u_profile import load_letterform, peg_points
 def build_nucleo(P: dict, L: dict) -> bd.Solid:
     K = P["cube"]["core_side"]
     body = bd.Box(K, K, K)
+    if P["cube"].get("edge_fillet", 0) > 0:
+        body = body.fillet(P["cube"]["edge_fillet"], body.edges())
     pt, J = P["u_tile"], P["joints"]
     depth = pt["peg_length"] + J["peg_hole_extra_depth"]
     tool = hole_tool(pt["peg_diameter"], J["peg_hole_radial_clearance"], depth)
@@ -27,12 +29,14 @@ def build_nucleo(P: dict, L: dict) -> bd.Solid:
         for x, y in peg_points(L, tile_size(P)):
             body = body.cut(tool.moved(loc * bd.Location((x, y, 0))))
     # support holes on the bottom face, along X, centred on the neck square
-    pitch = P["support"]["peg_pitch"]
-    ox, oy = display_transform(P)[1]["neck_offset_local_xy"]
-    bottom = bd.Plane(origin=(0, 0, -K / 2), x_dir=(1, 0, 0), z_dir=(0, 0, -1)).location
-    for x in (-pitch / 2, pitch / 2):
-        # the bottom plane's x runs along +X and its y along -Y (right-handed with z down)
-        body = body.cut(tool.moved(bottom * bd.Location((ox + x, -oy, 0))))
+    # (none when the cube sinks into the base instead of sitting on a support)
+    if P["support"].get("enabled", True):
+        pitch = P["support"]["peg_pitch"]
+        ox, oy = display_transform(P)[1]["neck_offset_local_xy"]
+        bottom = bd.Plane(origin=(0, 0, -K / 2), x_dir=(1, 0, 0), z_dir=(0, 0, -1)).location
+        for x in (-pitch / 2, pitch / 2):
+            # the bottom plane's x runs along +X and its y along -Y (right-handed with z down)
+            body = body.cut(tool.moved(bottom * bd.Location((ox + x, -oy, 0))))
     body = body.clean()
     body.label = "nucleo"
     body.color = srgb(P["colors"]["black"])

@@ -57,14 +57,17 @@ def display_transform(P: dict) -> tuple[bd.Location, dict]:
     # sits under the group's centre of mass (reduces the glue joint's cantilever);
     # a few fixed-point iterations are enough for this smooth problem
     offset = tuple(P["support"].get("neck_offset_xy", [0.0, 0.0]))
-    for _ in range(6 if P["support"].get("auto_center_neck", True) else 1):
-        sup = support_solid(P, lift, offset)
-        parts = group + [sup]
+    has_support = P["support"].get("enabled", True)
+    for _ in range(6 if (has_support and P["support"].get("auto_center_neck", True)) else 1):
+        sup = support_solid(P, lift, offset) if has_support else None
+        parts = group + ([sup] if has_support else [])
         vol = sum(g.volume for g in parts)
         com = bd.Vector(0, 0, 0)
         for g in parts:
             com += g.center(bd.CenterOf.MASS) * g.volume
         com = com / vol
+        if not has_support:
+            break
         fc = sup.faces().sort_by(bd.Axis.Z)[0].center()
         if not P["support"].get("auto_center_neck", True):
             break
@@ -77,17 +80,32 @@ def display_transform(P: dict) -> tuple[bd.Location, dict]:
         # keep the whole neck square inside the cube's bottom face
         lim = (K - P["support"]["neck_side"]) / 2
         offset = (max(-lim, min(lim, offset[0])), max(-lim, min(lim, offset[1])))
-    T = bd.Location((-com.X, -com.Y, 0)) * lift
-    footprint = support_solid(P, T, offset).faces().sort_by(bd.Axis.Z)[0]     # the face on Z=0
-    fc = footprint.center()
+    shift = bd.Vector(-com.X, -com.Y, 0)
+    max_ov = pose.get("max_front_overhang_mm")
+    if max_ov is not None:
+        # slide the group back until its front extreme overhangs the base's front
+        # face by at most max_ov (costs stability: see reports)
+        front = min(c.Y for c in corners) + shift.Y
+        limit = -P["base"]["depth"] / 2 - max_ov
+        if front < limit:
+            shift = shift + bd.Vector(0, limit - front, 0)
+    T = bd.Location(tuple(shift)) * lift
+    if has_support:
+        footprint = support_solid(P, T, offset).faces().sort_by(bd.Axis.Z)[0]     # the face on Z=0
+        fc, fa = footprint.center(), footprint.area
+    else:
+        fc, fa = bd.Vector(0, 0, 0), 0.0
     info = {
         "yaw_deg": pose["yaw_deg"], "pitch_deg": pose["pitch_deg"],
-        "cube_centre_height": round(zc, 3), "xy_shift": [round(-com.X, 3), round(-com.Y, 3)],
+        "cube_centre_height": round(zc, 3), "xy_shift": [round(shift.X, 3), round(shift.Y, 3)],
+        "com_offset_from_base_centre_mm": [round(com.X + shift.X, 3), round(com.Y + shift.Y, 3)],
         "lowest_point_above_base": pose["cube_lowest_point_above_base"],
         "group_com_height_mm": round(com.Z, 3),
         "neck_offset_local_xy": [round(offset[0], 3), round(offset[1], 3)],
         "support_footprint_centre_mm": [round(fc.X, 3), round(fc.Y, 3)],
-        "support_footprint_area_mm2": round(footprint.area, 1),
+        "support_footprint_area_mm2": round(fa, 1),
+        "support_enabled": has_support,
+        "sunk_mm": round(max(0.0, -pose["cube_lowest_point_above_base"]), 3),
     }
     return T, info
 

@@ -1,0 +1,251 @@
+{
+ "assembly": "trofeo_uniconhub_robusta",
+ "parts": {
+  "base": {
+   "solids": 1,
+   "valid": true,
+   "positive_volume": true,
+   "volume_mm3": 157814.79,
+   "bbox_mm": [
+    136.0,
+    70.0,
+    24.0
+   ],
+   "centre_of_mass_mm": [
+    -0.008,
+    2.446,
+    -9.345
+   ]
+  },
+  "soporte": {
+   "solids": 1,
+   "valid": true,
+   "positive_volume": true,
+   "volume_mm3": 47013.8,
+   "bbox_mm": [
+    56.391,
+    65.813,
+    33.484
+   ],
+   "centre_of_mass_mm": [
+    -4.637,
+    5.908,
+    12.02
+   ]
+  },
+  "nucleo": {
+   "solids": 1,
+   "valid": true,
+   "positive_volume": true,
+   "volume_mm3": 436437.47,
+   "bbox_mm": [
+    102.458,
+    121.656,
+    107.037
+   ],
+   "centre_of_mass_mm": [
+    -4.704,
+    1.988,
+    65.21
+   ]
+  },
+  "u_tile:top_cyan": {
+   "solids": 1,
+   "valid": true,
+   "positive_volume": true,
+   "volume_mm3": 41421.75,
+   "bbox_mm": [
+    87.608,
+    91.673,
+    44.574
+   ],
+   "centre_of_mass_mm": [
+    -4.73,
+    -13.655,
+    105.222
+   ]
+  },
+  "u_tile:front_blue": {
+   "solids": 1,
+   "valid": true,
+   "positive_volume": true,
+   "volume_mm3": 41421.75,
+   "bbox_mm": [
+    64.981,
+    66.979,
+    75.652
+   ],
+   "centre_of_mass_mm": [
+    18.456,
+    -31.497,
+    51.445
+   ]
+  },
+  "u_tile:right_purple": {
+   "solids": 1,
+   "valid": true,
+   "positive_volume": true,
+   "volume_mm3": 41421.75,
+   "bbox_mm": [
+    45.575,
+    84.902,
+    81.542
+   ],
+   "centre_of_mass_mm": [
+    31.503,
+    23.512,
+    73.67
+   ]
+  }
+ },
+ "checks": {
+  "u_congruence_local_frame": {
+   "u_tile:top_cyan": {
+    "volume_mm3": 41421.75,
+    "intersection_with_master_mm3": 41421.75,
+    "symmetric_difference_mm3": 0.0,
+    "congruent": true
+   },
+   "u_tile:front_blue": {
+    "volume_mm3": 41421.75,
+    "intersection_with_master_mm3": 41421.75,
+    "symmetric_difference_mm3": 0.0,
+    "congruent": true
+   },
+   "u_tile:right_purple": {
+    "volume_mm3": 41421.75,
+    "intersection_with_master_mm3": 41421.75,
+    "symmetric_difference_mm3": 0.0,
+    "congruent": true
+   },
+   "u_tile:top_cyan vs u_tile:front_blue": {
+    "symmetric_difference_mm3": 0.0
+   },
+   "u_tile:top_cyan vs u_tile:right_purple": {
+    "symmetric_difference_mm3": 0.0
+   },
+   "u_tile:front_blue vs u_tile:right_purple": {
+    "symmetric_difference_mm3": 0.0
+   }
+  },
+  "interference_mm3": {
+   "base | soporte": 0.0,
+   "base | nucleo": 0.0,
+   "base | u_tile:top_cyan": 0.0,
+   "base | u_tile:front_blue": 0.0,
+   "base | u_tile:right_purple": 0.0,
+   "soporte | nucleo": 0.0,
+   "soporte | u_tile:top_cyan": 0.0,
+   "soporte | u_tile:front_blue": 0.0,
+   "soporte | u_tile:right_purple": 0.0,
+   "nucleo | u_tile:top_cyan": 0.0,
+   "nucleo | u_tile:front_blue": 0.0,
+   "nucleo | u_tile:right_purple": 0.0,
+   "u_tile:top_cyan | u_tile:front_blue": 0.0,
+   "u_tile:top_cyan | u_tile:right_purple": 0.0,
+   "u_tile:front_blue | u_tile:right_purple": 0.0
+  },
+  "interference_tolerance_mm3": 0.01,
+  "peg_seating": {
+   "u_tile:top_cyan": {
+    "volume_inside_core_envelope_mm3": 146.725,
+    "expected_2_pegs_mm3": 146.725,
+    "seated": true
+   },
+   "u_tile:front_blue": {
+    "volume_inside_core_envelope_mm3": 146.725,
+    "expected_2_pegs_mm3": 146.725,
+    "seated": true
+   },
+   "u_tile:right_purple": {
+    "volume_inside_core_envelope_mm3": 146.725,
+    "expected_2_pegs_mm3": 146.725,
+    "seated": true
+   },
+   "soporte→nucleo": {
+    "volume_inside_core_envelope_mm3": 146.725,
+    "expected_2_pegs_mm3": 146.725,
+    "seated": true
+   },
+   "base→soporte": {
+    "base_volume_inside_support_envelope_mm3": 146.725,
+    "expected_2_pegs_mm3": 146.725,
+    "seated": true
+   }
+  },
+  "peg_hole_radial_clearance_mm": 0.15,
+  "tile_to_tile_min_distance_mm": {
+   "u_tile:top_cyan | u_tile:front_blue": 4.125,
+   "u_tile:top_cyan | u_tile:right_purple": 4.64,
+   "u_tile:front_blue | u_tile:right_purple": 3.536
+  },
+  "face_margin_mm": 2.5,
+  "stability_uniform_density": {
+   "assumption": "densidad uniforme en todas las piezas; base y cubo con el mismo relleno. Sin validación física.",
+   "total_volume_cm3": 765.53,
+   "mass_estimate_g_at_solid_PLA": 949.3,
+   "centre_of_mass_mm_base_frame": [
+    -0.52,
+    0.83,
+    48.45
+   ],
+   "com_height_above_floor_mm": 66.45,
+   "base_footprint_half_mm": [
+    68.0,
+    35.0
+   ],
+   "margin_to_base_edge_mm": {
+    "-X": 67.48,
+    "+X": 68.52,
+    "-Y": 35.83,
+    "+Y": 34.17
+   },
+   "tipping_angle_deg": {
+    "-X": 45.44,
+    "+X": 45.88,
+    "-Y": 28.33,
+    "+Y": 27.21
+   },
+   "min_tipping_angle_deg": 27.21,
+   "cube_group_com_mm": [
+    -0.65,
+    0.41,
+    63.46
+   ],
+   "support_footprint_centre_mm": [
+    -4.64,
+    8.0
+   ],
+   "support_footprint_area_mm2": 2024.5,
+   "cube_group_com_offset_from_footprint_centre_mm": 8.57,
+   "display_transform": {
+    "yaw_deg": 32.0,
+    "pitch_deg": 22.0,
+    "cube_centre_height": 65.211,
+    "xy_shift": [
+     -4.685,
+     1.971
+    ],
+    "com_offset_from_base_centre_mm": [
+     0.0,
+     0.0
+    ],
+    "lowest_point_above_base": 10.0,
+    "group_com_height_mm": 63.961,
+    "neck_offset_local_xy": [
+     -9.941,
+     -16.0
+    ],
+    "support_footprint_centre_mm": [
+     -4.636,
+     8.002
+    ],
+    "support_footprint_area_mm2": 2088.0,
+    "support_enabled": true,
+    "sunk_mm": 0.0
+   }
+  }
+ },
+ "overall_pass": true,
+ "variant": "robusta"
+}

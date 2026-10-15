@@ -1,0 +1,38 @@
+{
+  "_about": "V2 — overlay sobre config/params.json (V1 intacta). Colores más oscuros tomados de references/v2/referencia-tonos-oscuros.png (promedio de caras iluminadas: cian #017CBC, azul #0018B0, morado #8A0EA8), levemente aclarados como albedo.",
+  "colors": {
+    "cyan": "#0F8AD0",
+    "blue": "#1020C0",
+    "purple": "#9818B8",
+    "black": "#141416",
+    "_source": "references/v2/referencia-tonos-oscuros.png (imagen de referencia del usuario, 2026-10-15)"
+  },
+  "base": {
+    "front_relief_height": 1.0,
+    "title_cap_height": 7.0,
+    "subtitle_cap_height": 3.6,
+    "mark_height": 11.0,
+    "corner_radius": 8.0,
+    "width": 136.0,
+    "depth": 70.0,
+    "height": 18.0,
+    "top_chamfer": 3.0,
+    "lettering_face": "bevel",
+    "front_bevel": 14.0
+  },
+  "_variant": "Fiel/robusta: misma arquitectura que V1 (soporte inclinado visible) con proporciones refinadas: U 10 mm, aristas del núcleo suavizadas, cuello esbelto achaflanado, base compacta.",
+  "u_tile": {
+    "thickness": 10.0,
+    "visible_chamfer": 1.0
+  },
+  "cube": {
+    "core_side": 76.0,
+    "face_margin": 2.5,
+    "edge_fillet": 3.0
+  },
+  "support": {
+    "neck_side": 44.0,
+    "edge_chamfer": 4.0,
+    "enabled": true
+  }
+}

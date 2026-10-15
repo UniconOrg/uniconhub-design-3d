@@ -62,18 +62,54 @@ def build_base(P: dict) -> bd.Solid:
     B, pt = P["base"], P["u_tile"]
     W, D, H = B["width"], B["depth"], B["height"]
     body = bd.Box(W, D, H, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MAX))
+    if B.get("corner_radius", 0) > 0:
+        body = body.fillet(B["corner_radius"], body.edges().filter_by(bd.Axis.Z))
     top = body.faces().sort_by(bd.Axis.Z)[-1]
-    body = body.chamfer(B["top_chamfer"], None, top.edges())
-    # pegs up into the support, centred on the support's footprint (the base
-    # prints top-up, so pegs grow +Z cleanly)
-    _, info = display_transform(P)
-    fx, fy = info["support_footprint_centre_mm"]
-    pitch = P["support"]["peg_pitch"]
-    for x in (-pitch / 2, pitch / 2):
-        p = peg(pt["peg_diameter"], pt["peg_length"], pt["peg_tip_chamfer"])
-        body = body.fuse(p.moved(bd.Location((fx + x, fy, 0))))
-    # front relief, centred on the front face
-    relief = _front_relief(P).moved(bd.Location((0, -D / 2, -H / 2)))
+    bevel = B.get("lettering_face", "front") == "bevel"
+    if bevel:
+        # big 45° bevel along the front top edge carries the lettering: cut with a
+        # box rotated 45° about X whose far edge passes through the front-top edge
+        # (a chamfer would not survive the rounded corners); other edges stay crisp
+        b = B["front_bevel"]
+        cutter = bd.Box(W + 20, b * 2 ** 0.5, b * 2 ** 0.5, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.CENTER))
+        cutter = cutter.moved(bd.Location((0, -D / 2, 0), (45, 0, 0)))
+        body = body.cut(cutter)
+    else:
+        body = body.chamfer(B["top_chamfer"], None, top.edges())
+    T, info = display_transform(P)
+    pitch, K = P["support"]["peg_pitch"], P["cube"]["core_side"]
+    if info["support_enabled"]:
+        # pegs up into the support, centred on the support's footprint (the base
+        # prints top-up, so pegs grow +Z cleanly)
+        fx, fy = info["support_footprint_centre_mm"]
+        for x in (-pitch / 2, pitch / 2):
+            p = peg(pt["peg_diameter"], pt["peg_length"], pt["peg_tip_chamfer"])
+            body = body.fuse(p.moved(bd.Location((fx + x, fy, 0))))
+    else:
+        # the cube sinks into the base: pocket = posed core (+clearance) and tiles
+        from lib.frames import FACES, face_location
+        from lib.u_profile import load_letterform
+        from u_tile import build_u_tile
+        c = B.get("sink_clearance", 0.0)
+        pocket = bd.Box(K + 2 * c, K + 2 * c, K + 2 * c).moved(T)
+        L = load_letterform()
+        tile = build_u_tile(P, L)
+        for face in FACES:
+            pocket = pocket.fuse(tile.moved(T * face_location(face, K, P["orientation_deg"][face])))
+        body = body.cut(pocket)
+        # no pegs here: the corner-shaped pocket locates the cube in every direction
+        # by itself (the sunk corner is far from the bottom-face centre, so pegs
+        # would not even reach the base); the joint is the pocket + adhesive
+    if bevel:
+        # relief on the bevel plane: normal (0,-1,1)/√2, centred on the bevel face
+        b = B["front_bevel"]
+        centre = (0, -D / 2 + b / 2, -b / 2)
+        relief = _front_relief(P)                       # drawn for a -Y facing wall
+        relief = relief.moved(bd.Location((0, 0, 0), (-45, 0, 0)))  # wall normal -Y → (0,-1,+1)/√2
+        relief = relief.moved(bd.Location(centre))
+    else:
+        # front relief, centred on the front face
+        relief = _front_relief(P).moved(bd.Location((0, -D / 2, -H / 2)))
     body = body.fuse(relief).clean()
     body.label = "base"
     body.color = srgb(P["colors"]["black"])

@@ -1,0 +1,42 @@
+{
+  "_about": "V2 — overlay sobre config/params.json (V1 intacta). Colores más oscuros tomados de references/v2/referencia-tonos-oscuros.png (promedio de caras iluminadas: cian #017CBC, azul #0018B0, morado #8A0EA8), levemente aclarados como albedo.",
+  "colors": {
+    "cyan": "#0F8AD0",
+    "blue": "#1020C0",
+    "purple": "#9818B8",
+    "black": "#141416",
+    "_source": "references/v2/referencia-tonos-oscuros.png (imagen de referencia del usuario, 2026-10-15)"
+  },
+  "base": {
+    "front_relief_height": 1.0,
+    "title_cap_height": 6.5,
+    "subtitle_cap_height": 3.4,
+    "mark_height": 10.5,
+    "corner_radius": 8.0,
+    "width": 124.0,
+    "depth": 82.0,
+    "height": 16.0,
+    "top_chamfer": 2.0,
+    "sink_clearance": 0.2,
+    "lettering_face": "bevel",
+    "front_bevel": 13.0
+  },
+  "_variant": "Intermedia: el cubo se hunde en la base (sin soporte visible), U 8 mm, núcleo con aristas suavizadas, base compacta y baja.",
+  "u_tile": {
+    "thickness": 8.0,
+    "visible_chamfer": 1.0
+  },
+  "cube": {
+    "core_side": 76.0,
+    "face_margin": 2.5,
+    "edge_fillet": 4.0
+  },
+  "support": {
+    "enabled": false
+  },
+  "pose": {
+    "cube_lowest_point_above_base": -14.0,
+    "pitch_deg": 20.0,
+    "max_front_overhang_mm": 10.0
+  }
+}

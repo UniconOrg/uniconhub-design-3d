@@ -19,6 +19,12 @@ def build_soporte(P: dict) -> bd.Solid:
     T, info = display_transform(P)
     fx, fy = info["support_footprint_centre_mm"]
     body = support_solid(P, T)
+    if P["support"].get("edge_chamfer", 0) > 0:
+        # the four side edges: the ones that are neither on the top face nor on the base plane
+        top = body.faces().sort_by(bd.Axis.Z)[-1]
+        bottom = body.faces().sort_by(bd.Axis.Z)[0]
+        side = [e for e in body.edges() if e not in top.edges() and e not in bottom.edges()]
+        body = body.chamfer(P["support"]["edge_chamfer"], None, side)
     pt, K, pitch = P["u_tile"], P["cube"]["core_side"], P["support"]["peg_pitch"]
     # pegs up into the core's bottom face, centred on the neck square
     # (cube frame: bottom face at z=-K/2, pegs grow +Z)

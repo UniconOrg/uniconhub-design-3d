@@ -1,0 +1,230 @@
+{
+ "assembly": "trofeo_uniconhub_minimal",
+ "parts": {
+  "base": {
+   "solids": 1,
+   "valid": true,
+   "positive_volume": true,
+   "volume_mm3": 92276.09,
+   "bbox_mm": [
+    116.0,
+    78.0,
+    12.0
+   ],
+   "centre_of_mass_mm": [
+    0.358,
+    3.049,
+    -6.465
+   ]
+  },
+  "nucleo": {
+   "solids": 1,
+   "valid": true,
+   "positive_volume": true,
+   "volume_mm3": 403443.96,
+   "bbox_mm": [
+    99.256,
+    115.965,
+    99.75
+   ],
+   "centre_of_mass_mm": [
+    -3.275,
+    13.89,
+    38.786
+   ]
+  },
+  "u_tile:top_cyan": {
+   "solids": 1,
+   "valid": true,
+   "positive_volume": true,
+   "volume_mm3": 24210.29,
+   "bbox_mm": [
+    85.663,
+    90.208,
+    34.247
+   ],
+   "centre_of_mass_mm": [
+    -3.301,
+    1.991,
+    76.954
+   ]
+  },
+  "u_tile:front_blue": {
+   "solids": 1,
+   "valid": true,
+   "positive_volume": true,
+   "volume_mm3": 24210.29,
+   "bbox_mm": [
+    63.222,
+    57.926,
+    72.247
+   ],
+   "centre_of_mass_mm": [
+    17.103,
+    -18.756,
+    27.991
+   ]
+  },
+  "u_tile:right_purple": {
+   "solids": 1,
+   "valid": true,
+   "positive_volume": true,
+   "volume_mm3": 24210.29,
+   "bbox_mm": [
+    39.796,
+    80.114,
+    78.075
+   ],
+   "centre_of_mass_mm": [
+    31.122,
+    33.301,
+    44.905
+   ]
+  }
+ },
+ "checks": {
+  "u_congruence_local_frame": {
+   "u_tile:top_cyan": {
+    "volume_mm3": 24210.287,
+    "intersection_with_master_mm3": 24210.287,
+    "symmetric_difference_mm3": 0.0,
+    "congruent": true
+   },
+   "u_tile:front_blue": {
+    "volume_mm3": 24210.287,
+    "intersection_with_master_mm3": 24210.287,
+    "symmetric_difference_mm3": 0.0,
+    "congruent": true
+   },
+   "u_tile:right_purple": {
+    "volume_mm3": 24210.287,
+    "intersection_with_master_mm3": 24210.287,
+    "symmetric_difference_mm3": 0.0,
+    "congruent": true
+   },
+   "u_tile:top_cyan vs u_tile:front_blue": {
+    "symmetric_difference_mm3": 0.0
+   },
+   "u_tile:top_cyan vs u_tile:right_purple": {
+    "symmetric_difference_mm3": 0.0
+   },
+   "u_tile:front_blue vs u_tile:right_purple": {
+    "symmetric_difference_mm3": 0.0
+   }
+  },
+  "interference_mm3": {
+   "base | nucleo": 0.0,
+   "base | u_tile:top_cyan": 0.0,
+   "base | u_tile:front_blue": 0.0,
+   "base | u_tile:right_purple": 0.0,
+   "nucleo | u_tile:top_cyan": 0.0,
+   "nucleo | u_tile:front_blue": 0.0,
+   "nucleo | u_tile:right_purple": 0.0,
+   "u_tile:top_cyan | u_tile:front_blue": 0.0,
+   "u_tile:top_cyan | u_tile:right_purple": 0.0,
+   "u_tile:front_blue | u_tile:right_purple": 0.0
+  },
+  "interference_tolerance_mm3": 0.01,
+  "peg_seating": {
+   "u_tile:top_cyan": {
+    "volume_inside_core_envelope_mm3": 146.725,
+    "expected_2_pegs_mm3": 146.725,
+    "seated": true
+   },
+   "u_tile:front_blue": {
+    "volume_inside_core_envelope_mm3": 146.725,
+    "expected_2_pegs_mm3": 146.725,
+    "seated": true
+   },
+   "u_tile:right_purple": {
+    "volume_inside_core_envelope_mm3": 146.725,
+    "expected_2_pegs_mm3": 146.725,
+    "seated": true
+   },
+   "base pocket": {
+    "clearance_mm": 0.2,
+    "note": "unión por bolsillo + adhesivo, sin pernos"
+   },
+   "pocket_breakthrough": {
+    "sunk_volume_mm3": 8329.35,
+    "inside_base_block_mm3": 8329.35,
+    "outside_mm3": -0.0,
+    "ok": true
+   }
+  },
+  "peg_hole_radial_clearance_mm": 0.15,
+  "tile_to_tile_min_distance_mm": {
+   "u_tile:top_cyan | u_tile:front_blue": 3.417,
+   "u_tile:top_cyan | u_tile:right_purple": 3.917,
+   "u_tile:front_blue | u_tile:right_purple": 2.828
+  },
+  "face_margin_mm": 2.0,
+  "stability_uniform_density": {
+   "assumption": "densidad uniforme en todas las piezas; base y cubo con el mismo relleno. Sin validación física.",
+   "total_volume_cm3": 568.35,
+   "mass_estimate_g_at_solid_PLA": 704.8,
+   "centre_of_mass_mm_base_frame": [
+    -0.35,
+    11.06,
+    32.87
+   ],
+   "com_height_above_floor_mm": 44.87,
+   "base_footprint_half_mm": [
+    58.0,
+    39.0
+   ],
+   "margin_to_base_edge_mm": {
+    "-X": 57.65,
+    "+X": 58.35,
+    "-Y": 50.06,
+    "+Y": 27.94
+   },
+   "tipping_angle_deg": {
+    "-X": 52.11,
+    "+X": 52.44,
+    "-Y": 48.13,
+    "+Y": 31.91
+   },
+   "min_tipping_angle_deg": 31.91,
+   "cube_group_com_mm": [
+    -0.49,
+    12.61,
+    40.49
+   ],
+   "support_footprint_centre_mm": [
+    0.0,
+    0.0
+   ],
+   "support_footprint_area_mm2": 0.0,
+   "cube_group_com_offset_from_footprint_centre_mm": 12.62,
+   "display_transform": {
+    "yaw_deg": 30.0,
+    "pitch_deg": 18.0,
+    "cube_centre_height": 38.808,
+    "xy_shift": [
+     -3.256,
+     13.876
+    ],
+    "com_offset_from_base_centre_mm": [
+     0.0,
+     12.309
+    ],
+    "lowest_point_above_base": -12.0,
+    "group_com_height_mm": 40.805,
+    "neck_offset_local_xy": [
+     0.0,
+     0.0
+    ],
+    "support_footprint_centre_mm": [
+     0.0,
+     0.0
+    ],
+    "support_footprint_area_mm2": 0.0,
+    "support_enabled": false,
+    "sunk_mm": 12.0
+   }
+  }
+ },
+ "overall_pass": true,
+ "variant": "minimal"
+}
