@@ -97,7 +97,7 @@ for p in u_tile nucleo soporte base probeta_encaje; do
   "$PY_DFAM" -I "$DFAM_TOOL" measure cad/STL/$p.stl --angle-limit 45 > reports/dfam/$p.json; done
 
 # 3. Blender (Cycles CPU): escena, .blend y renders
-"$BLENDER" -b --python blender/scene.py -- renders
+"$BLENDER" -b --python blender/scene.py -- --out renders   # ~8 min en CPU; --quick para encuadres
 
 # 4. PrusaSlicer: proyectos 3MF + G-code exploratorio + estudio
 bash scripts/slicer/slice_all.sh

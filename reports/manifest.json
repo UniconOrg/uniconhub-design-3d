@@ -1,0 +1,605 @@
+{
+ "generated_at": "2026-10-15T12:00:49-0600",
+ "cad_revision": "812f5e36d723d7ba9f473786332102181b28b402",
+ "cad_sources_uncommitted_changes": false,
+ "units": "mm",
+ "tools": {
+  "cadgen": "0.7.21 (text-to-cad, uvx pinned; python 3.13.12)",
+  "build123d": "0.11 (via cadgen)",
+  "blender": "5.2.2 LTS linux-x64 (tools/blender-5.2.2-linux-x64)",
+  "prusaslicer": "2.9.6 portable Windows (C:/Users/troni/tools/PrusaSlicer-2.9.6), PrusaResearch bundle config_version 2.4.14",
+  "dfam_tool": "text-to-cad skills/dfam-check/scripts/dfam_tool.py @ text-to-cad 24573128c"
+ },
+ "sources": {
+  "parameters": [
+   {
+    "path": "config/params.json",
+    "sha256": "cbb37a35948af87e8de9fdede7d5d55e71eacf25272a919ea5c477b3f3f0600b"
+   },
+   {
+    "path": "config/u_letterform.json",
+    "sha256": "7a92149aff5aff6192793dd0d592f3f98e835439a666bb596adc988f60ce2c87"
+   }
+  ],
+  "cad_sources": [
+   {
+    "path": "src/base.py",
+    "sha256": "fe74f62bf020df88922cc36dedfff2e4d8b149b7c3036938d53e94c705eaec7b"
+   },
+   {
+    "path": "src/lib/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "path": "src/lib/display.py",
+    "sha256": "758fef69fbd7b08073211c15f8fce004d0be366ab637f333be1f705f7b33f7a4"
+   },
+   {
+    "path": "src/lib/frames.py",
+    "sha256": "d4859394e44020abaf85930f13771f5a9d5d5f46f9711cf1e19ed2566e02861a"
+   },
+   {
+    "path": "src/lib/params.py",
+    "sha256": "9dfc5ef3216a8369f084fa590494ff98c6bd3d0002a43189133f038420f54408"
+   },
+   {
+    "path": "src/lib/pegs.py",
+    "sha256": "e72cd5834affe331bec948aff6a44132bdab4f42079eb10d68430a9df9934d23"
+   },
+   {
+    "path": "src/lib/u_profile.py",
+    "sha256": "cea2d2db8700b7c56dd710fa6d3759563743c216fd1fdd383aef76a7326bac18"
+   },
+   {
+    "path": "src/nucleo.py",
+    "sha256": "ef51ee126386f480f59a3312549b5cd5f47ecf58c9d2321839dcea838c02fcc6"
+   },
+   {
+    "path": "src/probeta_encaje.py",
+    "sha256": "40f3386c6cb4b7de78a9c66f7f3c1eb66f984e5a01102c243d3ed3aefa45b49a"
+   },
+   {
+    "path": "src/soporte.py",
+    "sha256": "33359253048ed93ebb2122e0a08ea1eefd4fcfd7b55c0f145f88e52d490b5b54"
+   },
+   {
+    "path": "src/trofeo.py",
+    "sha256": "7b79fade060024a4145b3206bb26462a4824a4dec794e6afb57a6e43561d3bfd"
+   },
+   {
+    "path": "src/u_tile.py",
+    "sha256": "b188a4e8dfe40d0a92c0475efbf8ddba658baf12471273bb0a70d79c5eb9560a"
+   }
+  ],
+  "references_used": [
+   {
+    "path": "references/original/unicon-logo/wetransfer_unicon_2024-09-18_0343/vectores CMYK EDITABLE/image00002.ai",
+    "sha256": "2b8970ef4f4c266906628c0396f559197cb9b8b7a7c561e68f6767822aca6f01"
+   },
+   {
+    "path": "references/original/unicon-logo/wetransfer_unicon_2024-09-18_0343/vectores CMYK EDITABLE/image00007.ai",
+    "sha256": "ea42f77672dc5d7a281d2aee2d6e50d2d4201b33f05ea84a3be9fbb2c9709269"
+   },
+   {
+    "path": "references/original/unicon-logo/wetransfer_unicon_2024-09-18_0343/png imagen sin fondo/image00002.png",
+    "sha256": "ca287f146e7e33e1c8c75fde12d14a40774aab03046d69eb205bad125f9b8ae4"
+   },
+   {
+    "path": "references/original/propuesta-openai/PROPUESTA_DISENO.md",
+    "sha256": "f80fef05d11540f4548ca0acae634e92dd601179629db4d82bfd9fa52e374291"
+   },
+   {
+    "path": "references/original/propuesta-openai/Trofeo UniconHub_ Generación Conectándose.png",
+    "sha256": "ce1620d1a70899fa5dba713d37dd0e1724cf609ecca695b984de9d5be2e307be"
+   },
+   {
+    "path": "references/derived/mark-isotipo.svg",
+    "sha256": "8d089cf6c37b550b600c35170cdbb9b1cdc9a408a570f458193910bd593eebee"
+   },
+   {
+    "path": "references/derived/u-analysis/u_canonical.json",
+    "sha256": "2c9e5a16115d921442dd072e58c4fbfc883ca848e3088dbaea04108059198bcc"
+   }
+  ]
+ },
+ "artifacts": {
+  "cad_step": [
+   {
+    "path": "cad/STEP/base.step",
+    "bytes": 3371526,
+    "sha256": "63f3a85f0ca97b160d69ed062656a91377ae901330fcd4cce0b0000196dede28",
+    "mtime": "2026-10-15T11:47:25"
+   },
+   {
+    "path": "cad/STEP/nucleo.step",
+    "bytes": 51007,
+    "sha256": "44563f4a62e93d174141b7957b7acd7905dc56e6f006ce3d05752379285f3997",
+    "mtime": "2026-10-15T11:47:11"
+   },
+   {
+    "path": "cad/STEP/probeta_encaje.step",
+    "bytes": 1100699,
+    "sha256": "def4c7bb6b9a9f2e6a9cbb62601b4f9b9533ddf23eebc52aa26e4efcae40ec2d",
+    "mtime": "2026-10-15T11:35:23"
+   },
+   {
+    "path": "cad/STEP/soporte.step",
+    "bytes": 43700,
+    "sha256": "c3d3c010dcb8933b27eefee1068c3964c37de064ca24451b5b74ed0fc9ff31ee",
+    "mtime": "2026-10-15T11:47:13"
+   },
+   {
+    "path": "cad/STEP/trofeo.step",
+    "bytes": 3957687,
+    "sha256": "b29869fd52f46704d4431ed5482eff178588853b600c38ccb67bea20915766f9",
+    "mtime": "2026-10-15T11:47:35"
+   },
+   {
+    "path": "cad/STEP/u_tile.step",
+    "bytes": 153244,
+    "sha256": "6ba8c51a009b15be0ad039958c7ec8a7607f6ade0b7494b13c70c1adb609ec39",
+    "mtime": "2026-10-15T11:32:27"
+   }
+  ],
+  "cad_stl": [
+   {
+    "path": "cad/STL/base.stl",
+    "bytes": 1078984,
+    "sha256": "e8bc6e453aca3ad82cf629df90fe89a49f66288e254347fcc4632cfe7b35b63e",
+    "mtime": "2026-10-15T11:47:31"
+   },
+   {
+    "path": "cad/STL/nucleo.stl",
+    "bytes": 51884,
+    "sha256": "d21ffd4547d5f9dfb2603755c8d9efa61841154cb6e26c160993234379d62fb6",
+    "mtime": "2026-10-15T11:47:12"
+   },
+   {
+    "path": "cad/STL/probeta_encaje.stl",
+    "bytes": 707084,
+    "sha256": "8b331de44514f8437f3f64bd5ee8f01a3260f9f37393910d1dc2273eff6cf31b",
+    "mtime": "2026-10-15T11:45:01"
+   },
+   {
+    "path": "cad/STL/soporte.stl",
+    "bytes": 53084,
+    "sha256": "804a784d68e468f956bef3881b558584bcef85cf764ea422a7d31cac5f1a5468",
+    "mtime": "2026-10-15T11:47:13"
+   },
+   {
+    "path": "cad/STL/u_tile.stl",
+    "bytes": 105684,
+    "sha256": "5f72e10bb11b590c58c23c6a29b432f6e1c61ae0a16e9661fbc6c4ed4662d0e0",
+    "mtime": "2026-10-15T11:32:27"
+   }
+  ],
+  "cad_3mf": [
+   {
+    "path": "cad/3MF/base.3mf",
+    "bytes": 1944926,
+    "sha256": "156599cd677cdd70546ee3a08cc684239cc5efee400d266f8a6d36f2070f0323",
+    "mtime": "2026-10-15T11:47:31"
+   },
+   {
+    "path": "cad/3MF/nucleo.3mf",
+    "bytes": 85970,
+    "sha256": "e6ef057520440f65422e3e9abc1bdd147769550d7e7156b2a2c1b59c09c8d5a6",
+    "mtime": "2026-10-15T11:47:12"
+   },
+   {
+    "path": "cad/3MF/probeta_encaje.3mf",
+    "bytes": 770923,
+    "sha256": "46854a0cc5ff040eb8ab2c26370add1089ae55fe90794f8f6b732507b4126524",
+    "mtime": "2026-10-15T11:35:25"
+   },
+   {
+    "path": "cad/3MF/soporte.3mf",
+    "bytes": 95453,
+    "sha256": "b26b74ee9deab1cf6542fb069f9647df9b9bd72a55dd82c6ecbdd59852605ee2",
+    "mtime": "2026-10-15T11:47:13"
+   },
+   {
+    "path": "cad/3MF/u_tile.3mf",
+    "bytes": 179780,
+    "sha256": "c8591de4d14ffc3980e81ed7ec32fa86742cae5caa33f36fea9c63b2e6c178ea",
+    "mtime": "2026-10-15T11:32:27"
+   }
+  ],
+  "cad_glb": [
+   {
+    "path": "cad/GLB/trofeo.glb",
+    "bytes": 912936,
+    "sha256": "95235aeb7bb634eecf2ec7491624d2a09f055b7a6b8dd852b58cd352778555e6",
+    "mtime": "2026-10-15T11:47:39"
+   }
+  ],
+  "cad_snapshots": [
+   {
+    "path": "cad/snapshots/base_front.png",
+    "bytes": 122623,
+    "sha256": "b438f97144087ee0aeb8583e3bbb2f08cdc8165a068cc9b98e0335a16335c9da",
+    "mtime": "2026-10-15T11:43:32"
+   },
+   {
+    "path": "cad/snapshots/nucleo_bottom.png",
+    "bytes": 64307,
+    "sha256": "95a8231b5a650705f893bfbc00a64c267968a9a13267c37e3f968842acf8786d",
+    "mtime": "2026-10-15T11:46:51"
+   },
+   {
+    "path": "cad/snapshots/nucleo_iso.png",
+    "bytes": 63082,
+    "sha256": "79c75611ce712d6ab54111c5fdb1542637fd9a4914a78ec5c7321fab4f6bdb23",
+    "mtime": "2026-10-15T11:43:33"
+   },
+   {
+    "path": "cad/snapshots/probeta_iso.png",
+    "bytes": 139953,
+    "sha256": "ae5b2fb8f12862342eb433ce46af37e4e560675f9e257e209c86fb141c6a6465",
+    "mtime": "2026-10-15T11:35:40"
+   },
+   {
+    "path": "cad/snapshots/soporte_iso.png",
+    "bytes": 82461,
+    "sha256": "a1b212d3ca52c3d1aa17cc4a7c68ca58dc0d64a93e2b72e2afbc5ee660865c8b",
+    "mtime": "2026-10-15T11:48:38"
+   },
+   {
+    "path": "cad/snapshots/trofeo_3q.png",
+    "bytes": 1066346,
+    "sha256": "cca5b3b2306021e64cf3798f70bf5bbba1e126c7046397c7ef4274d2f6f61f59",
+    "mtime": "2026-10-15T11:48:34"
+   },
+   {
+    "path": "cad/snapshots/trofeo_back.png",
+    "bytes": 959721,
+    "sha256": "e9cc7561afcd90abdbb352b537b93c32fb7a3d81a6d92b433fa92aead6b18996",
+    "mtime": "2026-10-15T11:48:34"
+   },
+   {
+    "path": "cad/snapshots/trofeo_front.png",
+    "bytes": 526418,
+    "sha256": "947bbf58e458c5d07465181a4e1159f9cfae26a586895fe1e567c1d6b7b33741",
+    "mtime": "2026-10-15T11:48:34"
+   },
+   {
+    "path": "cad/snapshots/trofeo_right.png",
+    "bytes": 531247,
+    "sha256": "c03ec2be98697e84625a1c1d267507607a68afc6fa58d08d7ab13c27cb6d29e4",
+    "mtime": "2026-10-15T11:48:34"
+   },
+   {
+    "path": "cad/snapshots/u_tile_back.png",
+    "bytes": 90380,
+    "sha256": "e7aec3ddb6ad07c5b93b3e157af4afb1ab617ab1120b28f3a698bc61f87c7ca1",
+    "mtime": "2026-10-15T11:32:37"
+   },
+   {
+    "path": "cad/snapshots/u_tile_iso.png",
+    "bytes": 104539,
+    "sha256": "01b115de800d0068d74347b74ec59e04d7cbc315c531ff4873cd16ddf3f8d154",
+    "mtime": "2026-10-15T11:32:37"
+   },
+   {
+    "path": "cad/snapshots/u_tile_top.png",
+    "bytes": 47747,
+    "sha256": "974d6c4278ecf303d7053c3a9e8288a9a0558d2d76cbe72dbd740e10ba0422dc",
+    "mtime": "2026-10-15T11:32:37"
+   }
+  ],
+  "blender": [
+   {
+    "path": "blender/trofeo.blend",
+    "bytes": 750632,
+    "sha256": "2822b655504e749f49e07b201c42331506d03c2d99f8bb5c3914a02264f9102b",
+    "mtime": "2026-10-15T11:58:37"
+   }
+  ],
+  "renders": [
+   {
+    "path": "renders/exploded.png",
+    "bytes": 1588483,
+    "sha256": "6226e0dd32c4c770e6d8284cc48445ba1a3c2f1af6a4d4774af6784353714139",
+    "mtime": "2026-10-15T11:55:41"
+   },
+   {
+    "path": "renders/main_3q.png",
+    "bytes": 1623047,
+    "sha256": "2be87b7808fc5f01819774c027e97cacc8cf35b146152cc9f164c671e6cc0aba",
+    "mtime": "2026-10-15T11:52:09"
+   },
+   {
+    "path": "renders/ortho_back.png",
+    "bytes": 995531,
+    "sha256": "d870683b2703a793a187e119e01e9184160232b12cac3faff4b6075fe3d48b71",
+    "mtime": "2026-10-15T11:52:47"
+   },
+   {
+    "path": "renders/ortho_bottom.png",
+    "bytes": 978756,
+    "sha256": "810d7ab8c3cb6674a47d31936fbb04dcc26577dad220db57c80bbe90cc389359",
+    "mtime": "2026-10-15T11:54:09"
+   },
+   {
+    "path": "renders/ortho_front.png",
+    "bytes": 1025996,
+    "sha256": "c922644f2946707e8ac3fecb4e14bc22d610b0a0a650ffa4d0f94459d67418fe",
+    "mtime": "2026-10-15T11:52:26"
+   },
+   {
+    "path": "renders/ortho_left.png",
+    "bytes": 1001781,
+    "sha256": "a45c65603de52e15a2ab37f75475b098b2ca78fbb5d2ad2e074ecfa1893e77fe",
+    "mtime": "2026-10-15T11:53:06"
+   },
+   {
+    "path": "renders/ortho_right.png",
+    "bytes": 1062439,
+    "sha256": "8051c65ecb5091a1e4964890913187658b604530c22506cd45e5822c8dbc0469",
+    "mtime": "2026-10-15T11:53:28"
+   },
+   {
+    "path": "renders/ortho_top.png",
+    "bytes": 1068199,
+    "sha256": "a192e0d19bfdfcf34ce40169cb5568970eb8ea1843c17c0ed7d0bfa3390fd427",
+    "mtime": "2026-10-15T11:53:54"
+   },
+   {
+    "path": "renders/part_base.png",
+    "bytes": 649840,
+    "sha256": "f8c8e21480b5f1f5fc54816b0664184757a3cdef7e285028927a4fed06f39ea9",
+    "mtime": "2026-10-15T11:56:08"
+   },
+   {
+    "path": "renders/part_nucleo.png",
+    "bytes": 620779,
+    "sha256": "e0b5da2286a91811c34b59c39a1a2c6fc0e92086b8820a7401444927e6abd4d4",
+    "mtime": "2026-10-15T11:56:56"
+   },
+   {
+    "path": "renders/part_soporte.png",
+    "bytes": 620588,
+    "sha256": "501e36f4f7a1c08a649e36c334daf2629f369fec2c63c4ab073546c955bc80e4",
+    "mtime": "2026-10-15T11:56:30"
+   },
+   {
+    "path": "renders/part_u_tile_front_blue.png",
+    "bytes": 662717,
+    "sha256": "4b189c602ea73da4be28877fc70a85af4d551659302bcb1875d60db34c1b1aca",
+    "mtime": "2026-10-15T11:57:28"
+   },
+   {
+    "path": "renders/part_u_tile_right_purple.png",
+    "bytes": 635747,
+    "sha256": "bd2f7816c9b953127227e7a5f5db23aa0d91bbac18239781282d5b639b0ceaac",
+    "mtime": "2026-10-15T11:58:21"
+   },
+   {
+    "path": "renders/part_u_tile_top_cyan.png",
+    "bytes": 641547,
+    "sha256": "391e3036b0382ebb546958de0888637fdca0313f98ffddaab73eb5f971a911a4",
+    "mtime": "2026-10-15T11:57:58"
+   },
+   {
+    "path": "renders/u_comparison.png",
+    "bytes": 1024271,
+    "sha256": "b162b17223ac50937a303975ecfc651ca77091c210485de9baf0fa6bdfe0d415",
+    "mtime": "2026-10-15T11:58:37"
+   }
+  ],
+  "slicer_projects": [
+   {
+    "path": "slicer/projects/base.3mf",
+    "bytes": 272263,
+    "sha256": "c766629cce62ac01cdd03ee3d70c3f81c31bcb7f0bfc9d51b6700ce8ab972f35",
+    "mtime": "2026-10-15T11:53:47"
+   },
+   {
+    "path": "slicer/projects/base.config.3mf",
+    "bytes": 284616,
+    "sha256": "bc33e152b9df9f8ec1354dc4fa6fc7aa3c2b0fd9944d8fe88c59c8abe1422c56",
+    "mtime": "2026-10-15T11:54:07"
+   },
+   {
+    "path": "slicer/projects/nucleo.3mf",
+    "bytes": 11473,
+    "sha256": "f604b8cb3fb27b6cfd9dbb9356d73897eaf313fed10a0f1210439ca85ea893da",
+    "mtime": "2026-10-15T11:53:11"
+   },
+   {
+    "path": "slicer/projects/nucleo.config.3mf",
+    "bytes": 16557,
+    "sha256": "622f388c0baa9381f27c47d1a76d072c9e0b6b14f2df48b3a086c5d0800cb436",
+    "mtime": "2026-10-15T11:54:10"
+   },
+   {
+    "path": "slicer/projects/probeta_encaje.3mf",
+    "bytes": 156764,
+    "sha256": "bdb70452cf4a93e3d09bd390f79be8c65fe7c6399563f1a0dd19b228a0beffaa",
+    "mtime": "2026-10-15T11:53:58"
+   },
+   {
+    "path": "slicer/projects/probeta_encaje.config.3mf",
+    "bytes": 165329,
+    "sha256": "28f6dd5e192e64fdcaf85459d8ad7957bc7ffddb3282567f0ef05becddf34388",
+    "mtime": "2026-10-15T11:54:16"
+   },
+   {
+    "path": "slicer/projects/soporte.3mf",
+    "bytes": 16981,
+    "sha256": "ba5b6b000d1adfbd7516d5dd77f5bf765af1ee0357cfbd768ad8ae6182a14eac",
+    "mtime": "2026-10-15T11:53:19"
+   },
+   {
+    "path": "slicer/projects/soporte.config.3mf",
+    "bytes": 22103,
+    "sha256": "163942260d7a0c306e88e64387e7c64a4fd261f585d7149e177b7a0f1c6cb522",
+    "mtime": "2026-10-15T11:54:26"
+   },
+   {
+    "path": "slicer/projects/soporte_a_sup.3mf",
+    "bytes": 16992,
+    "sha256": "e9237689efe931accf6d74af153ca87798428d17e86111d5d22269a7a787c4e7",
+    "mtime": "2026-10-15T11:53:25"
+   },
+   {
+    "path": "slicer/projects/soporte_a_sup.config.3mf",
+    "bytes": 22114,
+    "sha256": "eba9a0961ca03a2300fc21f311183646528676426b3f67a828f8b657f4f346fb",
+    "mtime": "2026-10-15T11:54:45"
+   },
+   {
+    "path": "slicer/projects/soporte_b_sup.3mf",
+    "bytes": 16854,
+    "sha256": "1904f26b7ac7472d072eda806b6547e4a999a5deead38c4749cca29a22ab0f2b",
+    "mtime": "2026-10-15T11:53:32"
+   },
+   {
+    "path": "slicer/projects/soporte_b_sup.config.3mf",
+    "bytes": 21915,
+    "sha256": "e7f56c909ea1d49015b6ccb481e7fc6acfdc84f4319ab05106803cb23af711b8",
+    "mtime": "2026-10-15T11:54:51"
+   },
+   {
+    "path": "slicer/projects/u_tile.3mf",
+    "bytes": 25905,
+    "sha256": "e4d2a4aefa2a7d9c94c0eececffa8e6c7c245a2b3b01451266ed945d72b08095",
+    "mtime": "2026-10-15T11:52:56"
+   },
+   {
+    "path": "slicer/projects/u_tile.config.3mf",
+    "bytes": 31359,
+    "sha256": "d3618f93d9c7220a7b7b1d04d497e2ab176993d21dd2c9daa0399fb031e7942e",
+    "mtime": "2026-10-15T11:55:01"
+   },
+   {
+    "path": "slicer/projects/u_tile_x3.3mf",
+    "bytes": 25992,
+    "sha256": "5ccae85e51f40bbbaae2f20cdb508c6fc787f47194cadb411fdbdd05eee97094",
+    "mtime": "2026-10-15T11:53:04"
+   },
+   {
+    "path": "slicer/projects/u_tile_x3.config.3mf",
+    "bytes": 31444,
+    "sha256": "cc80a02cf0c6de51d050efa7626ad732dd54e044bebfaf7e4767d4938b72b561",
+    "mtime": "2026-10-15T11:55:06"
+   }
+  ],
+  "slicer_profiles": [
+   {
+    "path": "slicer/profiles/mk4s-0.4-pla-0.20structural.ini",
+    "bytes": 12691,
+    "sha256": "116187655f36464c25623ce797429b30d1c0fe2e7b9d85e2d011a36e30e9ced6",
+    "mtime": "2026-10-15T11:14:47"
+   }
+  ],
+  "slicer_gcode_exploratory": [
+   {
+    "path": "slicer/NO_USAR_EN_IMPRESORA/base.gcode",
+    "bytes": 1522405,
+    "sha256": "850fc99680b30fc16341951f8f5255b92da88e42595d0964427c64662c9f36cc",
+    "mtime": "2026-10-15T11:53:54"
+   },
+   {
+    "path": "slicer/NO_USAR_EN_IMPRESORA/nucleo.gcode",
+    "bytes": 1930468,
+    "sha256": "e630cdea983282619b468d94dabb0b601fd92eb3cf7f606e5286d16b0d5ad413",
+    "mtime": "2026-10-15T11:53:16"
+   },
+   {
+    "path": "slicer/NO_USAR_EN_IMPRESORA/probeta_encaje.gcode",
+    "bytes": 1475869,
+    "sha256": "21621bacd08d63a09b9c9ee69857dd0f5c9e8d77f215a7cbf0556634aad5f8d4",
+    "mtime": "2026-10-15T11:54:05"
+   },
+   {
+    "path": "slicer/NO_USAR_EN_IMPRESORA/soporte.gcode",
+    "bytes": 987560,
+    "sha256": "8248f2666e78d2a72f62feda1407cf1b6f2e7ca286761f6aedf64a2e0e86638e",
+    "mtime": "2026-10-15T11:53:23"
+   },
+   {
+    "path": "slicer/NO_USAR_EN_IMPRESORA/soporte_a_sup.gcode",
+    "bytes": 1004771,
+    "sha256": "311a97e3d438d66eea7e093abd9331e6ca93aa1658cfac1745340d1b172a5553",
+    "mtime": "2026-10-15T11:53:29"
+   },
+   {
+    "path": "slicer/NO_USAR_EN_IMPRESORA/soporte_b_sup.gcode",
+    "bytes": 1895314,
+    "sha256": "eafc532cf08c476a4ff9290515745403431d2baeec33afd34f98165d97ae680c",
+    "mtime": "2026-10-15T11:53:39"
+   },
+   {
+    "path": "slicer/NO_USAR_EN_IMPRESORA/u_tile.gcode",
+    "bytes": 832365,
+    "sha256": "f1bae8bd1cfa4277c25b3e279ea308bafa9fba1fe647cb007e4dc1473cd9dfbf",
+    "mtime": "2026-10-15T11:53:00"
+   },
+   {
+    "path": "slicer/NO_USAR_EN_IMPRESORA/u_tile_x3.gcode",
+    "bytes": 2426744,
+    "sha256": "3f645fee732b4be014765fbde55ba27975b35e873fee98922dda417758b116c7",
+    "mtime": "2026-10-15T11:53:06"
+   }
+  ],
+  "reports": [
+   {
+    "path": "reports/fabricacion.md",
+    "bytes": 12570,
+    "sha256": "1fbc0841e72f3de64a1e8fbb637b497599e3a48f8a420d1125c2e4c52b030ae1",
+    "mtime": "2026-10-15T11:52:04"
+   },
+   {
+    "path": "reports/hardware.md",
+    "bytes": 7380,
+    "sha256": "0dd6450ed00488cb694453e0489395fda3562471d4d7c7a48ce0780200ecd4ab",
+    "mtime": "2026-10-15T11:15:42"
+   },
+   {
+    "path": "reports/referencias.md",
+    "bytes": 7316,
+    "sha256": "3374ddcb9a64d31f5e8cdb67306a1bbf56ec5dff7b5454e619d0c1a5df8c15a0",
+    "mtime": "2026-10-15T11:40:21"
+   },
+   {
+    "path": "reports/validacion.md",
+    "bytes": 8562,
+    "sha256": "31f570f2a13f320370b569ac6fc3e450f112979e40b14f05531b5427f4c9cd54",
+    "mtime": "2026-10-15T11:51:05"
+   }
+  ],
+  "dfam": [
+   {
+    "path": "reports/dfam/base.json",
+    "bytes": 3752,
+    "sha256": "8acd2bb95f99f90f3ed4af94183c7b683447e2fa5e4f60339be7ba84f24a9f56",
+    "mtime": "2026-10-15T11:50:10"
+   },
+   {
+    "path": "reports/dfam/nucleo.json",
+    "bytes": 3723,
+    "sha256": "cb65d09b8b62223d66c9d9c22d6031e151ce89629b3b94308d5baad90f078813",
+    "mtime": "2026-10-15T11:50:07"
+   },
+   {
+    "path": "reports/dfam/probeta_encaje.json",
+    "bytes": 4237,
+    "sha256": "4ac0a32d03cd448f89d72e216e97625a094afd9dbbeac0570ad7aa62da1a767d",
+    "mtime": "2026-10-15T11:50:15"
+   },
+   {
+    "path": "reports/dfam/soporte.json",
+    "bytes": 3593,
+    "sha256": "4704b7cf7adb65090edde5004e40b44233c8efaa8e6e0ad1492c83279bf0c842",
+    "mtime": "2026-10-15T11:50:09"
+   },
+   {
+    "path": "reports/dfam/u_tile.json",
+    "bytes": 3590,
+    "sha256": "d71a205c5b32fefe653a8cb7c89a5ceed1daffc6db3923f6ca6f4d9817fbb077",
+    "mtime": "2026-10-15T11:50:05"
+   }
+  ]
+ }
+}

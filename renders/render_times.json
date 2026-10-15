@@ -1,0 +1,107 @@
+[
+ {
+  "file": "main_3q.png",
+  "width": 1600,
+  "height": 1200,
+  "samples": 128,
+  "seconds": 106.3
+ },
+ {
+  "file": "ortho_front.png",
+  "width": 1280,
+  "height": 960,
+  "samples": 64,
+  "seconds": 17.5
+ },
+ {
+  "file": "ortho_back.png",
+  "width": 1280,
+  "height": 960,
+  "samples": 64,
+  "seconds": 20.6
+ },
+ {
+  "file": "ortho_left.png",
+  "width": 1280,
+  "height": 960,
+  "samples": 64,
+  "seconds": 19.3
+ },
+ {
+  "file": "ortho_right.png",
+  "width": 1280,
+  "height": 960,
+  "samples": 64,
+  "seconds": 21.3
+ },
+ {
+  "file": "ortho_top.png",
+  "width": 1280,
+  "height": 960,
+  "samples": 64,
+  "seconds": 26.6
+ },
+ {
+  "file": "ortho_bottom.png",
+  "width": 1280,
+  "height": 960,
+  "samples": 64,
+  "seconds": 15.2
+ },
+ {
+  "file": "exploded.png",
+  "width": 1600,
+  "height": 1200,
+  "samples": 64,
+  "seconds": 91.9
+ },
+ {
+  "file": "part_base.png",
+  "width": 1024,
+  "height": 768,
+  "samples": 64,
+  "seconds": 26.7
+ },
+ {
+  "file": "part_soporte.png",
+  "width": 1024,
+  "height": 768,
+  "samples": 64,
+  "seconds": 22.2
+ },
+ {
+  "file": "part_nucleo.png",
+  "width": 1024,
+  "height": 768,
+  "samples": 64,
+  "seconds": 25.1
+ },
+ {
+  "file": "part_u_tile_front_blue.png",
+  "width": 1024,
+  "height": 768,
+  "samples": 64,
+  "seconds": 32.4
+ },
+ {
+  "file": "part_u_tile_top_cyan.png",
+  "width": 1024,
+  "height": 768,
+  "samples": 64,
+  "seconds": 30.0
+ },
+ {
+  "file": "part_u_tile_right_purple.png",
+  "width": 1024,
+  "height": 768,
+  "samples": 64,
+  "seconds": 22.7
+ },
+ {
+  "file": "u_comparison.png",
+  "width": 1600,
+  "height": 800,
+  "samples": 64,
+  "seconds": 16.3
+ }
+]
